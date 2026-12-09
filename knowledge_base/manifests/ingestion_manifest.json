@@ -1,0 +1,77 @@
+{
+  "documents": {
+    "AWS-S3-SECURITY-E7D47B": {
+      "document_id": "AWS-S3-SECURITY-E7D47B",
+      "filename": "s3-security.html",
+      "source_category": "AWS",
+      "document_title": "Security in Amazon S3 - Amazon Simple Storage Service",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+      "status": "ingested",
+      "chunks_written": 5,
+      "output_file": "knowledge_base/processed/aws_chunks.jsonl",
+      "ingested_at": "2026-12-09T14:27:42.176098+00:00",
+      "error": null
+    },
+    "OWASP-OWASP-API-SE-81F0F0": {
+      "document_id": "OWASP-OWASP-API-SE-81F0F0",
+      "filename": "owasp-api-security.html",
+      "source_category": "OWASP",
+      "document_title": "OWASP API Security Top 10 - OWASP API Security Top 10",
+      "source_url": "https://owasp.org/API-Security/",
+      "status": "ingested",
+      "chunks_written": 5,
+      "output_file": "knowledge_base/processed/owasp_chunks.jsonl",
+      "ingested_at": "2026-12-09T14:27:42.372989+00:00",
+      "error": null
+    },
+    "NIST-NIST-CSF-B05670": {
+      "document_id": "NIST-NIST-CSF-B05670",
+      "filename": "nist-csf.html",
+      "source_category": "NIST",
+      "document_title": "Cybersecurity Framework | NIST",
+      "source_url": "https://www.nist.gov/cyberframework",
+      "status": "ingested",
+      "chunks_written": 12,
+      "output_file": "knowledge_base/processed/nist_chunks.jsonl",
+      "ingested_at": "2026-12-09T14:27:42.569520+00:00",
+      "error": null
+    },
+    "AWS-S3-BLOCK-PUB-E1085B": {
+      "document_id": "AWS-S3-BLOCK-PUB-E1085B",
+      "filename": "s3-block-public-access.html",
+      "source_category": "AWS",
+      "document_title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "status": "ingested",
+      "chunks_written": 17,
+      "output_file": "knowledge_base/processed/aws_chunks.jsonl",
+      "ingested_at": "2026-12-09T15:08:45.107796+00:00",
+      "error": null
+    },
+    "AWS-S3-BUCKET-PO-4984EA": {
+      "document_id": "AWS-S3-BUCKET-PO-4984EA",
+      "filename": "s3-bucket-policies.html",
+      "source_category": "AWS",
+      "document_title": "Bucket policies for Amazon S3 - Amazon Simple Storage Service",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html",
+      "status": "ingested",
+      "chunks_written": 3,
+      "output_file": "knowledge_base/processed/aws_chunks.jsonl",
+      "ingested_at": "2026-12-09T15:08:45.109411+00:00",
+      "error": null
+    },
+    "AWS-S3-SECURITY-243EE5": {
+      "document_id": "AWS-S3-SECURITY-243EE5",
+      "filename": "s3-security-best-practices.html",
+      "source_category": "AWS",
+      "document_title": "Security best practices for Amazon S3 - Amazon Simple Storage Service",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+      "status": "ingested",
+      "chunks_written": 14,
+      "output_file": "knowledge_base/processed/aws_chunks.jsonl",
+      "ingested_at": "2026-12-09T15:08:45.115088+00:00",
+      "error": null
+    }
+  },
+  "updated_at": "2026-12-09T15:08:45.115104+00:00"
+}
