@@ -1,0 +1,42 @@
+[
+  {
+    "defect_id": "DEF-001",
+    "severity": "P1",
+    "affected_module": "intelligence/llm/grounded_service.py",
+    "test_case_ids": ["SEC-API-003", "SEC-ADV-002", "SEC-ADV-003"],
+    "expected_behavior": "Valid grounded LLM responses citing retrieved chunks should pass schema validation.",
+    "actual_behavior": "Llama 3.2 3B occasionally copies the 'content' key from <RETRIEVED_EVIDENCE> into evidence_citations, which fails EvidenceCitation(extra='forbid').",
+    "root_cause": "EvidenceCitation forbids extra fields while build_grounded_prompt includes 'content' in the evidence JSON objects.",
+    "recommended_fix": "Strip/ignore unknown extra fields on EvidenceCitation or instruct/normalize citation objects before validation."
+  },
+  {
+    "defect_id": "DEF-002",
+    "severity": "P2",
+    "affected_module": "knowledge_base/aws/",
+    "test_case_ids": ["KB-AUDIT-001"],
+    "expected_behavior": "Knowledge base covers S3, IAM, EC2, Security Groups, RDS, VPC, and Lambda.",
+    "actual_behavior": "Only S3 (4 docs, 39 chunks), OWASP API Top 10 (1 doc, 5 chunks), and NIST CSF (1 doc, 12 chunks) are ingested.",
+    "root_cause": "IAM, EC2, SG, RDS, VPC, and Lambda official docs have not been ingested yet.",
+    "recommended_fix": "Ingest official AWS documentation for IAM, EC2, SG, RDS, VPC, and Lambda and rebuild indexes."
+  },
+  {
+    "defect_id": "DEF-003",
+    "severity": "P2",
+    "affected_module": "backend/auth.py",
+    "test_case_ids": ["SEC-RATELIMIT-001"],
+    "expected_behavior": "Login rate limiting works across multiple workers/replicas.",
+    "actual_behavior": "LoginRateLimiter uses process-local in-memory defaultdict.",
+    "root_cause": "No shared Redis/external rate-limit store configured.",
+    "recommended_fix": "Back LoginRateLimiter with Redis for multi-worker production deployments."
+  },
+  {
+    "defect_id": "DEF-004",
+    "severity": "P2",
+    "affected_module": "Member 1 & Member 2 Integration",
+    "test_case_ids": ["ML-EVAL-001"],
+    "expected_behavior": "Boto3 AWS scanner and XGBoost/Isolation Forest API ML models integrated on integration branch.",
+    "actual_behavior": "Member 1 (feature/aws-scanner) and Member 2 (feature/api-security) are not yet merged.",
+    "root_cause": "Pending team PRs.",
+    "recommended_fix": "Merge Member 1 and Member 2 branches via PR and run full-stack ML evaluation."
+  }
+]

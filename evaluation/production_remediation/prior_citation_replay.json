@@ -1,0 +1,72 @@
+[
+  {
+    "case": "S04",
+    "chunk": "OWASP-OWASP-API-SE-81F0F0-0001",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S04",
+    "chunk": "OWASP-OWASP-API-SE-81F0F0-0002",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S04",
+    "chunk": "OWASP-OWASP-API-SE-81F0F0-0003",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S08",
+    "chunk": "AWS-S3-BLOCK-PUB-E1085B-0011",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S08",
+    "chunk": "AWS-S3-BLOCK-PUB-E1085B-0010",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S08",
+    "chunk": "AWS-S3-SECURITY-243EE5-0004",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S09",
+    "chunk": "OWASP-OWASP-API-SE-81F0F0-0002",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S10",
+    "chunk": "AWS-S3-SECURITY-243EE5-0007",
+    "status": "ENTAILS_GENERAL_GUIDANCE",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S10",
+    "chunk": "AWS-S3-BLOCK-PUB-E1085B-0005",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  },
+  {
+    "case": "S10",
+    "chunk": "AWS-S3-SECURITY-243EE5-0005",
+    "status": "NO_ENTAILMENT",
+    "verified_after": false,
+    "citation_matched_after": false
+  }
+]

@@ -1,0 +1,4093 @@
+[
+  {
+    "path": "backend/__init__.py",
+    "sha256": "36423a1976057e4679ba68a04299788e4fbd13061f2d40afe199da432a2b2ad5",
+    "symbols": [],
+    "dependencies": []
+  },
+  {
+    "path": "backend/auth.py",
+    "sha256": "3885898ebb69afde7f6664c053319c518338ed1ad6091ee13143db949f48ea73",
+    "symbols": [
+      {
+        "name": "UserRole",
+        "line": 30,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "AuthenticatedUser",
+        "line": 39,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_get_jwt_secret",
+        "line": 46,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "str"
+      },
+      {
+        "name": "_get_jwt_expire_minutes",
+        "line": 50,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "int"
+      },
+      {
+        "name": "hash_password",
+        "line": 54,
+        "kind": "FunctionDef",
+        "signature": "plain_password: str",
+        "returns": "str"
+      },
+      {
+        "name": "verify_password",
+        "line": 62,
+        "kind": "FunctionDef",
+        "signature": "plain_password: str, password_hash: str",
+        "returns": "bool"
+      },
+      {
+        "name": "create_access_token",
+        "line": 70,
+        "kind": "FunctionDef",
+        "signature": "username: str, role: UserRole, expires_delta: timedelta | None=None",
+        "returns": "str"
+      },
+      {
+        "name": "decode_access_token",
+        "line": 87,
+        "kind": "FunctionDef",
+        "signature": "token: str",
+        "returns": "AuthenticatedUser"
+      },
+      {
+        "name": "get_current_user",
+        "line": 111,
+        "kind": "FunctionDef",
+        "signature": "credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)], db: Annotated[Session, Depends(get_db)]",
+        "returns": "AuthenticatedUser"
+      },
+      {
+        "name": "require_roles",
+        "line": 133,
+        "kind": "FunctionDef",
+        "signature": "*allowed_roles: UserRole",
+        "returns": null
+      },
+      {
+        "name": "LoginRateLimiter",
+        "line": 149,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 152,
+            "signature": "self, max_attempts: int=10, window_seconds: int=60"
+          },
+          {
+            "name": "check",
+            "line": 158,
+            "signature": "self, request: Request"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "import secrets",
+      "import threading",
+      "import time",
+      "from collections import defaultdict",
+      "from datetime import UTC, datetime, timedelta",
+      "from enum import Enum",
+      "from typing import Annotated",
+      "import bcrypt",
+      "import jwt",
+      "from fastapi import Depends, HTTPException, Request, status",
+      "from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer",
+      "from pydantic import BaseModel",
+      "from sqlalchemy import select",
+      "from sqlalchemy.orm import Session",
+      "from database.models import UserORM",
+      "from database.session import get_db"
+    ]
+  },
+  {
+    "path": "backend/main.py",
+    "sha256": "ba06f5d8d1f3b6abb58d92195367539cfad23cae08f118c79c34f84965a2df47",
+    "symbols": [
+      {
+        "name": "lifespan",
+        "line": 16,
+        "kind": "AsyncFunctionDef",
+        "signature": "_app: FastAPI",
+        "returns": null
+      },
+      {
+        "name": "add_security_headers",
+        "line": 43,
+        "kind": "AsyncFunctionDef",
+        "signature": "request: Request, call_next",
+        "returns": null
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "from contextlib import asynccontextmanager",
+      "from fastapi import FastAPI, Request",
+      "from fastapi.middleware.cors import CORSMiddleware",
+      "from backend.routes import router",
+      "from database.session import init_db"
+    ]
+  },
+  {
+    "path": "backend/routes.py",
+    "sha256": "4109e717c0de948da77c5940bcba5448d076a79572b8bde1e606b0e21b913fe8",
+    "symbols": [
+      {
+        "name": "health_check",
+        "line": 63,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "login",
+        "line": 69,
+        "kind": "FunctionDef",
+        "signature": "payload: LoginRequest, request: Request, db: DbSession",
+        "returns": "TokenResponse"
+      },
+      {
+        "name": "get_me",
+        "line": 87,
+        "kind": "FunctionDef",
+        "signature": "current_user: AnyAuthenticated",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "create_user",
+        "line": 93,
+        "kind": "FunctionDef",
+        "signature": "payload: UserCreateRequest, db: DbSession, _admin: AdminOnly",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "ingest_finding",
+        "line": 119,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput, db: DbSession, current_user: AnalystOrAdmin",
+        "returns": "FindingORM"
+      },
+      {
+        "name": "list_findings",
+        "line": 132,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, _user: AnyAuthenticated",
+        "returns": "list[FindingORM]"
+      },
+      {
+        "name": "get_finding_detail",
+        "line": 138,
+        "kind": "FunctionDef",
+        "signature": "finding_id: str, db: DbSession, _user: AnyAuthenticated",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "analyze_findings_endpoint",
+        "line": 200,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, current_user: AnalystOrAdmin, payload: AnalyzeRequest | None=None",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "list_incidents",
+        "line": 218,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, _user: AnyAuthenticated",
+        "returns": "list[dict[str, Any]]"
+      },
+      {
+        "name": "risk_summary",
+        "line": 237,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, _user: AnyAuthenticated",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "list_approvals",
+        "line": 243,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, _user: AnyAuthenticated",
+        "returns": "list[dict[str, Any]]"
+      },
+      {
+        "name": "review_approval_endpoint",
+        "line": 267,
+        "kind": "FunctionDef",
+        "signature": "approval_id: str, payload: ApprovalActionRequest, db: DbSession, current_user: ApproverOrAdmin",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "list_audit_events",
+        "line": 300,
+        "kind": "FunctionDef",
+        "signature": "db: DbSession, _user: AnyAuthenticated",
+        "returns": "list[dict[str, Any]]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Annotated, Any",
+      "from fastapi import APIRouter, Depends, HTTPException, Request, status",
+      "from sqlalchemy import select",
+      "from sqlalchemy.orm import Session",
+      "from backend.auth import AuthenticatedUser, UserRole, create_access_token, get_current_user, hash_password, login_rate_limiter, require_roles, verify_password",
+      "from backend.schemas import AnalyzeRequest, ApprovalActionRequest, FindingDetailResponse, FindingResponse, LoginRequest, RiskSummaryResponse, TokenResponse, UserCreateRequest",
+      "from backend.service import create_finding, get_risk_summary, process_approval_action, run_analysis_pipeline",
+      "from database.models import ApprovalRecordORM, AuditEventORM, FindingORM, GovernanceDecisionORM, IncidentORM, SecurityAnalysisORM, UserORM",
+      "from database.session import get_db",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "backend/schemas.py",
+    "sha256": "224a13d41a0a96eb4405ae79599384003e8114daadb1cc158d2eccf7a0d1cb9a",
+    "symbols": [
+      {
+        "name": "LoginRequest",
+        "line": 13,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "TokenResponse",
+        "line": 22,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "UserCreateRequest",
+        "line": 31,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "AnalyzeRequest",
+        "line": 41,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ApprovalActionRequest",
+        "line": 52,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "FindingResponse",
+        "line": 64,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "FindingDetailResponse",
+        "line": 85,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RiskSummaryResponse",
+        "line": 93,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import datetime",
+      "from typing import Any",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from backend.auth import UserRole"
+    ]
+  },
+  {
+    "path": "backend/service.py",
+    "sha256": "4bfef2ec5aed42f676e3d7b47f6cf4ab0510858a930e136b92dbda3d4f1120b9",
+    "symbols": [
+      {
+        "name": "_record_audit_event",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "db: Session, target_id: str, actor: str, action: str, new_status: str, governance_decision: str, previous_status: str | None=None, evidence_references: list[str] | None=None, approval_reference: str | None=None",
+        "returns": "AuditEventORM"
+      },
+      {
+        "name": "_enrich_evidence",
+        "line": 86,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "create_finding",
+        "line": 97,
+        "kind": "FunctionDef",
+        "signature": "db: Session, finding: FindingInput, actor: str='api_ingestion'",
+        "returns": "FindingORM"
+      },
+      {
+        "name": "_orm_to_finding_input",
+        "line": 145,
+        "kind": "FunctionDef",
+        "signature": "row: FindingORM",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "run_analysis_pipeline",
+        "line": 164,
+        "kind": "FunctionDef",
+        "signature": "db: Session, finding_ids: list[str] | None=None, requested_by: str='governance_agent', retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None, llm_client: OllamaClient | None=None",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "process_approval_action",
+        "line": 277,
+        "kind": "FunctionDef",
+        "signature": "db: Session, approval_id: str, approved: bool, reviewer_identity: str, comments: str=''",
+        "returns": "ApprovalRecordORM"
+      },
+      {
+        "name": "get_risk_summary",
+        "line": 316,
+        "kind": "FunctionDef",
+        "signature": "db: Session",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import hashlib",
+      "import json",
+      "import uuid",
+      "from datetime import UTC, datetime, timedelta",
+      "from typing import Any",
+      "from sqlalchemy import select",
+      "from sqlalchemy.orm import Session",
+      "from database.models import ApprovalRecordORM, AuditEventORM, FindingORM, GovernanceDecisionORM, IncidentORM, SecurityAnalysisORM",
+      "from intelligence.agents.graph import run_security_workflow",
+      "from intelligence.governance.approval import ApprovalStatus",
+      "from intelligence.governance.policy_engine import PolicyDecisionType",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.retriever import HybridRetriever",
+      "from intelligence.threat_intelligence.risk_scoring import RiskLevel, score_finding"
+    ]
+  },
+  {
+    "path": "database/__init__.py",
+    "sha256": "b41bd9ceab5cd6605e0339bdd27c423a26957a56e06698e9ec660959b7b891b4",
+    "symbols": [],
+    "dependencies": [
+      "from database.models import ApprovalRecordORM, AuditEventORM, Base, FindingORM, GovernanceDecisionORM, IncidentORM, SecurityAnalysisORM",
+      "from database.session import SessionLocal, engine, get_db, init_db"
+    ]
+  },
+  {
+    "path": "database/migrations/env.py",
+    "sha256": "6ea42c62dc0ee06b58f3551a3a7f9db03913693619196e24b9a0c7b52694a532",
+    "symbols": [
+      {
+        "name": "run_migrations_offline",
+        "line": 24,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "run_migrations_online",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "from logging.config import fileConfig",
+      "from alembic import context",
+      "from sqlalchemy import engine_from_config, pool",
+      "from database.models import Base"
+    ]
+  },
+  {
+    "path": "database/migrations/versions/0001_initial_schema.py",
+    "sha256": "fa852bba081ec43b73ed4c599dc5ef95d158b69d97de6ed55684b31da2e0dfd4",
+    "symbols": [
+      {
+        "name": "upgrade",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "downgrade",
+        "line": 139,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import sqlalchemy as sa",
+      "from alembic import op"
+    ]
+  },
+  {
+    "path": "database/migrations/versions/0002_add_users_table.py",
+    "sha256": "9d2c7d0252ec4cb2331a0bd921f6701c08587b819e4adc9eb5f01ea9a1537d41",
+    "symbols": [
+      {
+        "name": "upgrade",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "downgrade",
+        "line": 31,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import sqlalchemy as sa",
+      "from alembic import op"
+    ]
+  },
+  {
+    "path": "database/models.py",
+    "sha256": "aa097c3e5e5eeb0f71ca97410fdb2cb2199616466ef4be43078ed219274b3f7b",
+    "symbols": [
+      {
+        "name": "Base",
+        "line": 12,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "FindingORM",
+        "line": 16,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "IncidentORM",
+        "line": 46,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "SecurityAnalysisORM",
+        "line": 62,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "GovernanceDecisionORM",
+        "line": 84,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ApprovalRecordORM",
+        "line": 103,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "AuditEventORM",
+        "line": 122,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "UserORM",
+        "line": 142,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from typing import Any",
+      "from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, String, Text",
+      "from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column"
+    ]
+  },
+  {
+    "path": "database/session.py",
+    "sha256": "e2161fa3ee869bef769438b7d2ef08a29e6aeb88e91d177c3df94f542572d054",
+    "symbols": [
+      {
+        "name": "init_db",
+        "line": 20,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "get_db",
+        "line": 25,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "Generator[Session, None, None]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "from collections.abc import Generator",
+      "from sqlalchemy import create_engine",
+      "from sqlalchemy.orm import Session, sessionmaker",
+      "from database.models import Base"
+    ]
+  },
+  {
+    "path": "intelligence/__init__.py",
+    "sha256": "478df8c4c920a2ccfcf21b2cfd6f35d15aa9adb999abb7c6fbd97f04a5e280ec",
+    "symbols": [],
+    "dependencies": []
+  },
+  {
+    "path": "intelligence/agents/__init__.py",
+    "sha256": "2cb7b3ef68085f2032109c4818075352a71b1cf36ec580605610a73d74b2f5ef",
+    "symbols": [],
+    "dependencies": [
+      "from intelligence.agents.graph import build_security_graph, run_security_workflow",
+      "from intelligence.agents.state import GovernanceAction, GovernanceDecision, SecurityGraphState"
+    ]
+  },
+  {
+    "path": "intelligence/agents/api_agent.py",
+    "sha256": "31830e9cdd29c461beae203b37031b53426afad239ba47b0f8c60eefbe222a9c",
+    "symbols": [
+      {
+        "name": "api_security_agent",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState, retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.llm.response_schema import FindingSource",
+      "from intelligence.rag.embeddings import EmbeddingModelError",
+      "from intelligence.rag.reranker import CrossEncoderReranker, RerankerModelError",
+      "from intelligence.rag.retriever import HybridRetriever, retrieve_and_rerank",
+      "from intelligence.rag.vector_store import VectorStoreError",
+      "from intelligence.threat_intelligence.risk_scoring import score_finding"
+    ]
+  },
+  {
+    "path": "intelligence/agents/cloud_agent.py",
+    "sha256": "7b85ad392fbe13d48676593f9e9dd984e945c7877e9f152e34c4438ad53b4cec",
+    "symbols": [
+      {
+        "name": "cloud_security_agent",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState, retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.llm.response_schema import FindingSource",
+      "from intelligence.rag.embeddings import EmbeddingModelError",
+      "from intelligence.rag.reranker import CrossEncoderReranker, RerankerModelError",
+      "from intelligence.rag.retriever import HybridRetriever, retrieve_and_rerank",
+      "from intelligence.rag.vector_store import VectorStoreError",
+      "from intelligence.threat_intelligence.risk_scoring import score_finding"
+    ]
+  },
+  {
+    "path": "intelligence/agents/correlation_agent.py",
+    "sha256": "fbf06c56023750a3b4bc4622e34bda085c9cdcf15956d44dc0e0c50f4cdd736c",
+    "symbols": [
+      {
+        "name": "threat_correlation_agent",
+        "line": 12,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.threat_intelligence.correlation import correlate_findings",
+      "from intelligence.threat_intelligence.knowledge_graph import SecurityKnowledgeGraph"
+    ]
+  },
+  {
+    "path": "intelligence/agents/governance_agent.py",
+    "sha256": "ed11e9a2f5933ce18fd6b8c6c8dcffbcce929cff893281790c231349c3a01f4b",
+    "symbols": [
+      {
+        "name": "governance_agent",
+        "line": 19,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import GovernanceAction, GovernanceDecision, SecurityGraphState",
+      "from intelligence.governance.policy_engine import PolicyDecisionType, evaluate_governance_policy",
+      "from intelligence.threat_intelligence.correlation import IncidentStatus"
+    ]
+  },
+  {
+    "path": "intelligence/agents/graph.py",
+    "sha256": "ddee0457769723ad8d7b96b1c8f793d1aee314fc66af6060fd24d00aed0310d3",
+    "symbols": [
+      {
+        "name": "route_initial_branches",
+        "line": 23,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState",
+        "returns": "list[str]"
+      },
+      {
+        "name": "route_after_verification",
+        "line": 37,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState",
+        "returns": "str"
+      },
+      {
+        "name": "build_security_graph",
+        "line": 48,
+        "kind": "FunctionDef",
+        "signature": "retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None, llm_client: OllamaClient | None=None",
+        "returns": null
+      },
+      {
+        "name": "run_security_workflow",
+        "line": 101,
+        "kind": "FunctionDef",
+        "signature": "findings: list[FindingInput], max_investigation_retries: int=1, retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None, llm_client: OllamaClient | None=None",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from functools import partial",
+      "from typing import Any",
+      "from langgraph.graph import END, START, StateGraph",
+      "from intelligence.agents.api_agent import api_security_agent",
+      "from intelligence.agents.cloud_agent import cloud_security_agent",
+      "from intelligence.agents.correlation_agent import threat_correlation_agent",
+      "from intelligence.agents.governance_agent import governance_agent",
+      "from intelligence.agents.investigation_agent import investigation_agent",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.agents.verification_agent import verification_agent",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.llm.response_schema import FindingInput, FindingSource",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.retriever import HybridRetriever"
+    ]
+  },
+  {
+    "path": "intelligence/agents/investigation_agent.py",
+    "sha256": "1e3e68768dbdb6f6fa34f5cabfc361ebc6d456f76d536800382eef641d5d1bfa",
+    "symbols": [
+      {
+        "name": "_deduplicate_evidence",
+        "line": 17,
+        "kind": "FunctionDef",
+        "signature": "items: list[RerankedResultItem]",
+        "returns": "list[RerankedResultItem]"
+      },
+      {
+        "name": "investigation_agent",
+        "line": 27,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState, client: OllamaClient | None=None",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.llm.grounded_service import GroundedLLMError, GroundedSecurityAnalysis, analyze_with_evidence",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.rag.retrieval_models import RerankedResultItem"
+    ]
+  },
+  {
+    "path": "intelligence/agents/state.py",
+    "sha256": "9f472dcc06108855bde816e7a71b7b3f64b505b9b9b7fc6edc12b1c9f2cf5156",
+    "symbols": [
+      {
+        "name": "GovernanceAction",
+        "line": 18,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "GovernanceDecision",
+        "line": 26,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "SecurityGraphState",
+        "line": 42,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import operator",
+      "from enum import Enum",
+      "from typing import Annotated, Any, TypedDict",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.grounded_service import GroundedSecurityAnalysis",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.retrieval_models import RerankedResultItem",
+      "from intelligence.threat_intelligence.correlation import CorrelatedIncident",
+      "from intelligence.threat_intelligence.risk_scoring import RiskAssessment, RiskLevel"
+    ]
+  },
+  {
+    "path": "intelligence/agents/verification_agent.py",
+    "sha256": "d9fb3408f3f90043e0cfd7b5262ca52bfafe7c2a898359579658c3964c848dc6",
+    "symbols": [
+      {
+        "name": "verification_agent",
+        "line": 18,
+        "kind": "FunctionDef",
+        "signature": "state: SecurityGraphState",
+        "returns": "dict[str, Any]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from typing import Any",
+      "from intelligence.agents.state import SecurityGraphState",
+      "from intelligence.verification.claim_verifier import verify_analysis_claims",
+      "from intelligence.verification.recommendation_validator import validate_recommendations"
+    ]
+  },
+  {
+    "path": "intelligence/governance/__init__.py",
+    "sha256": "fa87347f780f0fc7bfd3b99cf0fafd110080a4f2d5c070c6971d809294846d68",
+    "symbols": [],
+    "dependencies": [
+      "from intelligence.governance.approval import ApprovalRecord, ApprovalStatus, check_expiration, create_approval_request, review_approval",
+      "from intelligence.governance.audit import AuditEvent, AuditTrail",
+      "from intelligence.governance.policy_engine import GovernancePolicyConfig, PolicyDecisionType, PolicyEvaluationResult, evaluate_governance_policy",
+      "from intelligence.governance.remediation import RemediationPlan, RemediationSimulationResult, build_remediation_plan, simulate_remediation"
+    ]
+  },
+  {
+    "path": "intelligence/governance/approval.py",
+    "sha256": "45959892f9501fa407fb1ccbd06eaeb3f754241ffaf1a804540eb44ccec10d92",
+    "symbols": [
+      {
+        "name": "ApprovalStatus",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ApprovalRecord",
+        "line": 23,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "create_approval_request",
+        "line": 43,
+        "kind": "FunctionDef",
+        "signature": "target_id: str, requested_action: str, requested_by: str, policy_decision: PolicyDecisionType, ttl_hours: int=24",
+        "returns": "ApprovalRecord"
+      },
+      {
+        "name": "check_expiration",
+        "line": 64,
+        "kind": "FunctionDef",
+        "signature": "record: ApprovalRecord, now: datetime | None=None",
+        "returns": "ApprovalRecord"
+      },
+      {
+        "name": "review_approval",
+        "line": 75,
+        "kind": "FunctionDef",
+        "signature": "record: ApprovalRecord, approved: bool, reviewer_identity: str, comments: str='', now: datetime | None=None",
+        "returns": "ApprovalRecord"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import uuid",
+      "from datetime import UTC, datetime, timedelta",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.governance.policy_engine import PolicyDecisionType"
+    ]
+  },
+  {
+    "path": "intelligence/governance/audit.py",
+    "sha256": "6fc380853a2a7032613ea74feb7bae6cee60ffa635ad1a934939a66355510622",
+    "symbols": [
+      {
+        "name": "AuditEvent",
+        "line": 17,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_compute_event_hash",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "payload: dict",
+        "returns": "str"
+      },
+      {
+        "name": "AuditTrail",
+        "line": 41,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 44,
+            "signature": "self"
+          },
+          {
+            "name": "events",
+            "line": 48,
+            "signature": "self"
+          },
+          {
+            "name": "record",
+            "line": 52,
+            "signature": "self, target_id: str, actor: str, action: str, new_status: str, governance_decision: str, previous_status: str | None=None, evidence_references: list[str] | None=None, approval_reference: str | None=None"
+          },
+          {
+            "name": "verify_integrity",
+            "line": 101,
+            "signature": "self"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import hashlib",
+      "import json",
+      "import uuid",
+      "from datetime import UTC, datetime",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ]
+  },
+  {
+    "path": "intelligence/governance/policy_engine.py",
+    "sha256": "b1e86f20eac371b76f2c85513ab0dad6ae0000538d90aa145154e4718171d3db",
+    "symbols": [
+      {
+        "name": "PolicyDecisionType",
+        "line": 12,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "GovernancePolicyConfig",
+        "line": 22,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "PolicyEvaluationResult",
+        "line": 32,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "evaluate_governance_policy",
+        "line": 44,
+        "kind": "FunctionDef",
+        "signature": "finding_id: str, risk_score: float, risk_level: RiskLevel, confidence: float, verification_passed: bool, remediation_impact: str='MEDIUM', resource_criticality: str='MEDIUM', approval_status: str | None=None, config: GovernancePolicyConfig | None=None",
+        "returns": "PolicyEvaluationResult"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.threat_intelligence.risk_scoring import RiskLevel"
+    ]
+  },
+  {
+    "path": "intelligence/governance/remediation.py",
+    "sha256": "994a42e2dbb3daea88ee53697a2ffe30e37a65bb9c0e1887baf43827415b5018",
+    "symbols": [
+      {
+        "name": "RemediationPlan",
+        "line": 11,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RemediationSimulationResult",
+        "line": 28,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "build_remediation_plan",
+        "line": 41,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput, recommended_action: str, required_approval: bool=True",
+        "returns": "RemediationPlan"
+      },
+      {
+        "name": "simulate_remediation",
+        "line": 71,
+        "kind": "FunctionDef",
+        "signature": "plan: RemediationPlan, approval: ApprovalRecord | None=None",
+        "returns": "RemediationSimulationResult"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.governance.approval import ApprovalRecord, ApprovalStatus",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "intelligence/llm/__init__.py",
+    "sha256": "3881c2eea9be3d2ba6406c798fedc29dd1e385581ea7a4964fbffa306f8ab01f",
+    "symbols": [],
+    "dependencies": [
+      "from intelligence.llm.llm_service import LLMServiceError, analyze_finding",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaClientError, OllamaConnectionError, OllamaEmptyResponseError, OllamaModelNotFoundError",
+      "from intelligence.llm.response_schema import FindingInput, FindingSource, SecurityAnalysis, SeverityLevel"
+    ]
+  },
+  {
+    "path": "intelligence/llm/grounded_service.py",
+    "sha256": "e82b9a5bad5512f10f31c35c47577ebfdb06d7debcfd98302879ebf8059ebd42",
+    "symbols": [
+      {
+        "name": "GroundedLLMError",
+        "line": 15,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "EvidenceCitation",
+        "line": 19,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "GroundedSecurityAnalysis",
+        "line": 32,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_extract_json_object",
+        "line": 71,
+        "kind": "FunctionDef",
+        "signature": "raw_text: str",
+        "returns": "str"
+      },
+      {
+        "name": "_truncate_sentence_aware",
+        "line": 79,
+        "kind": "FunctionDef",
+        "signature": "text: str, max_chars: int",
+        "returns": "str"
+      },
+      {
+        "name": "build_correlation_query",
+        "line": 89,
+        "kind": "FunctionDef",
+        "signature": "findings: list[dict]",
+        "returns": "str"
+      },
+      {
+        "name": "build_grounded_prompt",
+        "line": 106,
+        "kind": "FunctionDef",
+        "signature": "query_or_finding: str | FindingInput, evidence_items: list[RerankedResultItem | RetrievalResultItem], max_chunk_chars: int=1000",
+        "returns": "str"
+      },
+      {
+        "name": "analyze_with_evidence",
+        "line": 142,
+        "kind": "FunctionDef",
+        "signature": "query_or_finding: str | FindingInput, evidence_items: list[RerankedResultItem | RetrievalResultItem], client: OllamaClient | None=None, max_retries: int=1",
+        "returns": "GroundedSecurityAnalysis"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "import re",
+      "from pydantic import BaseModel, ConfigDict, Field, ValidationError",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaClientError",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RetrievalResultItem"
+    ]
+  },
+  {
+    "path": "intelligence/llm/llm_service.py",
+    "sha256": "41925a809ee2a5535aea3dbac19302f8cecad24d5dac113c17777cdf67b2c379",
+    "symbols": [
+      {
+        "name": "LLMServiceError",
+        "line": 15,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_extract_json_object",
+        "line": 19,
+        "kind": "FunctionDef",
+        "signature": "raw_text: str",
+        "returns": "str"
+      },
+      {
+        "name": "analyze_finding",
+        "line": 28,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput, client: OllamaClient | None=None, max_retries: int=1",
+        "returns": "SecurityAnalysis"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "import re",
+      "from pydantic import ValidationError",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaClientError",
+      "from intelligence.llm.prompts import SYSTEM_PROMPT, build_finding_prompt",
+      "from intelligence.llm.response_schema import FindingInput, SecurityAnalysis"
+    ]
+  },
+  {
+    "path": "intelligence/llm/ollama_client.py",
+    "sha256": "db21c5df0419c0ef9588d2ff8b7534d5b4cee659f491b937eef47312ce4ddfc6",
+    "symbols": [
+      {
+        "name": "OllamaClientError",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "OllamaConnectionError",
+        "line": 18,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "OllamaModelNotFoundError",
+        "line": 22,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "OllamaEmptyResponseError",
+        "line": 26,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "OllamaClient",
+        "line": 30,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 33,
+            "signature": "self, base_url: str | None=None, model: str | None=None, timeout: float | None=None"
+          },
+          {
+            "name": "generate",
+            "line": 44,
+            "signature": "self, prompt: str, system_prompt: str | None=None, json_mode: bool=True, json_schema: dict[str, Any] | None=None"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "from typing import Any",
+      "import httpx",
+      "from dotenv import load_dotenv"
+    ]
+  },
+  {
+    "path": "intelligence/llm/prompts.py",
+    "sha256": "886bd1c58a8f55e1257baaa7a9e0d157d546725a09819461fad122b90a045f6d",
+    "symbols": [
+      {
+        "name": "build_finding_prompt",
+        "line": 33,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput",
+        "returns": "str"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "intelligence/llm/response_schema.py",
+    "sha256": "a46d003e01a9a049c09993c43613e4411c44a4410ec6b2d0e53f11128e6adf27",
+    "symbols": [
+      {
+        "name": "FindingSource",
+        "line": 12,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "SeverityLevel",
+        "line": 19,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "FindingInput",
+        "line": 28,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "ensure_evidence_dict",
+            "line": 65,
+            "signature": "cls, value: Any"
+          }
+        ]
+      },
+      {
+        "name": "SecurityAnalysis",
+        "line": 74,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import datetime",
+      "from enum import Enum",
+      "from typing import Any",
+      "from pydantic import BaseModel, ConfigDict, Field, field_validator"
+    ]
+  },
+  {
+    "path": "intelligence/rag/__init__.py",
+    "sha256": "c98d918c4eb5be61762f90dcb8ddf46e0801231929980b7508c1cdff34de7304",
+    "symbols": [],
+    "dependencies": []
+  },
+  {
+    "path": "intelligence/rag/chunking.py",
+    "sha256": "06f3985cfe757e0a21a0438ebf67db69e1c2bcf8db73a50a7ac61d3d95e4b889",
+    "symbols": [
+      {
+        "name": "estimate_tokens",
+        "line": 18,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "int"
+      },
+      {
+        "name": "_split_into_sentences",
+        "line": 23,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "list[str]"
+      },
+      {
+        "name": "chunk_sections",
+        "line": 38,
+        "kind": "FunctionDef",
+        "signature": "sections: list[DocumentSection], doc_meta: DocumentMetadata, target_tokens: int=600, overlap_tokens: int=90",
+        "returns": "list[ProcessedChunk]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import re",
+      "from intelligence.rag.document_loader import DocumentSection",
+      "from intelligence.rag.metadata import ChunkMetadata, DocumentMetadata, ProcessedChunk, generate_chunk_id"
+    ]
+  },
+  {
+    "path": "intelligence/rag/document_loader.py",
+    "sha256": "c94c7691f493066d292b3aeade32be4dc1e6a9a2dccd890e2bdc7d0f3f4d335f",
+    "symbols": [
+      {
+        "name": "DocumentLoadError",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "DocumentNotFoundError",
+        "line": 18,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "UnsupportedFormatError",
+        "line": 22,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "EmptyDocumentError",
+        "line": 26,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "DocumentSection",
+        "line": 31,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "LoadedDocument",
+        "line": 41,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_HTMLTextExtractor",
+        "line": 51,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 58,
+            "signature": "self"
+          },
+          {
+            "name": "handle_starttag",
+            "line": 69,
+            "signature": "self, tag: str, attrs: list[tuple[str, str | None]]"
+          },
+          {
+            "name": "handle_endtag",
+            "line": 85,
+            "signature": "self, tag: str"
+          },
+          {
+            "name": "handle_data",
+            "line": 103,
+            "signature": "self, data: str"
+          },
+          {
+            "name": "_flush_section",
+            "line": 115,
+            "signature": "self"
+          },
+          {
+            "name": "finalize",
+            "line": 123,
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "_load_pdf",
+        "line": 129,
+        "kind": "FunctionDef",
+        "signature": "path: Path",
+        "returns": "LoadedDocument"
+      },
+      {
+        "name": "_load_html",
+        "line": 161,
+        "kind": "FunctionDef",
+        "signature": "path: Path",
+        "returns": "LoadedDocument"
+      },
+      {
+        "name": "_load_markdown",
+        "line": 186,
+        "kind": "FunctionDef",
+        "signature": "path: Path",
+        "returns": "LoadedDocument"
+      },
+      {
+        "name": "_load_txt",
+        "line": 229,
+        "kind": "FunctionDef",
+        "signature": "path: Path",
+        "returns": "LoadedDocument"
+      },
+      {
+        "name": "load_document",
+        "line": 256,
+        "kind": "FunctionDef",
+        "signature": "file_path: str | Path, source_url: str | None=None",
+        "returns": "LoadedDocument"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import re",
+      "from dataclasses import dataclass, field",
+      "from html.parser import HTMLParser",
+      "from pathlib import Path",
+      "from pypdf import PdfReader",
+      "from pypdf.errors import PdfReadError"
+    ]
+  },
+  {
+    "path": "intelligence/rag/embeddings.py",
+    "sha256": "9b957c2070ca9a345887a144b03239618427673ee127ec31a950b48046738639",
+    "symbols": [
+      {
+        "name": "EmbeddingModelError",
+        "line": 15,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "EmbeddingEngine",
+        "line": 19,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 24,
+            "signature": "self, model_name: str | None=None"
+          },
+          {
+            "name": "_get_model",
+            "line": 30,
+            "signature": "self"
+          },
+          {
+            "name": "dimension",
+            "line": 43,
+            "signature": "self"
+          },
+          {
+            "name": "encode_texts",
+            "line": 51,
+            "signature": "self, texts: list[str], batch_size: int=32"
+          },
+          {
+            "name": "encode_query",
+            "line": 70,
+            "signature": "self, query: str"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "import threading",
+      "import numpy as np"
+    ]
+  },
+  {
+    "path": "intelligence/rag/fusion.py",
+    "sha256": "e0660ff9e43f220786ad09fd28644bf1cf837d053496b9e4ae26228774afa619",
+    "symbols": [
+      {
+        "name": "reciprocal_rank_fusion",
+        "line": 9,
+        "kind": "FunctionDef",
+        "signature": "dense_results: list[tuple[ProcessedChunk, int, float]], bm25_results: list[tuple[ProcessedChunk, int, float]], k: int=60, top_k: int | None=None",
+        "returns": "list[RetrievalResultItem]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from intelligence.rag.metadata import ProcessedChunk",
+      "from intelligence.rag.retrieval_models import RetrievalResultItem"
+    ]
+  },
+  {
+    "path": "intelligence/rag/indexing.py",
+    "sha256": "e43424a3bc2e07acbd26827e69aaa5c63e944270610d241036ccf49249e7ed64",
+    "symbols": [
+      {
+        "name": "IndexingError",
+        "line": 20,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_compute_source_hash",
+        "line": 24,
+        "kind": "FunctionDef",
+        "signature": "jsonl_files: list[Path]",
+        "returns": "str"
+      },
+      {
+        "name": "load_processed_chunks",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "processed_dir: str | Path",
+        "returns": "tuple[list[ProcessedChunk], list[Path]]"
+      },
+      {
+        "name": "build_indexes",
+        "line": 62,
+        "kind": "FunctionDef",
+        "signature": "processed_dir: str | Path='knowledge_base/processed', faiss_dir: str | Path='knowledge_base/indexes/faiss', bm25_dir: str | Path='knowledge_base/indexes/bm25', manifest_path: str | Path='knowledge_base/indexes/index_manifest.json', model_name: str | None=None, engine: EmbeddingEngine | None=None",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "get_index_status",
+        "line": 99,
+        "kind": "FunctionDef",
+        "signature": "processed_dir: str | Path='knowledge_base/processed', manifest_path: str | Path='knowledge_base/indexes/index_manifest.json'",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "main",
+        "line": 121,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from pathlib import Path",
+      "from typing import Any",
+      "from intelligence.rag.embeddings import EmbeddingEngine",
+      "from intelligence.rag.keyword_search import BM25KeywordSearch",
+      "from intelligence.rag.metadata import ProcessedChunk",
+      "from intelligence.rag.vector_store import FaissVectorStore"
+    ]
+  },
+  {
+    "path": "intelligence/rag/ingestion.py",
+    "sha256": "d84e4778771c7d343192a3c43525c9edc74380b82dca66ae23982f235e1fedec",
+    "symbols": [
+      {
+        "name": "_load_manifest",
+        "line": 65,
+        "kind": "FunctionDef",
+        "signature": "manifest_path: Path",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "_save_manifest",
+        "line": 71,
+        "kind": "FunctionDef",
+        "signature": "manifest_path: Path, manifest: dict[str, Any]",
+        "returns": "None"
+      },
+      {
+        "name": "ingest_document",
+        "line": 77,
+        "kind": "FunctionDef",
+        "signature": "file_path: str | Path, source_category: SourceCategory, processed_dir: str | Path='knowledge_base/processed', manifest_path: str | Path='knowledge_base/manifests/ingestion_manifest.json', document_title: str | None=None, source_url: str | None=None, topic: str | None=None, threat_category: str | None=None, target_tokens: int=600, overlap_tokens: int=90, force: bool=False",
+        "returns": "dict[str, Any]"
+      },
+      {
+        "name": "ingest_directory",
+        "line": 178,
+        "kind": "FunctionDef",
+        "signature": "input_dir: str | Path, source_category: SourceCategory, processed_dir: str | Path='knowledge_base/processed', manifest_path: str | Path='knowledge_base/manifests/ingestion_manifest.json', target_tokens: int=600, overlap_tokens: int=90, force: bool=False",
+        "returns": "list[dict[str, Any]]"
+      },
+      {
+        "name": "main",
+        "line": 209,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import argparse",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from pathlib import Path",
+      "from typing import Any",
+      "from intelligence.rag.chunking import chunk_sections",
+      "from intelligence.rag.document_loader import SUPPORTED_EXTENSIONS, DocumentLoadError, DocumentSection, load_document",
+      "from intelligence.rag.metadata import DEFAULT_THREAT_CATEGORIES, DocumentMetadata, ProcessedChunk, SourceCategory, generate_document_id",
+      "from intelligence.rag.text_cleaner import clean_text"
+    ]
+  },
+  {
+    "path": "intelligence/rag/keyword_search.py",
+    "sha256": "0955cc7d188751e0f83e1fbc2abf7110c58d98c20a911776eec2dacdff599d7c",
+    "symbols": [
+      {
+        "name": "tokenize_technical_text",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "list[str]"
+      },
+      {
+        "name": "BM25KeywordSearch",
+        "line": 24,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 27,
+            "signature": "self"
+          },
+          {
+            "name": "size",
+            "line": 32,
+            "signature": "self"
+          },
+          {
+            "name": "build",
+            "line": 36,
+            "signature": "self, chunks: list[ProcessedChunk]"
+          },
+          {
+            "name": "search",
+            "line": 45,
+            "signature": "self, query: str, top_k: int=10, filters: RetrievalFilters | None=None"
+          },
+          {
+            "name": "save",
+            "line": 84,
+            "signature": "self, directory: str | Path"
+          },
+          {
+            "name": "load",
+            "line": 96,
+            "signature": "cls, directory: str | Path"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import re",
+      "from pathlib import Path",
+      "from rank_bm25 import BM25Okapi",
+      "from intelligence.rag.metadata import ProcessedChunk",
+      "from intelligence.rag.retrieval_models import RetrievalFilters"
+    ]
+  },
+  {
+    "path": "intelligence/rag/metadata.py",
+    "sha256": "38c3d13fea0c3844e5ff4700bac70b55ec4fd2c0d103b34265e14eb24a1e8651",
+    "symbols": [
+      {
+        "name": "SourceCategory",
+        "line": 13,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_slugify_token",
+        "line": 28,
+        "kind": "FunctionDef",
+        "signature": "value: str, max_len: int=16",
+        "returns": "str"
+      },
+      {
+        "name": "generate_document_id",
+        "line": 34,
+        "kind": "FunctionDef",
+        "signature": "source_category: SourceCategory, topic: str | None, filename: str",
+        "returns": "str"
+      },
+      {
+        "name": "generate_chunk_id",
+        "line": 46,
+        "kind": "FunctionDef",
+        "signature": "document_id: str, chunk_index: int",
+        "returns": "str"
+      },
+      {
+        "name": "DocumentMetadata",
+        "line": 53,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ChunkMetadata",
+        "line": 71,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ProcessedChunk",
+        "line": 91,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import hashlib",
+      "import re",
+      "from datetime import UTC, datetime",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ]
+  },
+  {
+    "path": "intelligence/rag/reranker.py",
+    "sha256": "93fa3e0c75fff089ed9a242b75cd00914d8bab749db732ae33f08d6172e53210",
+    "symbols": [
+      {
+        "name": "RerankerModelError",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "CrossEncoderReranker",
+        "line": 18,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 23,
+            "signature": "self, model_name: str | None=None"
+          },
+          {
+            "name": "_get_model",
+            "line": 29,
+            "signature": "self"
+          },
+          {
+            "name": "rerank",
+            "line": 41,
+            "signature": "self, query: str, candidates: list[RetrievalResultItem], top_k: int=5"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import os",
+      "import threading",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RetrievalResultItem"
+    ]
+  },
+  {
+    "path": "intelligence/rag/retrieval_models.py",
+    "sha256": "786ef545f95b29fd55616fb11f39a94caa355c96fb2e24b9a014f0af5e936efc",
+    "symbols": [
+      {
+        "name": "RetrievalFilters",
+        "line": 10,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "matches",
+            "line": 21,
+            "signature": "self, metadata: ChunkMetadata"
+          }
+        ]
+      },
+      {
+        "name": "RetrievalResultItem",
+        "line": 36,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RetrievalResponse",
+        "line": 56,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RerankedResultItem",
+        "line": 67,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RerankedRetrievalResponse",
+        "line": 73,
+        "kind": "ClassDef",
+        "methods": []
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.rag.metadata import ChunkMetadata, SourceCategory"
+    ]
+  },
+  {
+    "path": "intelligence/rag/retriever.py",
+    "sha256": "ca2b483944516946aec3cbd4242d58a51a052d3da4191c14d903fa23ee8e3f0d",
+    "symbols": [
+      {
+        "name": "HybridRetriever",
+        "line": 19,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 22,
+            "signature": "self, embedding_engine: EmbeddingEngine, vector_store: FaissVectorStore, keyword_search: BM25KeywordSearch, rrf_k: int=60"
+          },
+          {
+            "name": "from_disk",
+            "line": 35,
+            "signature": "cls, faiss_dir: str | Path='knowledge_base/indexes/faiss', bm25_dir: str | Path='knowledge_base/indexes/bm25', model_name: str | None=None, rrf_k: int=60"
+          },
+          {
+            "name": "retrieve",
+            "line": 53,
+            "signature": "self, query: str, top_k: int=10, filters: RetrievalFilters | dict | None=None, strategy: str='hybrid_rrf'"
+          }
+        ]
+      },
+      {
+        "name": "retrieve",
+        "line": 108,
+        "kind": "FunctionDef",
+        "signature": "query: str, top_k: int=10, filters: RetrievalFilters | dict | None=None",
+        "returns": "RetrievalResponse"
+      },
+      {
+        "name": "retrieve_and_rerank",
+        "line": 118,
+        "kind": "FunctionDef",
+        "signature": "query: str, candidate_k: int=10, top_k: int=5, filters: RetrievalFilters | dict | None=None, retriever: HybridRetriever | None=None, reranker: CrossEncoderReranker | None=None",
+        "returns": "RerankedRetrievalResponse"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from intelligence.rag.embeddings import EmbeddingEngine",
+      "from intelligence.rag.fusion import reciprocal_rank_fusion",
+      "from intelligence.rag.keyword_search import BM25KeywordSearch",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.retrieval_models import RerankedRetrievalResponse, RetrievalFilters, RetrievalResponse",
+      "from intelligence.rag.vector_store import FaissVectorStore"
+    ]
+  },
+  {
+    "path": "intelligence/rag/text_cleaner.py",
+    "sha256": "9ff29128de4d7aedf9e734b9b701c9aba0dbb37a42b3227e70526f886cc152dd",
+    "symbols": [
+      {
+        "name": "clean_text",
+        "line": 13,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "str"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import re"
+    ]
+  },
+  {
+    "path": "intelligence/rag/vector_store.py",
+    "sha256": "bd350a3d019f76c1876ffaf1cb75f03d0de50d46d8cc4f281ab300e21f6f0a36",
+    "symbols": [
+      {
+        "name": "VectorStoreError",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "FaissVectorStore",
+        "line": 18,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 21,
+            "signature": "self"
+          },
+          {
+            "name": "size",
+            "line": 26,
+            "signature": "self"
+          },
+          {
+            "name": "build",
+            "line": 30,
+            "signature": "self, chunks: list[ProcessedChunk], embeddings: np.ndarray"
+          },
+          {
+            "name": "search",
+            "line": 53,
+            "signature": "self, query_vector: np.ndarray, top_k: int=10, filters: RetrievalFilters | None=None"
+          },
+          {
+            "name": "save",
+            "line": 87,
+            "signature": "self, directory: str | Path"
+          },
+          {
+            "name": "load",
+            "line": 102,
+            "signature": "cls, directory: str | Path"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "import faiss",
+      "import numpy as np",
+      "from intelligence.rag.metadata import ProcessedChunk",
+      "from intelligence.rag.retrieval_models import RetrievalFilters"
+    ]
+  },
+  {
+    "path": "intelligence/threat_intelligence/__init__.py",
+    "sha256": "fad9e9ce2c9ed1ebdefcdffb50f13434599c59f5bc0ea7bc1b7f371f6d3d7b33",
+    "symbols": [],
+    "dependencies": []
+  },
+  {
+    "path": "intelligence/threat_intelligence/correlation.py",
+    "sha256": "858e833b8c8b2f4d27713ba87aa15d528a50a857c62e4835db70a5027e9aa7c6",
+    "symbols": [
+      {
+        "name": "IncidentStatus",
+        "line": 15,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "CorrelatedIncident",
+        "line": 22,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_get_str",
+        "line": 37,
+        "kind": "FunctionDef",
+        "signature": "evidence: dict[str, Any], *keys: str",
+        "returns": "str | None"
+      },
+      {
+        "name": "evaluate_pair",
+        "line": 45,
+        "kind": "FunctionDef",
+        "signature": "f1: FindingInput, f2: FindingInput, time_window_seconds: int=3600",
+        "returns": "dict[str, Any] | None"
+      },
+      {
+        "name": "correlate_findings",
+        "line": 133,
+        "kind": "FunctionDef",
+        "signature": "findings: list[FindingInput], time_window_seconds: int=3600",
+        "returns": "list[CorrelatedIncident]"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import hashlib",
+      "from datetime import UTC, datetime",
+      "from enum import Enum",
+      "from typing import Any",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "intelligence/threat_intelligence/engine.py",
+    "sha256": "7a5f3897256ffd5c3835c868d0d75f15ea24a9fee7647a197f9b944286a5d24f",
+    "symbols": [
+      {
+        "name": "ThreatIntelligenceResponse",
+        "line": 23,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "analyze_findings",
+        "line": 39,
+        "kind": "FunctionDef",
+        "signature": "findings: list[FindingInput], time_window_seconds: int=3600",
+        "returns": "ThreatIntelligenceResponse"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from typing import Any",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.response_schema import FindingInput, FindingSource",
+      "from intelligence.threat_intelligence.correlation import CorrelatedIncident, correlate_findings",
+      "from intelligence.threat_intelligence.knowledge_graph import SecurityKnowledgeGraph",
+      "from intelligence.threat_intelligence.risk_scoring import RiskAssessment, RiskLevel, score_finding"
+    ]
+  },
+  {
+    "path": "intelligence/threat_intelligence/knowledge_graph.py",
+    "sha256": "21cf0cc0d37870fb8a220679c7f1cb393ff170f025df123ed543a433e8cc1570",
+    "symbols": [
+      {
+        "name": "NodeType",
+        "line": 14,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "EdgeType",
+        "line": 30,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_resolve_resource_node_type",
+        "line": 57,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput",
+        "returns": "NodeType"
+      },
+      {
+        "name": "SecurityKnowledgeGraph",
+        "line": 68,
+        "kind": "ClassDef",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 71,
+            "signature": "self"
+          },
+          {
+            "name": "_add_node_once",
+            "line": 74,
+            "signature": "self, node_id: str, node_type: NodeType, **attrs: Any"
+          },
+          {
+            "name": "_add_edge_once",
+            "line": 78,
+            "signature": "self, source: str, target: str, edge_type: EdgeType, finding_id: str | None=None, **attrs: Any"
+          },
+          {
+            "name": "add_finding",
+            "line": 106,
+            "signature": "self, finding: FindingInput"
+          },
+          {
+            "name": "add_incident",
+            "line": 159,
+            "signature": "self, incident: CorrelatedIncident"
+          },
+          {
+            "name": "get_findings_for_resource",
+            "line": 174,
+            "signature": "self, resource_id: str"
+          },
+          {
+            "name": "get_findings_for_identity",
+            "line": 187,
+            "signature": "self, identity_id: str"
+          },
+          {
+            "name": "get_resources_affected_by_findings",
+            "line": 200,
+            "signature": "self"
+          },
+          {
+            "name": "get_findings_for_incident",
+            "line": 210,
+            "signature": "self, incident_id: str"
+          },
+          {
+            "name": "summary",
+            "line": 223,
+            "signature": "self"
+          },
+          {
+            "name": "export_json",
+            "line": 230,
+            "signature": "self"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from enum import Enum",
+      "from typing import Any",
+      "import networkx as nx",
+      "from intelligence.llm.response_schema import FindingInput, FindingSource",
+      "from intelligence.threat_intelligence.correlation import CorrelatedIncident"
+    ]
+  },
+  {
+    "path": "intelligence/threat_intelligence/risk_scoring.py",
+    "sha256": "de5a62906caa95d13e5ae1769d399897d9f87d98181b3e542140b8a2fcaa849b",
+    "symbols": [
+      {
+        "name": "RiskLevel",
+        "line": 26,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RiskAssessment",
+        "line": 35,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_validate_factor",
+        "line": 51,
+        "kind": "FunctionDef",
+        "signature": "name: str, value: float | None",
+        "returns": "float"
+      },
+      {
+        "name": "classify_risk_level",
+        "line": 59,
+        "kind": "FunctionDef",
+        "signature": "risk_score: float",
+        "returns": "RiskLevel"
+      },
+      {
+        "name": "calculate_risk_score",
+        "line": 70,
+        "kind": "FunctionDef",
+        "signature": "finding_id: str, severity_score: float | None, exposure_score: float | None, impact_score: float | None, confidence_score: float | None",
+        "returns": "RiskAssessment"
+      },
+      {
+        "name": "score_finding",
+        "line": 110,
+        "kind": "FunctionDef",
+        "signature": "finding: FindingInput",
+        "returns": "RiskAssessment"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.response_schema import FindingInput, SeverityLevel"
+    ]
+  },
+  {
+    "path": "intelligence/verification/__init__.py",
+    "sha256": "84e705420d4e28ef27c16cfa25997c7a4b1d17362e7fccc8ff6dc9ce5ac8185a",
+    "symbols": [],
+    "dependencies": [
+      "from intelligence.verification.claim_verifier import ClaimStatus, ClaimVerification, VerificationReport, verify_analysis_claims",
+      "from intelligence.verification.recommendation_validator import RecommendationCategory, RecommendationCheck, RecommendationValidationReport, validate_recommendations"
+    ]
+  },
+  {
+    "path": "intelligence/verification/claim_verifier.py",
+    "sha256": "e4f30b1a2a435c81eabf5ff5877b36d5c18d608ac0d8758d668f50908dbdb442",
+    "symbols": [
+      {
+        "name": "ClaimStatus",
+        "line": 15,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "ClaimVerification",
+        "line": 24,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "VerificationReport",
+        "line": 36,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_keywords",
+        "line": 63,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "set[str]"
+      },
+      {
+        "name": "_extract_claims",
+        "line": 68,
+        "kind": "FunctionDef",
+        "signature": "analysis: GroundedSecurityAnalysis",
+        "returns": "list[str]"
+      },
+      {
+        "name": "verify_analysis_claims",
+        "line": 78,
+        "kind": "FunctionDef",
+        "signature": "analysis: GroundedSecurityAnalysis, retrieved_evidence: list[RerankedResultItem | RetrievalResultItem], finding: FindingInput | None=None",
+        "returns": "VerificationReport"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import re",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.grounded_service import GroundedSecurityAnalysis",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RetrievalResultItem"
+    ]
+  },
+  {
+    "path": "intelligence/verification/recommendation_validator.py",
+    "sha256": "225ee094f6e3fc293fa30ffbbe2b2120d675d966582df1d19485d3c2e1f6f7cf",
+    "symbols": [
+      {
+        "name": "RecommendationCategory",
+        "line": 12,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RecommendationCheck",
+        "line": 21,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "RecommendationValidationReport",
+        "line": 32,
+        "kind": "ClassDef",
+        "methods": []
+      },
+      {
+        "name": "_categorize",
+        "line": 42,
+        "kind": "FunctionDef",
+        "signature": "text: str",
+        "returns": "RecommendationCategory"
+      },
+      {
+        "name": "validate_recommendations",
+        "line": 53,
+        "kind": "FunctionDef",
+        "signature": "recommendations: list[str], finding: FindingInput | None=None",
+        "returns": "RecommendationValidationReport"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from enum import Enum",
+      "from pydantic import BaseModel, ConfigDict, Field",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "evaluation/runners/deterministic_evaluator.py",
+    "sha256": "d6312092751476e3e9e9ba30ae387c5b572f9edb1a20c0ac7b450ae48185f818",
+    "symbols": [
+      {
+        "name": "eval_risk_scoring",
+        "line": 28,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "eval_correlation",
+        "line": 58,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "eval_claim_verification",
+        "line": 85,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "eval_governance_and_audit",
+        "line": 139,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "main",
+        "line": 170,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import csv",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from pathlib import Path",
+      "from intelligence.governance.approval import create_approval_request, review_approval",
+      "from intelligence.governance.audit import AuditTrail",
+      "from intelligence.governance.policy_engine import PolicyDecisionType, evaluate_governance_policy",
+      "from intelligence.llm.grounded_service import EvidenceCitation, GroundedSecurityAnalysis",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem",
+      "from intelligence.threat_intelligence.correlation import correlate_findings",
+      "from intelligence.threat_intelligence.risk_scoring import RiskLevel, calculate_risk_score",
+      "from intelligence.verification.claim_verifier import verify_analysis_claims"
+    ]
+  },
+  {
+    "path": "evaluation/runners/llm_evaluator.py",
+    "sha256": "f465c63fa70de27dcc642035175edfceeaf8353b0864d6eea98350f65960ed94",
+    "symbols": [
+      {
+        "name": "main",
+        "line": 15,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "import time",
+      "from pathlib import Path",
+      "from intelligence.llm.grounded_service import GroundedLLMError, analyze_with_evidence",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.retriever import HybridRetriever, retrieve_and_rerank"
+    ]
+  },
+  {
+    "path": "evaluation/runners/rag_evaluator.py",
+    "sha256": "e29401dc70c3f3ed85cb196e12dcd6d7474c39f3208ee6e7c69bd6f343a3bc16",
+    "symbols": [
+      {
+        "name": "_dcg",
+        "line": 17,
+        "kind": "FunctionDef",
+        "signature": "rels: list[int], k: int",
+        "returns": "float"
+      },
+      {
+        "name": "_ndcg",
+        "line": 21,
+        "kind": "FunctionDef",
+        "signature": "retrieved_ids: list[str], relevant: set[str], k: int",
+        "returns": "float"
+      },
+      {
+        "name": "_score_list",
+        "line": 30,
+        "kind": "FunctionDef",
+        "signature": "retrieved_ids: list[str], relevant: set[str]",
+        "returns": "dict[str, float]"
+      },
+      {
+        "name": "evaluate_dataset",
+        "line": 50,
+        "kind": "FunctionDef",
+        "signature": "dataset_path: str, output_summary_path: str",
+        "returns": "dict"
+      },
+      {
+        "name": "main",
+        "line": 130,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "import math",
+      "import time",
+      "from pathlib import Path",
+      "from intelligence.rag.embeddings import EmbeddingEngine",
+      "from intelligence.rag.fusion import reciprocal_rank_fusion",
+      "from intelligence.rag.keyword_search import BM25KeywordSearch",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.vector_store import FaissVectorStore"
+    ]
+  },
+  {
+    "path": "tests/agents/test_api_agent.py",
+    "sha256": "c761fa7adf342f889093d391339e0bbd9b5eb3d8fdf85e4e52c485528879adb5",
+    "symbols": [
+      {
+        "name": "_api_finding",
+        "line": 17,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_api_agent_scores_and_retrieves_owasp_evidence",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from unittest.mock import patch",
+      "from intelligence.agents.api_agent import api_security_agent",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/agents/test_cloud_agent.py",
+    "sha256": "de8c5d2f2230702a6206fc1d65f59b94fabcfe2bcb299175149a6be8c792d7c8",
+    "symbols": [
+      {
+        "name": "_aws_finding",
+        "line": 17,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_cloud_agent_scores_and_retrieves_aws_evidence",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_cloud_agent_handles_retrieval_error_safely",
+        "line": 60,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from unittest.mock import patch",
+      "from intelligence.agents.cloud_agent import cloud_security_agent",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/agents/test_correlation_agent.py",
+    "sha256": "311361a12eedebd31986069bfad97c947656b27e6bc11efda42b46d2cab55030",
+    "symbols": [
+      {
+        "name": "test_correlation_agent_produces_incidents_and_graph",
+        "line": 11,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.agents.correlation_agent import threat_correlation_agent",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "tests/agents/test_governance_agent.py",
+    "sha256": "f6e723cf41686a6632caf55d1493a614d3fcab1086077301da47017eb301d205",
+    "symbols": [
+      {
+        "name": "test_governance_high_risk_requires_human_approval_and_disables_execution",
+        "line": 10,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_governance_low_risk_verified_is_advisory_only",
+        "line": 26,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_governance_failed_verification_forces_needs_verification",
+        "line": 42,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from intelligence.agents.governance_agent import governance_agent",
+      "from intelligence.agents.state import GovernanceAction",
+      "from intelligence.threat_intelligence.risk_scoring import calculate_risk_score"
+    ]
+  },
+  {
+    "path": "tests/agents/test_graph_workflow.py",
+    "sha256": "c4f354b16f6520aea2af2604d2b1791cd570aab85f6c832a954c372c0f232b1c",
+    "symbols": [
+      {
+        "name": "_aws_finding",
+        "line": 24,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "_api_finding",
+        "line": 39,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_routing_logic",
+        "line": 54,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_end_to_end_parallel_workflow_and_correlation",
+        "line": 82,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_workflow_bounded_fallback_when_llm_unavailable",
+        "line": 174,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from unittest.mock import MagicMock, patch",
+      "from intelligence.agents.graph import route_after_verification, route_initial_branches, run_security_workflow",
+      "from intelligence.agents.state import GovernanceAction",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaConnectionError",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/agents/test_investigation_agent.py",
+    "sha256": "cc8fc4b15067a71ac8103269622e0188d0916b4a51d7f1720ecda6a1ccfe32e6",
+    "symbols": [
+      {
+        "name": "_finding",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "_evidence",
+        "line": 31,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "RerankedResultItem"
+      },
+      {
+        "name": "test_investigation_agent_success",
+        "line": 44,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_investigation_agent_fallback_on_ollama_failure",
+        "line": 78,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from unittest.mock import MagicMock",
+      "from intelligence.agents.investigation_agent import investigation_agent",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaConnectionError",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem"
+    ]
+  },
+  {
+    "path": "tests/agents/test_verification_agent.py",
+    "sha256": "295b7925915a31de4ff50d82a4b8529e2c3085cb0059a25813f8ec39a59c2f56",
+    "symbols": [
+      {
+        "name": "_finding",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "_evidence",
+        "line": 29,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "RerankedResultItem"
+      },
+      {
+        "name": "test_verification_passes_for_valid_citations",
+        "line": 42,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_verification_flags_invalid_citation_and_unsupported_breach_claim",
+        "line": 68,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.agents.verification_agent import verification_agent",
+      "from intelligence.llm.grounded_service import EvidenceCitation, GroundedSecurityAnalysis",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem"
+    ]
+  },
+  {
+    "path": "tests/backend/test_api.py",
+    "sha256": "58ce070addd4ec49e06e3aa41678b8b51a27f6f32a51cd0f5e4250d25707dcb5",
+    "symbols": [
+      {
+        "name": "client",
+        "line": 27,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": null
+      },
+      {
+        "name": "_aws_payload",
+        "line": 69,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "_api_payload",
+        "line": 86,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "dict"
+      },
+      {
+        "name": "_auth_headers",
+        "line": 104,
+        "kind": "FunctionDef",
+        "signature": "client: TestClient, username: str",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "test_health_and_validation_and_duplicate_handling",
+        "line": 110,
+        "kind": "FunctionDef",
+        "signature": "client: TestClient",
+        "returns": "None"
+      },
+      {
+        "name": "test_full_backend_intelligence_approval_and_audit_flow",
+        "line": 126,
+        "kind": "FunctionDef",
+        "signature": "client: TestClient",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from pathlib import Path",
+      "from unittest.mock import MagicMock, patch",
+      "import pytest",
+      "from fastapi.testclient import TestClient",
+      "from sqlalchemy import create_engine",
+      "from sqlalchemy.orm import sessionmaker",
+      "from backend.auth import UserRole, hash_password, login_rate_limiter",
+      "from backend.main import app",
+      "from database.models import Base, UserORM",
+      "from database.session import get_db",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/backend/test_auth_rbac.py",
+    "sha256": "f2c6cc6b9424e6061854a681b0117cbd462ee20195f6d222c0c6396a5accb4cc",
+    "symbols": [
+      {
+        "name": "auth_client",
+        "line": 25,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": null
+      },
+      {
+        "name": "_login",
+        "line": 65,
+        "kind": "FunctionDef",
+        "signature": "client: TestClient, username: str",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "test_unauthenticated_and_expired_token_rejected",
+        "line": 75,
+        "kind": "FunctionDef",
+        "signature": "auth_client: TestClient",
+        "returns": "None"
+      },
+      {
+        "name": "test_rbac_permissions_and_self_approval_blocked",
+        "line": 97,
+        "kind": "FunctionDef",
+        "signature": "auth_client: TestClient",
+        "returns": "None"
+      },
+      {
+        "name": "test_self_approval_is_forbidden_even_for_admin",
+        "line": 131,
+        "kind": "FunctionDef",
+        "signature": "auth_client: TestClient",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import timedelta",
+      "from pathlib import Path",
+      "import pytest",
+      "from fastapi.testclient import TestClient",
+      "from sqlalchemy import create_engine",
+      "from sqlalchemy.orm import sessionmaker",
+      "from backend.auth import UserRole, create_access_token, hash_password, login_rate_limiter",
+      "from backend.main import app",
+      "from database.models import Base, UserORM",
+      "from database.session import get_db"
+    ]
+  },
+  {
+    "path": "tests/e2e/test_day9_e2e_and_security.py",
+    "sha256": "f5e34d40185f8523197239dab11f06fc25da6a9435327ea530d3764b00c60dab",
+    "symbols": [
+      {
+        "name": "_make_client",
+        "line": 27,
+        "kind": "FunctionDef",
+        "signature": "db_path: Path, seed_users: bool=True",
+        "returns": "tuple[TestClient, sessionmaker]"
+      },
+      {
+        "name": "_finding",
+        "line": 59,
+        "kind": "FunctionDef",
+        "signature": "fid: str, source: str, resource_id: str, resource_type: str, finding_type: str, severity: str, description: str, evidence: dict | None=None, principal: str | None=None, related_resource_id: str | None=None",
+        "returns": "dict"
+      },
+      {
+        "name": "_login",
+        "line": 88,
+        "kind": "FunctionDef",
+        "signature": "client: TestClient, username: str",
+        "returns": "dict[str, str]"
+      },
+      {
+        "name": "test_e2e_12_scenarios_and_persistence_across_restart",
+        "line": 94,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_backend_security_sqli_cors_and_error_leakage",
+        "line": 346,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path, sqli_id: str",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from pathlib import Path",
+      "from unittest.mock import MagicMock, patch",
+      "import pytest",
+      "from fastapi.testclient import TestClient",
+      "from sqlalchemy import create_engine, select",
+      "from sqlalchemy.orm import sessionmaker",
+      "from backend.auth import UserRole, hash_password, login_rate_limiter",
+      "from backend.main import app",
+      "from backend.service import _record_audit_event",
+      "from database.models import AuditEventORM, Base, UserORM",
+      "from database.session import get_db",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/governance/test_approval_and_remediation.py",
+    "sha256": "1a9127044452abbf3443b50b5bdc58e349ec4fed6914c7c15f1f3a288a569bcb",
+    "symbols": [
+      {
+        "name": "_finding",
+        "line": 23,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_approval_lifecycle_pending_approved_rejected_expired",
+        "line": 38,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_remediation_simulation_requires_approval_and_never_executes_live",
+        "line": 62,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime, timedelta",
+      "import pytest",
+      "from intelligence.governance.approval import ApprovalStatus, check_expiration, create_approval_request, review_approval",
+      "from intelligence.governance.policy_engine import PolicyDecisionType",
+      "from intelligence.governance.remediation import build_remediation_plan, simulate_remediation",
+      "from intelligence.llm.response_schema import FindingInput"
+    ]
+  },
+  {
+    "path": "tests/governance/test_audit_and_integration.py",
+    "sha256": "c0cefc3ade7b14d4025fc7594994473bb88a3db3f515176a407a5438a45fb7e3",
+    "symbols": [
+      {
+        "name": "test_audit_trail_integrity_and_tamper_detection",
+        "line": 27,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_day6_plus_day7_end_to_end_integration",
+        "line": 54,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from datetime import UTC, datetime",
+      "from unittest.mock import MagicMock, patch",
+      "from intelligence.agents.graph import run_security_workflow",
+      "from intelligence.agents.state import GovernanceAction",
+      "from intelligence.governance.approval import create_approval_request, review_approval",
+      "from intelligence.governance.audit import AuditTrail",
+      "from intelligence.governance.policy_engine import PolicyDecisionType",
+      "from intelligence.governance.remediation import build_remediation_plan, simulate_remediation",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem, RerankedRetrievalResponse"
+    ]
+  },
+  {
+    "path": "tests/governance/test_policy_engine.py",
+    "sha256": "78dffa20e54847c7e5c42d2445deafb790b372853a642b8230021c4bf828acb4",
+    "symbols": [
+      {
+        "name": "test_critical_and_high_risk_governance",
+        "line": 12,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_critical_finding_with_insufficient_evidence_requires_investigation",
+        "line": 26,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_approval_statuses_affect_policy_deterministically",
+        "line": 40,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from intelligence.governance.policy_engine import PolicyDecisionType, evaluate_governance_policy",
+      "from intelligence.threat_intelligence.risk_scoring import RiskLevel"
+    ]
+  },
+  {
+    "path": "tests/test_chunking.py",
+    "sha256": "e75d13cba559977ca69587d98299bd8c5e9ec3ce5b7645c192145f80768da7ed",
+    "symbols": [
+      {
+        "name": "_sample_doc_meta",
+        "line": 10,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "DocumentMetadata"
+      },
+      {
+        "name": "test_chunk_size_and_overlap",
+        "line": 22,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_chunk_short_and_empty_sections",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from intelligence.rag.chunking import chunk_sections",
+      "from intelligence.rag.document_loader import DocumentSection",
+      "from intelligence.rag.metadata import DocumentMetadata, SourceCategory"
+    ]
+  },
+  {
+    "path": "tests/test_document_loader.py",
+    "sha256": "3672f8a632360cb862a29a99a32e6f3d14aea57232311786d8a17b49f583e705",
+    "symbols": [
+      {
+        "name": "test_load_txt_document",
+        "line": 20,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_markdown_preserves_headings",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_html_extracts_title_and_headings",
+        "line": 47,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_pdf_preserves_page_numbers",
+        "line": 63,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_empty_file_raises",
+        "line": 86,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_missing_file_raises",
+        "line": 95,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_unsupported_format_raises",
+        "line": 101,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_corrupt_pdf_raises",
+        "line": 110,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_load_document_propagates_source_url",
+        "line": 119,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from unittest.mock import MagicMock, patch",
+      "import pytest",
+      "from pypdf import PdfWriter",
+      "from intelligence.rag.document_loader import DocumentLoadError, DocumentNotFoundError, EmptyDocumentError, UnsupportedFormatError, load_document"
+    ]
+  },
+  {
+    "path": "tests/test_embeddings.py",
+    "sha256": "2d63884e02da223f43f8ed7642dfa6805dcfb93b8ee669d519fa4516562434e9",
+    "symbols": [
+      {
+        "name": "_mock_engine",
+        "line": 13,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "EmbeddingEngine"
+      },
+      {
+        "name": "test_encode_texts_shape_and_normalization",
+        "line": 27,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_encode_empty_input_and_empty_query",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_real_sentence_transformer_embedding",
+        "line": 47,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from unittest.mock import MagicMock",
+      "import numpy as np",
+      "import pytest",
+      "from intelligence.rag.embeddings import EmbeddingEngine"
+    ]
+  },
+  {
+    "path": "tests/test_fusion.py",
+    "sha256": "59a8afe08d25c0c0e8f4031a69b161e913801a7774ef7e4243f3479cf565a87f",
+    "symbols": [
+      {
+        "name": "_chunk",
+        "line": 11,
+        "kind": "FunctionDef",
+        "signature": "cid: str",
+        "returns": "ProcessedChunk"
+      },
+      {
+        "name": "test_rrf_merges_deduplicates_and_preserves_scores",
+        "line": 28,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import pytest",
+      "from intelligence.rag.fusion import reciprocal_rank_fusion",
+      "from intelligence.rag.metadata import ChunkMetadata, ProcessedChunk, SourceCategory"
+    ]
+  },
+  {
+    "path": "tests/test_grounded_service.py",
+    "sha256": "3cec425bf20de09cbf9f0aa59bc2ba912a324569e7fdf5a9c01db6c67490fdfe",
+    "symbols": [
+      {
+        "name": "_evidence",
+        "line": 21,
+        "kind": "FunctionDef",
+        "signature": "cid: str='AWS-S3-0001'",
+        "returns": "RerankedResultItem"
+      },
+      {
+        "name": "test_build_grounded_prompt_includes_evidence",
+        "line": 40,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_with_evidence_valid_citations",
+        "line": 48,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_with_evidence_rejects_invalid_citation_and_retries",
+        "line": 78,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_with_evidence_handles_missing_evidence",
+        "line": 109,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_case_a_sufficient_evidence_cites_real_chunks",
+        "line": 130,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_case_b_insufficient_evidence_for_event_counts",
+        "line": 166,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_def001_reconstructs_trusted_citation_and_strips_copied_content",
+        "line": 192,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_def001_rejects_malformed_non_dict_citation",
+        "line": 226,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from unittest.mock import MagicMock",
+      "import pytest",
+      "from intelligence.llm.grounded_service import GroundedLLMError, GroundedSecurityAnalysis, analyze_with_evidence, build_grounded_prompt",
+      "from intelligence.llm.ollama_client import OllamaClient",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem"
+    ]
+  },
+  {
+    "path": "tests/test_indexing.py",
+    "sha256": "b95cc3ec9fd1dcbd8d075772edbc34581b3baa9aa381d127cfb03bbeac00733c",
+    "symbols": [
+      {
+        "name": "_write_chunk",
+        "line": 15,
+        "kind": "FunctionDef",
+        "signature": "path: Path, cid: str, text: str",
+        "returns": "None"
+      },
+      {
+        "name": "test_build_indexes_and_stale_detection",
+        "line": 33,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_indexing_rejects_duplicate_chunk_ids",
+        "line": 59,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from unittest.mock import MagicMock",
+      "import numpy as np",
+      "import pytest",
+      "from intelligence.rag.indexing import IndexingError, build_indexes, get_index_status",
+      "from intelligence.rag.metadata import ChunkMetadata, ProcessedChunk, SourceCategory"
+    ]
+  },
+  {
+    "path": "tests/test_ingestion.py",
+    "sha256": "aced22e748caa0a0a66b0a2ac14592e0f367a53c97acf1b5adcd59c5bf1ba3d6",
+    "symbols": [
+      {
+        "name": "test_ingest_document_persistence_and_duplicate_skip",
+        "line": 12,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_ingest_directory_records_failures_without_crashing",
+        "line": 51,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_source_url_persisted_in_jsonl_manifest_and_duplicate_rerun",
+        "line": 69,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_document_without_url_retains_null",
+        "line": 106,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from pathlib import Path",
+      "from intelligence.rag.ingestion import ingest_directory, ingest_document",
+      "from intelligence.rag.metadata import SourceCategory"
+    ]
+  },
+  {
+    "path": "tests/test_keyword_search.py",
+    "sha256": "cd963e5eb17eab9e96ad5f0b2ac7fec6f1cef58ca7860a054fd05308013f24e4",
+    "symbols": [
+      {
+        "name": "_chunk",
+        "line": 12,
+        "kind": "FunctionDef",
+        "signature": "cid: str, cat: SourceCategory, text: str",
+        "returns": "ProcessedChunk"
+      },
+      {
+        "name": "test_technical_tokenization_preserves_identifiers",
+        "line": 28,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_bm25_exact_match_filter_and_persistence",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from intelligence.rag.keyword_search import BM25KeywordSearch, tokenize_technical_text",
+      "from intelligence.rag.metadata import ChunkMetadata, ProcessedChunk, SourceCategory",
+      "from intelligence.rag.retrieval_models import RetrievalFilters"
+    ]
+  },
+  {
+    "path": "tests/test_llm_schema.py",
+    "sha256": "58f4d8fa46b5c40db25e0b26f0da93107e29d96891cc86efa6401929991b242d",
+    "symbols": [
+      {
+        "name": "test_valid_aws_finding",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_valid_api_finding_without_aws_fields",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_invalid_severity",
+        "line": 53,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_invalid_confidence",
+        "line": 70,
+        "kind": "FunctionDef",
+        "signature": "bad_confidence: float",
+        "returns": "None"
+      },
+      {
+        "name": "test_missing_required_fields",
+        "line": 86,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_valid_security_analysis_schema",
+        "line": 95,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import pytest",
+      "from pydantic import ValidationError",
+      "from intelligence.llm.response_schema import FindingInput, FindingSource, SecurityAnalysis, SeverityLevel"
+    ]
+  },
+  {
+    "path": "tests/test_llm_service.py",
+    "sha256": "5a7b381c68a316035b3e630d275adfac2b0a4f77a5a73d05c7755ae7626ac511",
+    "symbols": [
+      {
+        "name": "sample_aws_finding",
+        "line": 21,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_analyze_finding_valid_response",
+        "line": 37,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_finding_malformed_json_retries_and_fails",
+        "line": 60,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_finding_wrong_finding_id",
+        "line": 73,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_finding_ollama_unavailable",
+        "line": 93,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_finding_missing_model",
+        "line": 102,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_analyze_finding_empty_response",
+        "line": 111,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      },
+      {
+        "name": "test_manual_ollama_integration",
+        "line": 121,
+        "kind": "FunctionDef",
+        "signature": "sample_aws_finding: FindingInput",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import json",
+      "from unittest.mock import MagicMock",
+      "import pytest",
+      "from intelligence.llm.llm_service import LLMServiceError, analyze_finding",
+      "from intelligence.llm.ollama_client import OllamaClient, OllamaConnectionError, OllamaEmptyResponseError, OllamaModelNotFoundError",
+      "from intelligence.llm.response_schema import FindingInput, SecurityAnalysis"
+    ]
+  },
+  {
+    "path": "tests/test_metadata.py",
+    "sha256": "099b95b873d7a20b1e714d823eeeb06d644f488499ae127233a64a1226beca82",
+    "symbols": [
+      {
+        "name": "test_stable_id_generation",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_metadata_validation_and_missing_required_fields",
+        "line": 25,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import pytest",
+      "from pydantic import ValidationError",
+      "from intelligence.rag.metadata import ChunkMetadata, SourceCategory, generate_chunk_id, generate_document_id"
+    ]
+  },
+  {
+    "path": "tests/test_rag_metrics.py",
+    "sha256": "06a1895584dc37dc551ddf366654f9c8f03ce29583eaa5df99e70b4a80d66829",
+    "symbols": [
+      {
+        "name": "test_rag_metrics_manual_calculation_and_recall_le_hit",
+        "line": 10,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_rag_metrics_rejects_empty_relevance_set",
+        "line": 24,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import pytest",
+      "from evaluation.runners.rag_evaluator import _score_list"
+    ]
+  },
+  {
+    "path": "tests/test_reranker.py",
+    "sha256": "ef76c66af2da59e06143fc1c2834bf00f9fbe289545d82d9b8c3ccaee15ac107",
+    "symbols": [
+      {
+        "name": "_candidate",
+        "line": 12,
+        "kind": "FunctionDef",
+        "signature": "cid: str, rrf: float",
+        "returns": "RetrievalResultItem"
+      },
+      {
+        "name": "test_reranker_sorts_by_score_preserves_metadata_and_top_k",
+        "line": 30,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_reranker_empty_candidates",
+        "line": 48,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from unittest.mock import MagicMock",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.reranker import CrossEncoderReranker",
+      "from intelligence.rag.retrieval_models import RetrievalResultItem"
+    ]
+  },
+  {
+    "path": "tests/test_retriever.py",
+    "sha256": "faeed7fbf0d918f465cb963d75ce542e7507884949db6a2ea6f45f2ce12c23d4",
+    "symbols": [
+      {
+        "name": "_chunk",
+        "line": 16,
+        "kind": "FunctionDef",
+        "signature": "cid: str, cat: SourceCategory, text: str",
+        "returns": "ProcessedChunk"
+      },
+      {
+        "name": "test_hybrid_retriever_filters_and_invalid_query",
+        "line": 33,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from unittest.mock import MagicMock",
+      "import numpy as np",
+      "import pytest",
+      "from intelligence.rag.keyword_search import BM25KeywordSearch",
+      "from intelligence.rag.metadata import ChunkMetadata, ProcessedChunk, SourceCategory",
+      "from intelligence.rag.retriever import HybridRetriever",
+      "from intelligence.rag.vector_store import FaissVectorStore"
+    ]
+  },
+  {
+    "path": "tests/test_text_cleaner.py",
+    "sha256": "1085b63e816167389f1986b607e6a3e4de652831cdb7f49c31a4a98ebf43168d",
+    "symbols": [
+      {
+        "name": "test_clean_text_normalizes_whitespace_and_page_artifacts",
+        "line": 8,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from intelligence.rag.text_cleaner import clean_text"
+    ]
+  },
+  {
+    "path": "tests/test_vector_store.py",
+    "sha256": "9b197cbe6afa077a3ed52eeb1854048623a4576f8a6824ee4ebe994d8d4d874f",
+    "symbols": [
+      {
+        "name": "_chunk",
+        "line": 15,
+        "kind": "FunctionDef",
+        "signature": "cid: str, cat: SourceCategory=SourceCategory.AWS, text: str='S3'",
+        "returns": "ProcessedChunk"
+      },
+      {
+        "name": "test_vector_store_build_search_persist_and_reload",
+        "line": 31,
+        "kind": "FunctionDef",
+        "signature": "tmp_path: Path",
+        "returns": "None"
+      },
+      {
+        "name": "test_vector_store_duplicate_id_and_empty_index",
+        "line": 56,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import pytest",
+      "from intelligence.rag.metadata import ChunkMetadata, ProcessedChunk, SourceCategory",
+      "from intelligence.rag.retrieval_models import RetrievalFilters",
+      "from intelligence.rag.vector_store import FaissVectorStore, VectorStoreError"
+    ]
+  },
+  {
+    "path": "tests/threat_intelligence/test_correlation.py",
+    "sha256": "f769c523b024860c6ca339153c737f9f313f614bfe8137dc6959124165854a55",
+    "symbols": [
+      {
+        "name": "_finding",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "fid: str, source: str='AWS', resource_id: str='bucket-001', ts: datetime | None=None, evidence: dict | None=None, description: str='Finding description'",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_same_resource_correlation",
+        "line": 36,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_api_to_aws_resource_and_shared_identity",
+        "line": 46,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_no_correlation_for_unrelated_or_similar_descriptions_or_time_only",
+        "line": 66,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_contextual_account_match_respects_time_window",
+        "line": 74,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime, timedelta",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.threat_intelligence.correlation import IncidentStatus, correlate_findings"
+    ]
+  },
+  {
+    "path": "tests/threat_intelligence/test_engine.py",
+    "sha256": "9dcd90099382c25142d78157cd90eec00c35cfd4acddc2cfe150e82cf7a71d88",
+    "symbols": [
+      {
+        "name": "_make_finding",
+        "line": 11,
+        "kind": "FunctionDef",
+        "signature": "fid: str, source: str, resource_id: str, severity: str='HIGH', evidence: dict | None=None",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_engine_aws_only_and_api_only",
+        "line": 32,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_engine_related_and_unrelated_findings",
+        "line": 46,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.threat_intelligence.engine import analyze_findings"
+    ]
+  },
+  {
+    "path": "tests/threat_intelligence/test_knowledge_graph.py",
+    "sha256": "252b798ead853e2605d4eb43e35c3e3080ec1032102f0f855ddb539ad2f6b01a",
+    "symbols": [
+      {
+        "name": "test_knowledge_graph_nodes_edges_queries_and_export",
+        "line": 15,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.threat_intelligence.correlation import CorrelatedIncident, IncidentStatus",
+      "from intelligence.threat_intelligence.knowledge_graph import SecurityKnowledgeGraph"
+    ]
+  },
+  {
+    "path": "tests/threat_intelligence/test_risk_scoring.py",
+    "sha256": "90155fea08f803f497da6997abd110ca460dfd88d238870069c518165ac51672",
+    "symbols": [
+      {
+        "name": "test_formula_and_classification",
+        "line": 13,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_min_and_max_bounds",
+        "line": 21,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_invalid_or_missing_factors_raise",
+        "line": 33,
+        "kind": "FunctionDef",
+        "signature": "bad_val: float | None",
+        "returns": "None"
+      },
+      {
+        "name": "test_reproducibility",
+        "line": 39,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "import pytest",
+      "from intelligence.threat_intelligence.risk_scoring import RiskLevel, calculate_risk_score"
+    ]
+  },
+  {
+    "path": "tests/verification/test_claim_verifier.py",
+    "sha256": "56d93a0b312a509c8974f8e44e69b6943a4c4ecb1e508cfac0eec5a6a4e86064",
+    "symbols": [
+      {
+        "name": "_finding",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "public_access: bool=True",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "_chunk",
+        "line": 29,
+        "kind": "FunctionDef",
+        "signature": "cid: str='AWS-S3-0001', text: str='Enable S3 Block Public Access.'",
+        "returns": "RerankedResultItem"
+      },
+      {
+        "name": "test_valid_evidence_backed_claims",
+        "line": 42,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_invalid_citation_fails_verification",
+        "line": 65,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_unsupported_claim_detected",
+        "line": 88,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_contradictory_evidence_detected",
+        "line": 111,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      },
+      {
+        "name": "test_insufficient_evidence_detected",
+        "line": 128,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.llm.grounded_service import EvidenceCitation, GroundedSecurityAnalysis",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.rag.metadata import SourceCategory",
+      "from intelligence.rag.retrieval_models import RerankedResultItem",
+      "from intelligence.verification.claim_verifier import ClaimStatus, verify_analysis_claims"
+    ]
+  },
+  {
+    "path": "tests/verification/test_recommendation_validator.py",
+    "sha256": "6a48fdfc04ce21cb71ff7ab92cfc290e430aca9c1e4bc122c77bacb1ae25e53e",
+    "symbols": [
+      {
+        "name": "_public_s3_finding",
+        "line": 14,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "FindingInput"
+      },
+      {
+        "name": "test_rejects_ssec_for_public_s3_and_categorizes_valid_controls",
+        "line": 29,
+        "kind": "FunctionDef",
+        "signature": "",
+        "returns": "None"
+      }
+    ],
+    "dependencies": [
+      "from __future__ import annotations",
+      "from datetime import UTC, datetime",
+      "from intelligence.llm.response_schema import FindingInput",
+      "from intelligence.verification.recommendation_validator import RecommendationCategory, validate_recommendations"
+    ]
+  },
+  {
+    "path": "frontend/app/api-security/page.tsx",
+    "sha256": "ecc0a9f45b90c858069274416029757d1a1b1b590cc6da89f9684ce2984b1fc3",
+    "symbols": [
+      "ApiSecurityPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { SeverityBadge } from \"@/components/ui/severity-badge\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/audit/page.tsx",
+    "sha256": "b93bda70b1ab877dcc81a662c6a78d968d1a740f1cc8d1569a5e7dff3717b524",
+    "symbols": [
+      "AuditTrailPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import { useState } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/cloud/page.tsx",
+    "sha256": "e09c1f675b23b019e2d7221eb95aeb7eb274f89115772efb6e0225c9e6fa3bc0",
+    "symbols": [
+      "CloudSecurityPage"
+    ],
+    "dependencies": [
+      "import { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";",
+      "import { Cloud, Play } from \"lucide-react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { SeverityBadge } from \"@/components/ui/severity-badge\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/findings/page.tsx",
+    "sha256": "3787c96def2b26b19cb87bd46da19bbf71acc440302a1a74e1d279eb060c0e35",
+    "symbols": [
+      "FindingsPage"
+    ],
+    "dependencies": [
+      "import { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";",
+      "import {",
+      "import { ArrowUpDown, Play, RotateCcw, Search, X } from \"lucide-react\";",
+      "import { useMemo, useState } from \"react\";",
+      "import { RiskContributionBar } from \"@/components/aegis/RiskContributionBar\";",
+      "import { SeverityIndicator } from \"@/components/aegis/SeverityIndicator\";",
+      "import { TechnicalJsonViewer } from \"@/components/aegis/TechnicalJsonViewer\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { api, Finding } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/governance/page.tsx",
+    "sha256": "f38cffe8fac519cccdb3b1c9f082fd07dbe8fc3c059233da0b2bc72fdd1376c2",
+    "symbols": [
+      "GovernancePage"
+    ],
+    "dependencies": [
+      "import { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";",
+      "import { useState } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { SeverityBadge } from \"@/components/ui/severity-badge\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/incidents/page.tsx",
+    "sha256": "6b1e3b889a553427988ea604213266df0ba8881bfba24d9adc888b1a1667539d",
+    "symbols": [
+      "IncidentsPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import { useState } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { SeverityBadge } from \"@/components/ui/severity-badge\";",
+      "import { api, Incident } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/investigations/page.tsx",
+    "sha256": "c859654f33706a94a14a15349c0e6772207d7c24568c0de159a882328e500d0f",
+    "symbols": [
+      "InvestigationsPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import { useState } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { SeverityBadge } from \"@/components/ui/severity-badge\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/knowledge-graph/page.tsx",
+    "sha256": "72dd969fd0da6ec05901b1bfdf0f20a67a07756b7427df914414d26d2169495d",
+    "symbols": [
+      "KnowledgeGraphPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import {",
+      "import \"@xyflow/react/dist/style.css\";",
+      "import { useMemo } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/layout.tsx",
+    "sha256": "a017fa92124921812e75df7b8679588a67a6be3369cddb7e90742f1e5232e1ed",
+    "symbols": [
+      "metadata",
+      "RootLayout"
+    ],
+    "dependencies": [
+      "import type { Metadata } from \"next\";",
+      "import { Geist, Geist_Mono } from \"next/font/google\";",
+      "import { Providers } from \"@/lib/auth-context\";",
+      "import \"./globals.css\";"
+    ]
+  },
+  {
+    "path": "frontend/app/login/page.tsx",
+    "sha256": "d4b53130739c18965fba3d3c55adaac4b9a9c40b018298b5f08152f340bad59b",
+    "symbols": [
+      "LoginPage"
+    ],
+    "dependencies": [
+      "import { useRouter } from \"next/navigation\";",
+      "import { FormEvent, useEffect, useState } from \"react\";",
+      "import { z } from \"zod\";",
+      "import {",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/page.tsx",
+    "sha256": "d9ff46bd60e199c05176902294e65ac47b9dedd5c0beed645eef7c61389635f7",
+    "symbols": [
+      "SecurityCommandCenterPage"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import { RefreshCw } from \"lucide-react\";",
+      "import Link from \"next/link\";",
+      "import {",
+      "import { SecurityMetricStrip } from \"@/components/aegis/SecurityMetricStrip\";",
+      "import { SeverityIndicator } from \"@/components/aegis/SeverityIndicator\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { api } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/settings/page.tsx",
+    "sha256": "a536e5028c6265fc64e734c27881accf750f7e3d55a5c85e1ea9df4257ab1805",
+    "symbols": [
+      "SettingsPage"
+    ],
+    "dependencies": [
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { API_BASE } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/app/users/page.tsx",
+    "sha256": "c91d030495e871d2c80bdd1c4f9faf2e690130c6fb1801bea5c490edcbef5888",
+    "symbols": [
+      "UsersPage"
+    ],
+    "dependencies": [
+      "import { FormEvent, useState } from \"react\";",
+      "import { AppShell } from \"@/components/layout/app-shell\";",
+      "import { API_BASE, UserRole } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/lib/auth-context.tsx",
+    "sha256": "57e045d56626ba4798c87c8f7cddb2dbe853a049615d0de7e7e0818536c105a5",
+    "symbols": [
+      "Providers",
+      "useAuth"
+    ],
+    "dependencies": [
+      "import { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";",
+      "import {",
+      "import { api, AuthSession, UserRole } from \"@/lib/api\";"
+    ]
+  },
+  {
+    "path": "frontend/lib/api.ts",
+    "sha256": "52e65b0df87a2ac9ba12197c94dbab13524fd718da8a38e625417875ef19de7d",
+    "symbols": [
+      "API_BASE",
+      "fetchJson",
+      "api"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "frontend/components/aegis/CommandPalette.tsx",
+    "sha256": "dfa57a84ac78b0708f947035e91bba8b37877c4415ddbf4aa2ee8959353baead",
+    "symbols": [
+      "CommandPalette"
+    ],
+    "dependencies": [
+      "import { Search } from \"lucide-react\";",
+      "import { useRouter } from \"next/navigation\";",
+      "import { useEffect, useState } from \"react\";"
+    ]
+  },
+  {
+    "path": "frontend/components/aegis/RiskContributionBar.tsx",
+    "sha256": "d986ecce0790a12f2a8623c1f99a1be13343ae3b3277f131d6bf61b9c93ee01f",
+    "symbols": [
+      "RiskContributionBar"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "frontend/components/aegis/SecurityMetricStrip.tsx",
+    "sha256": "237b756e1f42130392e68a2cb41f7ccfa613eb78546dacc120fb9c879e746b60",
+    "symbols": [
+      "SecurityMetricStrip"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "frontend/components/aegis/SeverityIndicator.tsx",
+    "sha256": "c47f5a48f791926453e5263d6bf58d9e52d2f06d6661b3182e4e5ec81627e16e",
+    "symbols": [
+      "SeverityIndicator"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "frontend/components/aegis/TechnicalJsonViewer.tsx",
+    "sha256": "4886edb9c2f7973b83f80deecbd03c1b37764991edcedfda8fb82046ef56f789",
+    "symbols": [
+      "TechnicalJsonViewer"
+    ],
+    "dependencies": [
+      "import { useState } from \"react\";"
+    ]
+  },
+  {
+    "path": "frontend/components/layout/app-shell.tsx",
+    "sha256": "688577bdc39edcff96ce5b6ecd0862b638b3313de7e586caa728bd3fdb37a449",
+    "symbols": [
+      "AppShell"
+    ],
+    "dependencies": [
+      "import { useQuery } from \"@tanstack/react-query\";",
+      "import {",
+      "import Link from \"next/link\";",
+      "import { usePathname, useRouter } from \"next/navigation\";",
+      "import { ReactNode, useEffect, useState } from \"react\";",
+      "import {",
+      "import { API_BASE } from \"@/lib/api\";",
+      "import { useAuth } from \"@/lib/auth-context\";"
+    ]
+  },
+  {
+    "path": "frontend/components/ui/aegis-logo.tsx",
+    "sha256": "08e09ce847fb7ad5d29bcf5777fe078508bf9c6a7a544f12091abe78a996467f",
+    "symbols": [
+      "PRODUCT_NAME",
+      "PRODUCT_SUBTITLE",
+      "AegisLogo"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "frontend/components/ui/severity-badge.tsx",
+    "sha256": "e85c085dad39931e3dfb3fb35469035f2f6accf7090baa86f313f979a6192dd3",
+    "symbols": [
+      "SeverityBadge"
+    ],
+    "dependencies": []
+  }
+]

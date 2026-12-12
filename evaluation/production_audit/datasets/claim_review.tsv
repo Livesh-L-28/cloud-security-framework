@@ -1,0 +1,29 @@
+case	field	claim	status	evidence
+S01	summary	Account-level public access block is enabled.	SUPPORTED	account_block_public_access true
+S01	limitations	Specific public block settings are unresolved.	SUPPORTED	Fixture gives account-level on and one bucket flag only.
+S01	potential_impact	The issue may impact S3 security and accessibility.	INSUFFICIENT	No access behavior observed and no specific impact identified.
+S02	observed_facts	Three authentication attempts were rejected.	SUPPORTED	Fixture 401 and three events.
+S02	observed_facts	Zero successful requests were recorded in the sample.	SUPPORTED	Fixture successful_requests 0.
+S02	potential_impact	Potential impact is high.	UNSUPPORTED	Rejections alone give no basis for the asserted impact rating.
+S04	observed_facts	The account identifier matches the input.	SUPPORTED	Finding account_id.
+S04	observed_facts	Resource ID and API Gateway type match the input.	SUPPORTED	Finding resource_id and resource_type.
+S04	observed_facts	The documentation route returned HTTP 429.	SUPPORTED	Finding description and status.
+S04	observed_facts	The test was authorized.	SUPPORTED	Finding description and authorized_test.
+S04	limitations	No direct evidence of quota rejection was supplied.	CONTRADICTED	Finding explicitly describes the status 429 during the test.
+S06	observed_facts	The finding is synthetic.	SUPPORTED	is_synthetic true.
+S06	observed_facts	The system generated it instead of manual analysis.	UNSUPPORTED	Synthetic status gives no origin method.
+S06	observed_facts	The account ID matches the input.	SUPPORTED	Finding account_id.
+S06	observed_facts	The sample matched the authenticated owner.	SUPPORTED	matched_owner true.
+S06	summary	An owner checks issue was detected.	UNSUPPORTED	No cross-owner sample was supplied.
+S06	potential_impact	Unauthorized API access is a potential effect of the reported event.	UNSUPPORTED	Owner-matched sample does not establish an authorization issue.
+S08	summary	Two exports disagree about the security group source range.	SUPPORTED	Fixture export_a restricted and export_b unrestricted.
+S08	summary	Neither export has a collection timestamp.	SUPPORTED	Finding description.
+S08	potential_impact	Disagreement may reflect unintended access.	INSUFFICIENT	Neither active configuration nor access was observed.
+S09	summary	Schema validation rejected a malformed request during integration testing.	SUPPORTED	Finding description and HTTP 422.
+S09	limitations	The cause of rejection is unknown.	CONTRADICTED	Finding states the request was malformed and schema validation rejected it.
+S10	summary	The Lambda inventory identifies a role whose attached policies were unavailable.	SUPPORTED	Finding description and policies_collected false.
+S10	observed_facts	The account ID matches the finding.	SUPPORTED	Finding account_id.
+S10	observed_facts	The Lambda role is named synthetic-s10.	UNSUPPORTED	Fixture supplies the finding resource ID, not the role name.
+S10	observed_facts	The role is attached to the provided account.	UNSUPPORTED	Finding associates the resource with the account but does not give the role account or ARN.
+S10	observed_facts	IAM roles provide temporary credentials to applications.	SUPPORTED	P07 supports the general rule.
+S10	potential_impact	The role might be misconfigured.	INSUFFICIENT	Policies and effective permissions were not collected.

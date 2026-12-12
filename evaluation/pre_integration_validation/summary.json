@@ -1,0 +1,14 @@
+{
+  "overall_status": "PASS_CONTROLLED_INTEGRATION",
+  "t1_regression": "109/109",
+  "t2_rag_hybrid_reranked": {"hit_at_5": 1.0, "recall_at_5": 1.0, "mrr": 0.9285, "p50_ms": 580.11},
+  "t3_verifier_200": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+  "t4_correlation_exp_b": {"tp": 50, "fp": 0, "tn": 50, "fn": 0, "precision": 1.0, "recall": 1.0},
+  "t5_backend_e2e": "10/10 passed, npm_audit=0 vulnerabilities",
+  "t6_playwright_browser": {"routes_loaded": "12/12", "root_cause": "NEXT_PUBLIC_API_URL baked to localhost:8000 at build time"},
+  "t7_500_scenarios": {"total": 500, "answerable_verified": "375/375", "unanswerable_safe": "125/125", "unauthorized_exec": 0},
+  "t8_latency_ms": {"min": 288.6, "p50": 604.4, "p95": 1872.7, "p99": 2463.1, "max": 16686.6},
+  "t8_http_load_100_10c": {"ok": "100/100", "p50_ms": 11.71, "p95_ms": 271.77, "max_ms": 275.06},
+  "t9_docker_compose": "COMPOSE_CONFIG_VALID",
+  "t10_langgraph_60": {"answerable_verified": "45/45", "unanswerable_safe": "15/15", "unauthorized_exec": 0}
+}

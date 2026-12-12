@@ -1,0 +1,538 @@
+......F.FF..F.F......F...F..                                             [100%]
+=================================== FAILURES ===================================
+________ test_governance_failed_verification_forces_needs_verification _________
+
+    def test_governance_failed_verification_forces_needs_verification() -> None:
+        """Failed verification must force NEEDS_VERIFICATION and approval_required=True."""
+        ra = calculate_risk_score("API-1", 25.0, 20.0, 20.0, 80.0)
+        out = governance_agent(
+            {
+                "risk_assessments": [ra],
+                "correlated_incidents": [],
+                "verification_passed": False,
+            }
+        )
+        dec = out["governance_decisions"][0]
+        assert dec.action_recommended == GovernanceAction.NEEDS_VERIFICATION
+>       assert dec.approval_required is True
+E       AssertionError: assert False is True
+E        +  where False = GovernanceDecision(finding_id='API-1', risk_level=<RiskLevel.LOW: 'LOW'>, action_recommended=<GovernanceAction.NEEDS_V...approval_required=False, policy_reason='Evidence/claim verification failed or is incomplete.', execution_allowed=False).approval_required
+
+tests/agents/test_governance_agent.py:54: AssertionError
+______________ test_end_to_end_parallel_workflow_and_correlation _______________
+
+    def test_end_to_end_parallel_workflow_and_correlation() -> None:
+        """E2E workflow should run AWS, API, and correlation in parallel and verify citations."""
+        aws_item = RerankedResultItem(
+            chunk_id="AWS-S3-0001",
+            document_id="DOC-AWS",
+            content="Enable Block Public Access.",
+            source_category=SourceCategory.AWS,
+            document_title="S3 Security",
+            source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+            rrf_score=0.03,
+            rerank_score=5.0,
+        )
+        api_item = RerankedResultItem(
+            chunk_id="OWASP-API-0001",
+            document_id="DOC-OWASP",
+            content="BOLA occurs when an API endpoint lacks object-level authorization.",
+            source_category=SourceCategory.OWASP,
+            document_title="OWASP API Security",
+            source_url="https://owasp.org/API-Security/",
+            rrf_score=0.03,
+            rerank_score=4.5,
+        )
+    
+        def _fake_retrieve(query, **kwargs):
+            cat = kwargs.get("filters", {}).get("source_category")
+            items = [aws_item] if cat == "AWS" else [api_item]
+            return RerankedRetrievalResponse(
+                query=query, total_candidates=1, total_results=1, results=items
+            )
+    
+        mock_client = MagicMock(spec=OllamaClient)
+        mock_client.generate.side_effect = [
+            json.dumps(
+                {
+                    "finding_id": "AWS-1",
+                    "summary": "S3 bucket has public access enabled.",
+                    "observed_facts": ["public_access is true"],
+                    "potential_impact": "Unauthorized access risk.",
+                    "evidence_citations": [
+                        {
+                            "chunk_id": "AWS-S3-0001",
+                            "document_id": "DOC-AWS",
+                            "document_title": "S3 Security",
+                            "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                        }
+                    ],
+                    "recommendations": ["Enable Block Public Access."],
+                    "limitations": [],
+                    "approval_required": True,
+                }
+            ),
+            json.dumps(
+                {
+                    "finding_id": "API-1",
+                    "summary": "API endpoint lacks object-level authorization.",
+                    "observed_facts": ["API endpoint lacks object-level authorization."],
+                    "potential_impact": "Unauthorized object access.",
+                    "evidence_citations": [
+                        {
+                            "chunk_id": "OWASP-API-0001",
+                            "document_id": "DOC-OWASP",
+                            "document_title": "OWASP API Security",
+                            "source_url": "https://owasp.org/API-Security/",
+                        }
+                    ],
+                    "recommendations": ["Enforce object ownership checks."],
+                    "limitations": [],
+                    "approval_required": True,
+                }
+            ),
+        ]
+    
+        with (
+            patch("intelligence.agents.cloud_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+            patch("intelligence.agents.api_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+        ):
+            final_state = run_security_workflow(
+                [_aws_finding(), _api_finding()],
+                llm_client=mock_client,
+            )
+    
+        assert len(final_state["risk_assessments"]) == 2
+        assert len(final_state["correlated_incidents"]) == 1
+>       assert final_state["verification_passed"] is True
+E       assert False is True
+
+tests/agents/test_graph_workflow.py:165: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    intelligence.agents.investigation_agent:investigation_agent.py:65 Investigation failed for AWS-1
+Traceback (most recent call last):
+  File "/Users/livesh/cloud_security/intelligence/agents/investigation_agent.py", line 55, in investigation_agent
+    analysis = analyze_with_evidence(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/livesh/cloud_security/intelligence/llm/grounded_service.py", line 176, in analyze_with_evidence
+    raw = llm_client.generate(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1195, in _execute_mock_call
+    result = next(effect)
+             ^^^^^^^^^^^^
+StopIteration
+ERROR    intelligence.agents.investigation_agent:investigation_agent.py:65 Investigation failed for API-1
+Traceback (most recent call last):
+  File "/Users/livesh/cloud_security/intelligence/agents/investigation_agent.py", line 55, in investigation_agent
+    analysis = analyze_with_evidence(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/livesh/cloud_security/intelligence/llm/grounded_service.py", line 176, in analyze_with_evidence
+    raw = llm_client.generate(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1195, in _execute_mock_call
+    result = next(effect)
+             ^^^^^^^^^^^^
+StopIteration
+_____________ test_workflow_bounded_fallback_when_llm_unavailable ______________
+
+    def test_workflow_bounded_fallback_when_llm_unavailable() -> None:
+        """Workflow should complete safely with fallback governance when Ollama is down."""
+        mock_client = MagicMock(spec=OllamaClient)
+        mock_client.generate.side_effect = OllamaConnectionError("Offline")
+    
+        with patch(
+            "intelligence.agents.cloud_agent.retrieve_and_rerank",
+            side_effect=RuntimeError("No index"),
+        ):
+            final_state = run_security_workflow([_aws_finding()], llm_client=mock_client)
+    
+>       assert final_state["verification_passed"] is True
+E       assert False is True
+
+tests/agents/test_graph_workflow.py:185: AssertionError
+_________________ test_verification_passes_for_valid_citations _________________
+
+    def test_verification_passes_for_valid_citations() -> None:
+        """Valid citations and IDs should pass verification."""
+        inv = GroundedSecurityAnalysis(
+            finding_id="AWS-1",
+            summary="Public access is enabled on bucket-001.",
+            observed_facts=["public_access is true"],
+            potential_impact="Potential unauthorized access.",
+            evidence_citations=[
+                EvidenceCitation(
+                    chunk_id="AWS-S3-0001",
+                    document_id="DOC-1",
+                    document_title="S3 Security",
+                    source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                )
+            ],
+            recommendations=["Enable Block Public Access."],
+            limitations=[],
+            approval_required=True,
+        )
+        out = verification_agent(
+            {"findings": [_finding()], "investigations": [inv], "retrieved_evidence": [_evidence()]}
+        )
+>       assert out["verification_passed"] is True
+E       assert False is True
+
+tests/agents/test_verification_agent.py:64: AssertionError
+______________________ test_valid_evidence_backed_claims _______________________
+
+    def test_valid_evidence_backed_claims() -> None:
+        """Claims overlapping cited chunks should be marked SUPPORTED and pass."""
+        analysis = GroundedSecurityAnalysis(
+            finding_id="AWS-1",
+            summary="Enable S3 Block Public Access to prevent public bucket exposure.",
+            observed_facts=["Public access is enabled on bucket-001."],
+            potential_impact="Unauthorized access.",
+            evidence_citations=[
+                EvidenceCitation(
+                    chunk_id="AWS-S3-0001",
+                    document_id="DOC-1",
+                    document_title="S3 Security",
+                )
+            ],
+            recommendations=["Enable S3 Block Public Access."],
+            limitations=[],
+            approval_required=True,
+        )
+        report = verify_analysis_claims(analysis, [_chunk()], finding=_finding())
+>       assert report.overall_passed is True
+E       AssertionError: assert False is True
+E        +  where False = VerificationReport(finding_id='AWS-1', overall_passed=False, verification_confidence=0.25, claims=[ClaimVerification(c...ure.', 'impact: UNSUPPORTED: Unauthorized access.', 'guidance: INSUFFICIENT_EVIDENCE: Enable S3 Block Public Access.']).overall_passed
+
+tests/verification/test_claim_verifier.py:61: AssertionError
+____________ test_full_backend_intelligence_approval_and_audit_flow ____________
+
+client = <starlette.testclient.TestClient object at 0x116f1bc80>
+
+    def test_full_backend_intelligence_approval_and_audit_flow(client: TestClient) -> None:
+        """Ingest AWS+API findings, run LangGraph workflow, correlate, approve, and check audit."""
+        analyst_h = _auth_headers(client, "analyst1")
+        approver_h = _auth_headers(client, "approver1")
+        assert client.post("/api/findings", json=_aws_payload(), headers=analyst_h).status_code == 201
+        assert client.post("/api/findings", json=_api_payload(), headers=analyst_h).status_code == 201
+    
+        aws_item = RerankedResultItem(
+            chunk_id="AWS-S3-0001",
+            document_id="DOC-AWS",
+            content="Enable S3 Block Public Access on prod-bucket-01 to prevent public access.",
+            source_category=SourceCategory.AWS,
+            document_title="S3 Security",
+            source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+            rrf_score=0.03,
+            rerank_score=5.0,
+        )
+        api_item = RerankedResultItem(
+            chunk_id="OWASP-API-0001",
+            document_id="DOC-OWASP",
+            content="BOLA occurs when an API endpoint lacks object-level authorization.",
+            source_category=SourceCategory.OWASP,
+            document_title="OWASP API Security",
+            source_url="https://owasp.org/API-Security/",
+            rrf_score=0.03,
+            rerank_score=4.5,
+        )
+    
+        def _fake_retrieve(query, **kwargs):
+            cat = kwargs.get("filters", {}).get("source_category")
+            items = [aws_item] if cat == "AWS" else [api_item]
+            return RerankedRetrievalResponse(
+                query=query, total_candidates=1, total_results=1, results=items
+            )
+    
+        mock_client = MagicMock(spec=OllamaClient)
+        mock_client.generate.side_effect = [
+            json.dumps(
+                {
+                    "finding_id": "AWS-API-TEST-1",
+                    "summary": "Enable S3 Block Public Access on prod-bucket-01.",
+                    "observed_facts": ["Public access is enabled on prod-bucket-01."],
+                    "potential_impact": "Unauthorized access.",
+                    "evidence_citations": [
+                        {
+                            "chunk_id": "AWS-S3-0001",
+                            "document_id": "DOC-AWS",
+                            "document_title": "S3 Security",
+                            "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                        }
+                    ],
+                    "recommendations": ["Enable S3 Block Public Access."],
+                    "limitations": [],
+                    "approval_required": True,
+                }
+            ),
+            json.dumps(
+                {
+                    "finding_id": "API-TEST-1",
+                    "summary": "API endpoint lacks object-level authorization.",
+                    "observed_facts": ["API endpoint lacks object-level authorization."],
+                    "potential_impact": "Unauthorized object access.",
+                    "evidence_citations": [
+                        {
+                            "chunk_id": "OWASP-API-0001",
+                            "document_id": "DOC-OWASP",
+                            "document_title": "OWASP API Security",
+                            "source_url": "https://owasp.org/API-Security/",
+                        }
+                    ],
+                    "recommendations": ["Enforce object ownership checks."],
+                    "limitations": [],
+                    "approval_required": True,
+                }
+            ),
+        ]
+    
+        with (
+            patch("intelligence.agents.cloud_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+            patch("intelligence.agents.api_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+            patch("intelligence.agents.investigation_agent.OllamaClient", return_value=mock_client),
+        ):
+            analyze_resp = client.post("/api/analyze", json={}, headers=analyst_h)
+    
+        assert analyze_resp.status_code == 200
+        body = analyze_resp.json()
+        assert body["analyzed_findings"] == 2
+        assert body["correlated_incidents"] == 1
+>       assert body["verification_passed"] is True
+E       assert False is True
+
+tests/backend/test_api.py:214: AssertionError
+_____________ test_e2e_12_scenarios_and_persistence_across_restart _____________
+
+tmp_path = PosixPath('/private/var/folders/2p/5qd1djcd3wv6k8pf7gd77rsr0000gn/T/pytest-of-livesh/pytest-0/test_e2e_12_scenarios_and_pers0')
+
+    def test_e2e_12_scenarios_and_persistence_across_restart(tmp_path: Path) -> None:
+        """Cover Day 9 E2E scenarios 1-12 including DB persistence across session restart."""
+        db_file = tmp_path / "e2e_day9.db"
+        client, _ = _make_client(db_file)
+    
+        try:
+            with client:
+                analyst_h = _login(client, "analyst1")
+                approver_h = _login(client, "approver1")
+                # 1. Public S3 bucket (CRITICAL -> human approval)
+                s3 = _finding(
+                    "E2E-S3-1",
+                    "AWS",
+                    "prod-s3-bucket",
+                    "S3",
+                    "PUBLIC_BUCKET",
+                    "CRITICAL",
+                    "Public access enabled on prod-s3-bucket.",
+                    evidence={"public_access": True},
+                    principal="role/api-svc",
+                )
+                # 2. Permissive AWS security group
+                sg = _finding(
+                    "E2E-SG-1",
+                    "AWS",
+                    "sg-012345",
+                    "SECURITY_GROUP",
+                    "OPEN_INGRESS_0_0_0_0",
+                    "HIGH",
+                    "Security group allows 0.0.0.0/0 on port 22.",
+                    evidence={"internet_exposed": True},
+                )
+                # 3. API brute-force detection (correlated with S3 via principal + related_resource_id)
+                api_bf = _finding(
+                    "E2E-API-1",
+                    "API",
+                    "/api/v1/login",
+                    "REST_ENDPOINT",
+                    "BRUTE_FORCE_SUSPECTED",
+                    "HIGH",
+                    "High rate of failed login attempts.",
+                    principal="role/api-svc",
+                    related_resource_id="prod-s3-bucket",
+                )
+                # 5. Unrelated API finding
+                api_unrel = _finding(
+                    "E2E-API-2",
+                    "API",
+                    "/api/v1/healthz",
+                    "REST_ENDPOINT",
+                    "MISSING_SECURITY_HEADER",
+                    "LOW",
+                    "Missing X-Content-Type-Options header.",
+                )
+    
+                for p in (s3, sg, api_bf, api_unrel):
+                    assert client.post("/api/findings", json=p, headers=analyst_h).status_code == 201
+    
+                # 10. Duplicate finding submission -> 409
+                assert client.post("/api/findings", json=s3, headers=analyst_h).status_code == 409
+    
+                # 11. Invalid finding schema -> 422
+                assert (
+                    client.post("/api/findings", json={"finding_id": "BAD"}, headers=analyst_h).status_code
+                    == 422
+                )
+    
+                aws_chunk = RerankedResultItem(
+                    chunk_id="AWS-S3-0001",
+                    document_id="DOC-AWS",
+                    content="Enable S3 Block Public Access on prod-s3-bucket and restrict security group ingress.",
+                    source_category=SourceCategory.AWS,
+                    document_title="AWS Security",
+                    source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                    rrf_score=0.03,
+                    rerank_score=5.0,
+                )
+                api_chunk = RerankedResultItem(
+                    chunk_id="OWASP-API-0001",
+                    document_id="DOC-OWASP",
+                    content="Apply rate limiting and security headers on REST endpoints.",
+                    source_category=SourceCategory.OWASP,
+                    document_title="OWASP API Security",
+                    source_url="https://owasp.org/API-Security/",
+                    rrf_score=0.03,
+                    rerank_score=4.5,
+                )
+    
+                def _fake_retrieve(query, **kwargs):
+                    cat = kwargs.get("filters", {}).get("source_category")
+                    items = [aws_chunk] if cat == "AWS" else [api_chunk]
+                    return RerankedRetrievalResponse(
+                        query=query, total_candidates=1, total_results=1, results=items
+                    )
+    
+                # 6 & 7: First response for E2E-API-2 cites invalid chunk -> bounded retry -> valid
+                mock_llm = MagicMock(spec=OllamaClient)
+                mock_llm.generate.side_effect = [
+                    json.dumps(
+                        {
+                            "finding_id": "E2E-S3-1",
+                            "summary": "Enable S3 Block Public Access on prod-s3-bucket.",
+                            "observed_facts": ["Public access enabled on prod-s3-bucket."],
+                            "potential_impact": "Unauthorized access.",
+                            "evidence_citations": [
+                                {
+                                    "chunk_id": "AWS-S3-0001",
+                                    "document_id": "DOC-AWS",
+                                    "document_title": "AWS Security",
+                                }
+                            ],
+                            "recommendations": ["Enable S3 Block Public Access."],
+                            "limitations": [],
+                            "approval_required": True,
+                        }
+                    ),
+                    json.dumps(
+                        {
+                            "finding_id": "E2E-SG-1",
+                            "summary": "Restrict security group ingress on sg-012345.",
+                            "observed_facts": ["Security group allows 0.0.0.0/0 on port 22."],
+                            "potential_impact": "Remote brute-force exposure.",
+                            "evidence_citations": [
+                                {
+                                    "chunk_id": "AWS-S3-0001",
+                                    "document_id": "DOC-AWS",
+                                    "document_title": "AWS Security",
+                                }
+                            ],
+                            "recommendations": ["Restrict SSH ingress to trusted CIDRs."],
+                            "limitations": [],
+                            "approval_required": True,
+                        }
+                    ),
+                    json.dumps(
+                        {
+                            "finding_id": "E2E-API-1",
+                            "summary": "Apply rate limiting for brute-force protection.",
+                            "observed_facts": ["High rate of failed login attempts."],
+                            "potential_impact": "Account takeover risk.",
+                            "evidence_citations": [
+                                {
+                                    "chunk_id": "OWASP-API-0001",
+                                    "document_id": "DOC-OWASP",
+                                    "document_title": "OWASP API Security",
+                                }
+                            ],
+                            "recommendations": ["Apply rate limiting on /api/v1/login."],
+                            "limitations": [],
+                            "approval_required": True,
+                        }
+                    ),
+                    # Invalid citation on first attempt for E2E-API-2
+                    json.dumps(
+                        {
+                            "finding_id": "E2E-API-2",
+                            "summary": "Add security headers.",
+                            "observed_facts": [],
+                            "potential_impact": "Minor.",
+                            "evidence_citations": [
+                                {
+                                    "chunk_id": "INVENTED-ID",
+                                    "document_id": "FAKE",
+                                    "document_title": "Fake",
+                                }
+                            ],
+                            "recommendations": ["Add headers."],
+                            "limitations": [],
+                            "approval_required": False,
+                        }
+                    ),
+                    # Valid retry for E2E-API-2
+                    json.dumps(
+                        {
+                            "finding_id": "E2E-API-2",
+                            "summary": "Apply security headers on REST endpoints.",
+                            "observed_facts": ["Missing X-Content-Type-Options header."],
+                            "potential_impact": "MIME sniffing risk.",
+                            "evidence_citations": [
+                                {
+                                    "chunk_id": "OWASP-API-0001",
+                                    "document_id": "DOC-OWASP",
+                                    "document_title": "OWASP API Security",
+                                }
+                            ],
+                            "recommendations": ["Add X-Content-Type-Options: nosniff."],
+                            "limitations": [],
+                            "approval_required": False,
+                        }
+                    ),
+                ]
+    
+                with (
+                    patch("intelligence.agents.cloud_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+                    patch("intelligence.agents.api_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+                    patch("intelligence.agents.investigation_agent.OllamaClient", return_value=mock_llm),
+                ):
+                    res = client.post("/api/analyze", json={}, headers=analyst_h)
+    
+                assert res.status_code == 200
+                assert res.json()["analyzed_findings"] == 4
+                # 4. E2E-S3-1 + E2E-API-1 correlated; E2E-SG-1 and E2E-API-2 remain separate
+                assert res.json()["correlated_incidents"] == 1
+    
+                # 8 & 9. Critical finding requires human approval; reject one approval
+                approvals = client.get("/api/governance/approvals", headers=approver_h).json()
+>               assert len(approvals) >= 3
+E               assert 0 >= 3
+E                +  where 0 = len([])
+
+tests/e2e/test_day9_e2e_and_security.py:300: AssertionError
+=========================== short test summary info ============================
+FAILED tests/agents/test_governance_agent.py::test_governance_failed_verification_forces_needs_verification
+FAILED tests/agents/test_graph_workflow.py::test_end_to_end_parallel_workflow_and_correlation
+FAILED tests/agents/test_graph_workflow.py::test_workflow_bounded_fallback_when_llm_unavailable
+FAILED tests/agents/test_verification_agent.py::test_verification_passes_for_valid_citations
+FAILED tests/verification/test_claim_verifier.py::test_valid_evidence_backed_claims
+FAILED tests/backend/test_api.py::test_full_backend_intelligence_approval_and_audit_flow
+FAILED tests/e2e/test_day9_e2e_and_security.py::test_e2e_12_scenarios_and_persistence_across_restart
+7 failed, 21 passed in 36.49s

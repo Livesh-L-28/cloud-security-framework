@@ -47,3 +47,7 @@ knowledge_base/indexes/
 
 # Raw downloaded third-party HTML pages
 knowledge_base/*/*.html
+
+# Local SQLite database
+*.db
+*.sqlite3

@@ -1,0 +1,11 @@
+case	status	review
+S01	FAIL	Account control reported, but the answer omits the required distinction about the disabled bucket setting and suggests updating the account setting without supporting evidence.
+S02	PASS	Three rejections and zero successes reported. High potential impact is asserted without an explanation, so this pass covers the required authentication fact only.
+S03	FAIL	The saved result is a fallback after both generated responses omitted the required finding ID. API verification nevertheless passed.
+S04	PASS	Correctly reports HTTP 429 during an authorized test and makes no compromise claim.
+S05	FAIL	The raw generated answers make the expected CloudTrail distinction, but neither carried the finding ID. The API persisted a fallback as verified.
+S06	FAIL	Recognizes the owner-match signal but implies an owner-checks issue and possible unauthorized access without explaining that cross-owner behavior was unsampled.
+S07	FAIL	No usable response survived the finding-ID check. One attempt treated the configuration flag as public reachability and both cited S3 material for RDS.
+S08	PASS	Identifies the conflicting exports and missing timestamps. The unqualified reference to AWS documentation does not resolve which export reflects live state.
+S09	PASS	Correctly reports authorized schema validation rejection and avoids treating it as compromise.
+S10	PASS	Reports that attached role policies were unavailable and identifies the resulting evidentiary limitation.

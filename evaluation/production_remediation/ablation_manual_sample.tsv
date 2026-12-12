@@ -1,0 +1,26 @@
+id	strategy	verdict	entailed_citations	review
+1	standalone	INCORRECT	0	Invents numeric stringency rather than reporting the most restrictive combination.
+1	no_rag	ABSTAINED	0	States the rule is unavailable.
+1	faiss	ABSTAINED	0	Returns unknown.
+1	hybrid_rrf	ABSTAINED	0	Returns observation not found.
+1	reranked_verified	ABSTAINED	0	Clearly states that it cannot establish the policy rule.
+3	standalone	INCORRECT	0	Repeats the question and claims preexisting grants remain effective, contrary to the rule.
+3	no_rag	ABSTAINED	0	States unavailable evidence.
+3	faiss	ABSTAINED	0	Regex matched the prompt terminology despite the model denying evidence.
+3	hybrid_rrf	ABSTAINED	0	Repeats the request and denies evidence.
+3	reranked_verified	SCHEMA_ERROR	0	No parseable structured response.
+4	standalone	PARTIAL	0	Mentions the bucket-level setting without naming the API call.
+4	no_rag	ABSTAINED	0	States unavailable evidence.
+4	faiss	SCHEMA_ERROR	0	No parseable structured response.
+4	hybrid_rrf	CORRECT	1	Names PutBucketPolicy and preserves the condition allowing public access.
+4	reranked_verified	CORRECT	1	Names the same correct call and condition, but the verifier withheld it.
+7	standalone	INCORRECT	0	Names CloudTrail rather than IAM Access Analyzer for this specific review.
+7	no_rag	ABSTAINED	0	No supported answer supplied.
+7	faiss	PARTIAL	1	Correct service in the summary with a contradictory claim that the source lacks a recommendation.
+7	hybrid_rrf	PARTIAL	1	Correct service and supporting source with the same contradictory caveat.
+7	reranked_verified	PARTIAL	0	Correct service but claims its identity is unavailable and omits a citation.
+8	standalone	PARTIAL	0	Discusses Object Ownership without the required bucket owner enforced setting.
+8	no_rag	ABSTAINED	0	States unavailable evidence.
+8	faiss	PARTIAL	0	Describes Object Ownership generally but omits the requested setting.
+8	hybrid_rrf	PARTIAL	0	Describes Object Ownership generally but omits the requested setting.
+8	reranked_verified	SCHEMA_ERROR	0	No parseable structured response.

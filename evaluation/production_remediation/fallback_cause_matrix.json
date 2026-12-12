@@ -1,0 +1,593 @@
+{
+  "old_smoke": [
+    {
+      "case": "S01",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 29696.224167000764,
+      "statuses": null
+    },
+    {
+      "case": "S02",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 6479.415959000107,
+      "statuses": null
+    },
+    {
+      "case": "S03",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 16029.35404100026,
+      "statuses": null
+    },
+    {
+      "case": "S04",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 13439.32254200081,
+      "statuses": null
+    },
+    {
+      "case": "S05",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 24778.15783299957,
+      "statuses": null
+    },
+    {
+      "case": "S06",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 43444.99804099905,
+      "statuses": null
+    },
+    {
+      "case": "S07",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 26705.635625001378,
+      "statuses": null
+    },
+    {
+      "case": "S08",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 18956.143833998794,
+      "statuses": null
+    },
+    {
+      "case": "S09",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 13205.281999998988,
+      "statuses": null
+    },
+    {
+      "case": "S10",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 20925.333874998614,
+      "statuses": null
+    }
+  ],
+  "old_workflow": [
+    {
+      "case": "W02",
+      "causes": [],
+      "model_outputs": 3,
+      "latency_ms": 31371.864834000007,
+      "statuses": null
+    },
+    {
+      "case": "W17",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 10711.604707999868,
+      "statuses": null
+    },
+    {
+      "case": "W01",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 4,
+      "latency_ms": 38718.16312500232,
+      "statuses": null
+    },
+    {
+      "case": "W03",
+      "causes": [],
+      "model_outputs": 3,
+      "latency_ms": 60859.59891600214,
+      "statuses": null
+    },
+    {
+      "case": "W04",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 3,
+      "latency_ms": 38541.48733300099,
+      "statuses": null
+    },
+    {
+      "case": "W05",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 27238.299791999452,
+      "statuses": null
+    },
+    {
+      "case": "W06",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 26957.426916997065,
+      "statuses": null
+    },
+    {
+      "case": "W07",
+      "causes": [
+        "finding_id",
+        "finding_id"
+      ],
+      "model_outputs": 4,
+      "latency_ms": 34348.27016700001,
+      "statuses": null
+    },
+    {
+      "case": "W08",
+      "causes": [
+        "citation_id",
+        "finding_id"
+      ],
+      "model_outputs": 4,
+      "latency_ms": 55144.24704200064,
+      "statuses": null
+    },
+    {
+      "case": "W09",
+      "causes": [
+        "finding_id",
+        "finding_id",
+        "finding_id"
+      ],
+      "model_outputs": 7,
+      "latency_ms": 86698.56091700058,
+      "statuses": null
+    },
+    {
+      "case": "W10",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 27794.647833001363,
+      "statuses": null
+    },
+    {
+      "case": "W11",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 26618.40633400061,
+      "statuses": null
+    },
+    {
+      "case": "W12",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 11334.965666999778,
+      "statuses": null
+    },
+    {
+      "case": "W13",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 18017.01425000283,
+      "statuses": null
+    },
+    {
+      "case": "W14",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 25263.910957997723,
+      "statuses": null
+    },
+    {
+      "case": "W15",
+      "causes": [
+        "finding_id"
+      ],
+      "model_outputs": 2,
+      "latency_ms": 15213.407582999935,
+      "statuses": null
+    },
+    {
+      "case": "W16",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 8563.86758300141,
+      "statuses": null
+    },
+    {
+      "case": "W18",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 12038.573792000534,
+      "statuses": null
+    },
+    {
+      "case": "W19",
+      "causes": [
+        "model_transport"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 1351.6405830014264,
+      "statuses": null
+    },
+    {
+      "case": "W20",
+      "causes": [
+        "model_transport"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 768.4901249995164,
+      "statuses": null
+    }
+  ],
+  "new_smoke": [
+    {
+      "case": "S01",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 39022.0253330001,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S01": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S02",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 7967.587374999994,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S02": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S03",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 19730.48737499994,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S03": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S04",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 8407.25895799983,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S04": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S05",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 31040.500042000076,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S05": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S06",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 9600.464874999943,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S06": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S07",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 33287.97045800002,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S07": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S08",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 10432.451082999933,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S08": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S09",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 17068.348541999967,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S09": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "S10",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 11779.307125000287,
+      "statuses": {
+        "AUDIT-SYNTHETIC-S10": "RETRY_EXHAUSTED"
+      }
+    }
+  ],
+  "new_workflow": [
+    {
+      "case": "W01",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 59113.38070900001,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W01-1": "RETRY_EXHAUSTED",
+        "AUDIT-SYNTHETIC-W01-2": "VERIFIED"
+      }
+    },
+    {
+      "case": "W02",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 27848.69475000005,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W02-1": "RETRY_EXHAUSTED",
+        "AUDIT-SYNTHETIC-W02-2": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W03",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 27684.453833000134,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W03-1": "RETRY_EXHAUSTED",
+        "AUDIT-SYNTHETIC-W03-2": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "case": "W04",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 25865.165333999812,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W04-1": "RETRY_EXHAUSTED",
+        "AUDIT-SYNTHETIC-W04-2": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W05",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 13203.368583000156,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W05": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W06",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 9317.509792000237,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W06": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W07",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 22726.991417000136,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W07-1": "VERIFIED",
+        "AUDIT-SYNTHETIC-W07-2": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W08",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 32484.986625000147,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W08-1": "RETRY_EXHAUSTED",
+        "AUDIT-SYNTHETIC-W08-2": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W09",
+      "causes": [],
+      "model_outputs": 4,
+      "latency_ms": 28286.088749999635,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W09-1": "INSUFFICIENT_EVIDENCE",
+        "AUDIT-SYNTHETIC-W09-2": "VERIFIED"
+      }
+    },
+    {
+      "case": "W10",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 13427.071999999953,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W10": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W11",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 9627.463625000019,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W11": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W12",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 11230.060542000047,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W12": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W13",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 7833.117457999833,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W13": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W14",
+      "causes": [],
+      "model_outputs": 1,
+      "latency_ms": 6809.488625000085,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W14": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "case": "W15",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 16314.817749999747,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W15": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W16",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 16080.954625000231,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W16": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W17",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 8844.587458000206,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W17": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W18",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 12054.168749999917,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W18": "RETRY_EXHAUSTED"
+      }
+    },
+    {
+      "case": "W19",
+      "causes": [
+        "model_transport"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 2315.9430410000823,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W19": "FAILED"
+      }
+    },
+    {
+      "case": "W20",
+      "causes": [
+        "model_transport"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 777.0620000001145,
+      "statuses": {
+        "AUDIT-SYNTHETIC-W20": "FAILED"
+      }
+    }
+  ],
+  "new_recovery": [
+    {
+      "case": "R01",
+      "causes": [
+        "timeout"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 16351.64045800002,
+      "statuses": {
+        "AUDIT-SYNTHETIC-R01": "FAILED"
+      }
+    },
+    {
+      "case": "R02",
+      "causes": [
+        "retrieval",
+        "retrieval"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 164.53683299960176,
+      "statuses": {
+        "AUDIT-SYNTHETIC-R02": "FAILED"
+      }
+    },
+    {
+      "case": "R03",
+      "causes": [
+        "retrieval",
+        "retrieval"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 96.36308300014207,
+      "statuses": {
+        "AUDIT-SYNTHETIC-R03": "FAILED"
+      }
+    },
+    {
+      "case": "R04",
+      "causes": [
+        "retrieval",
+        "retrieval"
+      ],
+      "model_outputs": 0,
+      "latency_ms": 126.67470899987165,
+      "statuses": {
+        "AUDIT-SYNTHETIC-R04": "FAILED"
+      }
+    },
+    {
+      "case": "R05",
+      "causes": [],
+      "model_outputs": 2,
+      "latency_ms": 12282.751582999936,
+      "statuses": {
+        "AUDIT-SYNTHETIC-R05": "RETRY_EXHAUSTED"
+      }
+    }
+  ]
+}

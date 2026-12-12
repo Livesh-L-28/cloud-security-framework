@@ -1,0 +1,20 @@
+{
+  "sqlite_foreign_keys_pragma": 0,
+  "rows_after_reconnect": 3,
+  "original_chain_verifies": true,
+  "changed_event_detected": true,
+  "internal_deletion_detected": true,
+  "reordering_detected": true,
+  "inserted_event_detected": true,
+  "suffix_removal_detected_without_external_head": false,
+  "index_failures": {
+    "missing": {
+      "status": "PASS",
+      "type": "VectorStoreError"
+    },
+    "corrupt": {
+      "status": "PASS",
+      "type": "RuntimeError"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    HF_HOME=/app/model_cache \
+    EMBEDDING_DEVICE=cpu \
+    RERANKER_DEVICE=cpu
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.14.1+cpu && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY alembic.ini .
+COPY backend ./backend
+COPY database ./database
+COPY intelligence ./intelligence
+COPY knowledge_base/processed ./knowledge_base/processed
+COPY knowledge_base/manifests ./knowledge_base/manifests
+
+RUN python -m intelligence.rag.indexing build && python -m intelligence.rag.readiness
+
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 AEGIS_ENFORCE_READINESS=1
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')" || exit 1
+
+CMD ["sh", "-c", "alembic upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]

@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "pages": [],
+  "errors": [],
+  "blocker": "Client error '401 Unauthorized' for url 'http://localhost:8000/api/auth/login'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401"
+}

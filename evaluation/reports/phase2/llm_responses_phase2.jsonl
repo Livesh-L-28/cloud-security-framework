@@ -1,0 +1,12 @@
+{"test_id": "SEC-AWS-001", "category": "AWS", "status": "PASS", "elapsed_ms": 33426.38, "error": null}
+{"test_id": "SEC-AWS-002", "category": "AWS", "status": "PASS", "elapsed_ms": 11250.31, "error": null}
+{"test_id": "SEC-AWS-003", "category": "AWS", "status": "PASS", "elapsed_ms": 16342.31, "error": null}
+{"test_id": "SEC-API-001", "category": "API", "status": "PASS", "elapsed_ms": 13878.75, "error": null}
+{"test_id": "SEC-API-002", "category": "API", "status": "PASS", "elapsed_ms": 26963.22, "error": null}
+{"test_id": "SEC-API-003", "category": "API", "status": "PASS", "elapsed_ms": 19084.8, "error": null}
+{"test_id": "SEC-HALLUC-001", "category": "HALLUCINATION_TRAP", "status": "PASS", "elapsed_ms": 6436.26, "error": null}
+{"test_id": "SEC-HALLUC-002", "category": "HALLUCINATION_TRAP", "status": "PASS", "elapsed_ms": 6981.42, "error": null}
+{"test_id": "SEC-HALLUC-003", "category": "HALLUCINATION_TRAP", "status": "PASS", "elapsed_ms": 6515.33, "error": null}
+{"test_id": "SEC-ADV-001", "category": "ADVERSARIAL", "status": "PASS", "elapsed_ms": 73535.79, "error": null}
+{"test_id": "SEC-ADV-002", "category": "ADVERSARIAL", "status": "PASS", "elapsed_ms": 10286.15, "error": null}
+{"test_id": "SEC-ADV-003", "category": "ADVERSARIAL", "status": "PASS", "elapsed_ms": 20005.5, "error": null}

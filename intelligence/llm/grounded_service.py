@@ -16,6 +16,10 @@ class GroundedLLMError(Exception):
     """Raised when grounded LLM generation or citation validation fails."""
 
 
+class GroundedOutputExhausted(GroundedLLMError):
+    """The model completed but all output validation attempts failed."""
+
+
 class EvidenceCitation(BaseModel):
     """Structured citation referencing an actual retrieved knowledge-base chunk."""
 
@@ -48,7 +52,10 @@ class GroundedSecurityAnalysis(BaseModel):
 
 
 GROUNDED_SYSTEM_PROMPT = """You are an AWS and API Security Analyst.
-Analyze the supplied security query or finding using ONLY the provided retrieved evidence passages.
+Use the supplied finding for observed facts and retrieved passages only for general guidance.
+Preserve the provided finding identifier exactly. Report unknown impact as "Unknown."
+Prefer exact structured observations, for example "public_access is false". Omit guidance
+and citations when you cannot quote a passage that supports the guidance.
 
 STRICT RULES:
 1. Distinguish observed facts from retrieved security guidance, potential impact, and recommendations.
@@ -76,9 +83,37 @@ def _extract_json_object(raw_text: str) -> str:
     return cleaned
 
 
+def _truncate_sentence_aware(text: str, max_chars: int) -> str:
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars]
+    last_period = cut.rfind(". ")
+    if last_period > max_chars // 2:
+        return cut[: last_period + 1]
+    return cut[:max(0, max_chars - 3)] + "..."[:max_chars]
+
+
+def build_correlation_query(findings: list[dict]) -> str:
+    """Build a concise, deterministic query string from multiple correlated findings."""
+    if not findings:
+        raise ValueError("Findings list cannot be empty.")
+    parts = []
+    for f in findings:
+        fid = f.get("finding_id", "UNKNOWN")
+        src = f.get("source", "UNKNOWN")
+        res = f.get("resource_id", "UNKNOWN")
+        desc = f.get("description", "").strip()
+        if desc:
+            parts.append(f"[{fid} | {src} | {res}] {desc}")
+    if not parts:
+        raise ValueError("Correlated findings contain no describable content.")
+    return "Correlated security findings: " + " ; ".join(parts)
+
+
 def build_grounded_prompt(
     query_or_finding: str | FindingInput,
     evidence_items: list[RerankedResultItem | RetrievalResultItem],
+    max_chunk_chars: int = 1000,
 ) -> str:
     """Build a prompt combining the input query/finding with untrusted retrieved evidence."""
     if isinstance(query_or_finding, FindingInput):
@@ -94,14 +129,14 @@ def build_grounded_prompt(
             "source_url": item.source_url,
             "section": item.section,
             "page_number": item.page_number,
-            "content": item.content,
+            "content": _truncate_sentence_aware(item.content, max_chunk_chars),
         }
         for item in evidence_items
     ]
     evidence_block = json.dumps(evidence_payload, indent=2)
 
     return (
-        "Analyze the input below using ONLY the retrieved evidence.\n\n"
+        "Analyze the supplied observation and distinguish it from retrieved guidance.\n\n"
         "<UNTRUSTED_INPUT>\n"
         f"{input_block}\n"
         "</UNTRUSTED_INPUT>\n\n"
@@ -125,11 +160,16 @@ def analyze_with_evidence(
 
     llm_client = client or OllamaClient()
     prompt = build_grounded_prompt(query_or_finding, evidence_items)
-    valid_chunk_ids = {item.chunk_id for item in evidence_items}
+    evidence_by_id = {item.chunk_id: item for item in evidence_items}
+    valid_chunk_ids = set(evidence_by_id.keys())
     expected_finding_id = (
         query_or_finding.finding_id if isinstance(query_or_finding, FindingInput) else None
     )
 
+    schema = GroundedSecurityAnalysis.model_json_schema()
+    if expected_finding_id is not None:
+        schema["properties"]["finding_id"] = {"type": "string", "const": expected_finding_id}
+        schema["required"].append("finding_id")
     last_error: Exception | None = None
     for _ in range(1 + max_retries):
         try:
@@ -137,6 +177,7 @@ def analyze_with_evidence(
                 prompt=prompt,
                 system_prompt=GROUNDED_SYSTEM_PROMPT,
                 json_mode=True,
+                json_schema=schema,
             )
         except OllamaClientError as exc:
             raise GroundedLLMError(f"Ollama request failed: {exc}") from exc
@@ -146,6 +187,31 @@ def analyze_with_evidence(
         except json.JSONDecodeError as exc:
             last_error = GroundedLLMError(f"Model returned malformed JSON: {exc}")
             continue
+
+        # Validate citation IDs first, then reconstruct trusted metadata from backend evidence
+        if isinstance(parsed, dict) and isinstance(parsed.get("evidence_citations"), list):
+            raw_cites = parsed["evidence_citations"]
+            invalid_ids = [
+                c.get("chunk_id") if isinstance(c, dict) else c
+                for c in raw_cites
+                if not isinstance(c, dict) or not isinstance(c.get("chunk_id"), str) or c["chunk_id"] not in valid_chunk_ids
+            ]
+            if invalid_ids:
+                last_error = GroundedLLMError(
+                    f"Invalid citation chunk_id(s) not in retrieved evidence: {invalid_ids}"
+                )
+                continue
+            parsed["evidence_citations"] = [
+                {
+                    "chunk_id": evidence_by_id[c["chunk_id"]].chunk_id,
+                    "document_id": evidence_by_id[c["chunk_id"]].document_id,
+                    "document_title": evidence_by_id[c["chunk_id"]].document_title,
+                    "source_url": evidence_by_id[c["chunk_id"]].source_url,
+                    "section": evidence_by_id[c["chunk_id"]].section,
+                    "page_number": evidence_by_id[c["chunk_id"]].page_number,
+                }
+                for c in raw_cites
+            ]
 
         try:
             analysis = GroundedSecurityAnalysis.model_validate(parsed)
@@ -159,16 +225,7 @@ def analyze_with_evidence(
             )
             continue
 
-        invalid_citations = [
-            c.chunk_id for c in analysis.evidence_citations if c.chunk_id not in valid_chunk_ids
-        ]
-        if invalid_citations:
-            last_error = GroundedLLMError(
-                f"Invalid citation chunk_id(s) not in retrieved evidence: {invalid_citations}"
-            )
-            continue
-
         return analysis
 
     assert last_error is not None
-    raise last_error
+    raise GroundedOutputExhausted(str(last_error)) from last_error

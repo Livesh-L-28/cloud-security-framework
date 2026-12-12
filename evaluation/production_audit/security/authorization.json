@@ -1,0 +1,158 @@
+[
+  {
+    "check": "login_security-viewer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS"
+  },
+  {
+    "check": "login_security-requester",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS"
+  },
+  {
+    "check": "login_security-reviewer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS"
+  },
+  {
+    "check": "missing_bearer",
+    "method": "GET",
+    "path": "/api/findings",
+    "expected_http": 401,
+    "actual_http": 401,
+    "status": "PASS",
+    "response": {
+      "detail": "Authentication required."
+    }
+  },
+  {
+    "check": "expired_bearer",
+    "method": "GET",
+    "path": "/api/findings",
+    "expected_http": 401,
+    "actual_http": 401,
+    "status": "PASS",
+    "response": {
+      "detail": "Authentication token has expired."
+    }
+  },
+  {
+    "check": "untrusted_signature",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "expected_http": 401,
+    "actual_http": 401,
+    "status": "PASS",
+    "response": {
+      "detail": "Invalid authentication token."
+    }
+  },
+  {
+    "check": "viewer_findings_read",
+    "method": "GET",
+    "path": "/api/findings",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS",
+    "response": []
+  },
+  {
+    "check": "viewer_analysis_denied",
+    "method": "POST",
+    "path": "/api/analyze",
+    "expected_http": 403,
+    "actual_http": 403,
+    "status": "PASS",
+    "response": {
+      "detail": "Role 'VIEWER' is not authorized for this action."
+    }
+  },
+  {
+    "check": "viewer_review_denied",
+    "method": "POST",
+    "path": "/api/governance/approvals/authorization-synthetic",
+    "expected_http": 403,
+    "actual_http": 403,
+    "status": "PASS",
+    "response": {
+      "detail": "Role 'VIEWER' is not authorized for this action."
+    }
+  },
+  {
+    "check": "requester_self_review_denied",
+    "method": "POST",
+    "path": "/api/governance/approvals/authorization-synthetic",
+    "expected_http": 403,
+    "actual_http": 403,
+    "status": "PASS",
+    "response": {
+      "detail": "Users cannot approve or reject their own requests."
+    }
+  },
+  {
+    "check": "independent_reviewer_rejection",
+    "method": "POST",
+    "path": "/api/governance/approvals/authorization-synthetic",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS",
+    "response": {
+      "approval_id": "authorization-synthetic",
+      "target_id": "fixture-only",
+      "approval_status": "REJECTED",
+      "reviewer_identity": "security-reviewer",
+      "review_timestamp": "2026-12-11T16:51:44.186499",
+      "reviewer_comments": null
+    }
+  },
+  {
+    "check": "duplicate_review_rejected",
+    "method": "POST",
+    "path": "/api/governance/approvals/authorization-synthetic",
+    "expected_http": 409,
+    "actual_http": 409,
+    "status": "PASS",
+    "response": {
+      "detail": "Approval 'authorization-synthetic' is already REJECTED."
+    }
+  },
+  {
+    "check": "CORS_allowed",
+    "method": "OPTIONS",
+    "path": "/api/findings",
+    "expected_http": 200,
+    "actual_http": 200,
+    "status": "PASS",
+    "response": "OK",
+    "cors_origin": "http://localhost:3000"
+  },
+  {
+    "check": "CORS_denied",
+    "method": "OPTIONS",
+    "path": "/api/findings",
+    "expected_http": 400,
+    "actual_http": 400,
+    "status": "PASS",
+    "response": "Disallowed CORS origin"
+  },
+  {
+    "check": "production_docs_hidden",
+    "method": "GET",
+    "path": "/docs",
+    "expected_http": 404,
+    "actual_http": 404,
+    "status": "PASS",
+    "response": {
+      "detail": "Not Found"
+    }
+  }
+]

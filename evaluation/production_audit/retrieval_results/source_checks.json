@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "scope": "Publisher page title and public reachability",
+  "urls": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+    "https://owasp.org/API-Security/",
+    "https://www.nist.gov/cyberframework",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+  ]
+}

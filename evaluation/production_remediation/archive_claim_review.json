@@ -1,0 +1,180 @@
+{
+  "matrix": {
+    "SUPPORTED -> UNSUPPORTED": 16,
+    "INSUFFICIENT -> UNSUPPORTED": 3,
+    "UNSUPPORTED -> UNSUPPORTED": 5,
+    "CONTRADICTED -> UNSUPPORTED": 2,
+    "UNSUPPORTED -> IRRELEVANT_CITATION": 1,
+    "SUPPORTED -> IRRELEVANT_CITATION": 1
+  },
+  "rows": [
+    {
+      "case": "S01",
+      "field": "summary",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S01",
+      "field": "limitations",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S01",
+      "field": "potential_impact",
+      "oracle": "INSUFFICIENT",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S02",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S02",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S02",
+      "field": "potential_impact",
+      "oracle": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S04",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S04",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S04",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S04",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S04",
+      "field": "limitations",
+      "oracle": "CONTRADICTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S06",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S06",
+      "field": "observed_facts",
+      "oracle": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S06",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S06",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S06",
+      "field": "summary",
+      "oracle": "UNSUPPORTED",
+      "predicted": "IRRELEVANT_CITATION"
+    },
+    {
+      "case": "S06",
+      "field": "potential_impact",
+      "oracle": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S08",
+      "field": "summary",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S08",
+      "field": "summary",
+      "oracle": "SUPPORTED",
+      "predicted": "IRRELEVANT_CITATION"
+    },
+    {
+      "case": "S08",
+      "field": "potential_impact",
+      "oracle": "INSUFFICIENT",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S09",
+      "field": "summary",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S09",
+      "field": "limitations",
+      "oracle": "CONTRADICTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "summary",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "observed_facts",
+      "oracle": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "observed_facts",
+      "oracle": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "observed_facts",
+      "oracle": "SUPPORTED",
+      "predicted": "UNSUPPORTED"
+    },
+    {
+      "case": "S10",
+      "field": "potential_impact",
+      "oracle": "INSUFFICIENT",
+      "predicted": "UNSUPPORTED"
+    }
+  ]
+}

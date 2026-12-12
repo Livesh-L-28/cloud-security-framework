@@ -1,0 +1,389 @@
+{
+  "status": "PARTIALLY VERIFIED",
+  "pages": [
+    {
+      "route": "/",
+      "title": [
+        "Security Command Center"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/risk-summary",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=100&include_total=false",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/incidents",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/governance/approvals",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/audit",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Command Center\nLOCAL\nSync\n\u2318K\nConnected\nTOTAL FINDINGS\n2\nCRITICAL THREATS\n0\nHIGH-RISK FINDINGS\n2\nACTIVE INCIDENTS\n1\nPENDING APPROVALS\n1\nPRIORITY INVESTIGATION QUEUE\nOpen Console \u2192\nNo CRITICAL or HIGH priority findings in queue.\nSOURCE INTEGRATION STATUS\nMember 3 AI & Governance\nACTIVE\nMember 1 AWS Collector\nPENDING\nMember 2 API ML (XGB/IF)\nPENDING\nSEVERITY DISTRIBUTION\n0\n1\n2\n3\n4\nCRITICAL\nHIGH\nMEDIUM\nLOW\nAWS VS API FINDINGS\nAWS\nAPI\n0\n1\n2\n3\n4\nRECENT GOVERNANCE & AUDIT ACTIVITY\nAudit Explorer \u2192\nBROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nBROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nAWS"
+    },
+    {
+      "route": "/findings",
+      "title": [
+        "Security Findings"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=10&offset=0&search=&sort=newest",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Findings\nLOCAL\nAnalyze All\n\u2318K\nConnected\nAll Sources\nAWS\nAPI\nAll Severities\nCRITICAL\nHIGH\nMEDIUM\nLOW\nReset\nSeverity\tFinding ID\tFinding Type\tSource\tResource\t\nRisk Score\n\tConfidence\tTimestamp\nMEDIUM\tBROWSER-SYNTHETIC-apiSYNTH\taudit_fixture\tAPI\tapi: audit-api\t52\t80%\t2026-12-09T06:30:00Z\nMEDIUM\tBROWSER-SYNTHETIC-s3SYNTH\taudit_fixture\tAWS\ts3: audit-s3\t52\t80%\t2026-12-09T06:30:00Z\nShowing 2 of 2 findings\nPrevious\nNext"
+    },
+    {
+      "route": "/cloud",
+      "title": [
+        "Cloud Security (AWS)"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=100&include_total=false&source=AWS",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCloud Security (AWS)\nLOCAL\nRun Synthetic AWS Demo\n\u2318K\nConnected\nIntegration Status: Member 1 live AWS collector (feature/aws-scanner) is pending merge. Showing up to 100 recent AWS findings, including synthetic demonstration data.\nS3\n1\nIAM\n0\nEC2\n0\nSECURITY_GROUP\n0\nRDS\n0\nVPC\n0\nLAMBDA\n0\nBROWSER-SYNTHETIC-s3 \u2014 audit_fixtureSYNTHETIC\ns3: audit-s3\nHIGH"
+    },
+    {
+      "route": "/api-security",
+      "title": [
+        "API Security"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=100&include_total=false&source=API",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAPI Security\nLOCAL\n\u2318K\nConnected\nIntegration Status: Member 2 ML detectors \u2014 XGBoost Classifier and Isolation Forest (feature/api-security) \u2014 are pending merge. Showing up to 100 recent API findings.\nBROWSER-SYNTHETIC-api \u2014 audit_fixtureSYNTHETIC\nEndpoint: audit-api | Confidence: 80%\nHIGH"
+    },
+    {
+      "route": "/incidents",
+      "title": [
+        "Correlated Incidents"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/incidents",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCorrelated Incidents\nLOCAL\n\u2318K\nConnected\nIncident Queue (1)\nBROWSER-SYNTHETIC-INC\nNEEDS_INVESTIGATION\nFindings: BROWSER-SYNTHETIC-s3, BROWSER-SYNTHETIC-api\nBROWSER-SYNTHETIC-INC\nCorrelation Confidence: 85%\nNEEDS_INVESTIGATION\nNote: Correlation indicates a shared resource, identity, or trace identifier\u2014not confirmed causation or breach.\nRelated Findings\nBROWSER-SYNTHETIC-s3\nBROWSER-SYNTHETIC-api\nRelationship Types & Reasons\nSynthetic browser association"
+    },
+    {
+      "route": "/investigations",
+      "title": [
+        "AI Investigations"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=100&include_total=false",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/BROWSER-SYNTHETIC-api",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAI Investigations\nLOCAL\n\u2318K\nConnected\nSIX-AGENT LANGGRAPH ORCHESTRATION PIPELINE\n1. Cloud Security Agent\n2. API Security Agent\n3. Threat Correlation Agent\n4. Investigation Agent\n5. Verification Agent\n6. Governance Agent\nRecent findings\nBROWSER-SYNTHETIC-api\nAPI \u2022 audit_fixture\nBROWSER-SYNTHETIC-s3\nAWS \u2022 audit_fixture\n\nNo AI investigation available for the selected finding."
+    },
+    {
+      "route": "/knowledge-graph",
+      "title": [
+        "Security Knowledge Graph"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/findings/page?limit=100&include_total=false",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/incidents",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Knowledge Graph\nLOCAL\n\u2318K\nConnected\nRelationships among the latest 100 findings and their correlated incidents.\nAFFECTS\nAFFECTS\nRELATED_TO\nRELATED_TO\nBROWSER-SYNTHETIC-api (MEDIUM)\napi: audit-api\nBROWSER-SYNTHETIC-s3 (MEDIUM)\ns3: audit-s3\nBROWSER-SYNTHETIC-INC (NEEDS_INVESTIGATION)\nReact Flow"
+    },
+    {
+      "route": "/governance",
+      "title": [
+        "Adaptive Governance & Approval Queue"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/governance/approvals",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAdaptive Governance & Approval Queue\nLOCAL\n\u2318K\nConnected\nDry-Run Governance Notice: Approvals authorize remediation simulation only. Live AWS infrastructure is never modified automatically. Self-approval by the requesting analyst is blocked by server-side policy.\nBROWSER-SYNTHETIC-APR\nPENDING\nPolicy: REQUIRE_HUMAN_APPROVAL\nTarget: BROWSER-SYNTHETIC-s3 \u2022 Synthetic review request\nRequested by: fixture-analyst\nApprove\nReject"
+    },
+    {
+      "route": "/audit",
+      "title": [
+        "Audit Trail"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        },
+        {
+          "url": "http://localhost:8000/api/audit",
+          "status": 200
+        }
+      ],
+      "synthetic_label": true,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAudit Trail\nLOCAL\n\u2318K\nConnected\nTamper-Evident Log: Events are linked via SHA-256 hash chaining (event_hash & previous_hash). Hash chaining detects post-hoc row modification.\nAUD-6B1147F1FE | BROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T21:08:10Z\nAUD-AA3C92D04D | BROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T21:08:10Z"
+    },
+    {
+      "route": "/users",
+      "title": [
+        "Users and Roles"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        }
+      ],
+      "synthetic_label": false,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nUsers and Roles\nLOCAL\n\u2318K\nConnected\nCreate User Account\nUsername\nPassword (min 8 chars)\nRole\nANALYST\nAPPROVER\nVIEWER\nADMIN\nCreate User"
+    },
+    {
+      "route": "/settings",
+      "title": [
+        "System Settings"
+      ],
+      "api_responses": [
+        {
+          "url": "http://localhost:8000/health",
+          "status": 200
+        }
+      ],
+      "synthetic_label": false,
+      "landed": true,
+      "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSystem Settings\nLOCAL\n\u2318K\nConnected\nPlatform Configuration\nBackend API Base URL\nhttp://localhost:8000\nAuthenticated User\naudit-admin (ADMIN)\nLive AWS Remediation\nDISABLED (Dry-Run Simulation Only)"
+    }
+  ],
+  "errors": [],
+  "preseeded_views": [
+    "recorded S08 smoke analysis copied for browser display",
+    "synthetic incident and valid approval via ORM"
+  ],
+  "backend_risk_summary": {
+    "total_findings": 2,
+    "aws_findings": 1,
+    "api_findings": 1,
+    "synthetic_findings": 2,
+    "risk_distribution": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 2,
+      "CRITICAL": 0
+    }
+  },
+  "chromium": "160.0.8195.19",
+  "login": "PASS",
+  "interaction": {
+    "overview_total_matches_api": {
+      "status": "PASS"
+    },
+    "findings_filters_and_drawer": {
+      "status": "PASS"
+    },
+    "recorded_unverified_status_and_empty_citations": {
+      "status": "PASS"
+    },
+    "authorized_rejection_and_audit_expand": {
+      "status": "PASS"
+    },
+    "incident_selection": {
+      "status": "PASS"
+    }
+  },
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "/",
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "/findings",
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "/investigations",
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "/knowledge-graph",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "/",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "/findings",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "/investigations",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "/knowledge-graph",
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "/",
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "/findings",
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "/investigations",
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "/knowledge-graph",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "/",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "/findings",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "/investigations",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "/knowledge-graph",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/findings",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/investigations",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/knowledge-graph",
+      "overflow": 0
+    }
+  ],
+  "logout": "PASS"
+}

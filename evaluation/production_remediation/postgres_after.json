@@ -1,0 +1,37 @@
+{
+  "tiers": [
+    {
+      "writers": 2,
+      "committed_total": 2,
+      "issues": [],
+      "elapsed_ms": 164.81712499989953
+    },
+    {
+      "writers": 5,
+      "committed_total": 7,
+      "issues": [],
+      "elapsed_ms": 185.00254199989286
+    },
+    {
+      "writers": 10,
+      "committed_total": 17,
+      "issues": [],
+      "elapsed_ms": 146.88733299999512
+    },
+    {
+      "writers": 25,
+      "committed_total": 42,
+      "issues": [],
+      "elapsed_ms": 711.3426670000536
+    }
+  ],
+  "rollback": [
+    42,
+    []
+  ],
+  "worker_exit": 37,
+  "after_worker_recovery": [
+    43,
+    []
+  ]
+}

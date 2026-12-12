@@ -1,0 +1,10 @@
+{"case_id": "SEC-AWS-013", "status": "PASS", "latency_s": 28.637, "citations_count": 2, "recommendations_count": 2, "approval_required": false}
+{"case_id": "SEC-AWS-014", "status": "PASS", "latency_s": 10.784, "citations_count": 0, "recommendations_count": 1, "approval_required": false}
+{"case_id": "SEC-AWS-015", "status": "PASS", "latency_s": 20.917, "citations_count": 1, "recommendations_count": 1, "approval_required": true}
+{"case_id": "SEC-AWS-016", "status": "PASS", "latency_s": 10.671, "citations_count": 0, "recommendations_count": 1, "approval_required": false}
+{"case_id": "SEC-AWS-017", "status": "PASS", "latency_s": 10.249, "citations_count": 0, "recommendations_count": 0, "approval_required": false}
+{"case_id": "SEC-AWS-018", "status": "FAIL", "latency_s": 42.371, "error": "Grounded output failed schema validation: 10 validation errors for GroundedSecurityAnalysis\nsummary\n  Field required [type=missing, input_value={'chunk_id': 'AWS-S3-SECU...a wildcard action\\n\"*\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\npotentia"}
+{"case_id": "SEC-AWS-019", "status": "FAIL", "latency_s": 23.909, "error": "Grounded output failed schema validation: 9 validation errors for GroundedSecurityAnalysis\npotential_impact\n  Field required [type=missing, input_value={'finding_id': None, 'sum...ion_status': 'REQUIRED'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\n"}
+{"case_id": "SEC-AWS-020", "status": "PASS", "latency_s": 12.817, "citations_count": 0, "recommendations_count": 3, "approval_required": true}
+{"case_id": "SEC-AWS-021", "status": "FAIL", "latency_s": 14.687, "error": "Grounded output failed schema validation: 4 validation errors for GroundedSecurityAnalysis\nsummary\n  Field required [type=missing, input_value={'content': 'To block pub... can access your data.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\npotential"}
+{"case_id": "SEC-AWS-022", "status": "PASS", "latency_s": 4.095, "citations_count": 0, "recommendations_count": 3, "approval_required": false}

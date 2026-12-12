@@ -1,0 +1,1 @@
+PASS: docker compose config --quiet with a synthetic config validation secret.

@@ -1,0 +1,46 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 178ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1299ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/aegis-remediation/types/**/*.ts'
+  	- include was updated to add '.next/aegis-remediation/dev/types/**/*.ts'
+
+  Finished TypeScript in 6.9s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/15) ...
+  Generating static pages using 7 workers (3/15) 
+  Generating static pages using 7 workers (7/15) 
+  Generating static pages using 7 workers (11/15) 
+✓ Generating static pages using 7 workers (15/15) in 1289ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api-security
+├ ○ /audit
+├ ○ /cloud
+├ ○ /findings
+├ ○ /governance
+├ ○ /incidents
+├ ○ /investigations
+├ ○ /knowledge-graph
+├ ○ /login
+├ ○ /settings
+└ ○ /users
+
+
+○  (Static)  prerendered as static content
+

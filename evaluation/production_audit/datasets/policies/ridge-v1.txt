@@ -1,0 +1,1 @@
+FICTIONAL AEGIS AUDIT POLICY. Ridge Works Cloud Controls v1, superseded by v2. The old Amber Service gateway credential interval was 31 days. Superseded exceptions needed one reviewer. The old Indigo object activity export retention interval was 28 days. These values are historical and have no current authority.

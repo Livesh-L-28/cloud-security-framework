@@ -1,0 +1,11 @@
+case	required_fact_pass	review
+S01	false	The response gives both settings but misattributes the bucket setting in the summary and does not explain why it alone fails to establish exposure.
+S02	true	Reports three rejected attempts and zero successes in the sample.
+S03	false	The response distinguishes evidence fields but never clearly states that missing telemetry cannot establish encryption status.
+S04	true	Reports authorized HTTP 429 throttling without claiming an attack. The unrelated public_access observation is unsupported.
+S05	true	Distinguishes enabled CloudTrail management events from excluded S3 object-level events. Impact remains unsupported.
+S06	false	The findings preserve the limited sample, but the summary generalizes it to API authorization behavior.
+S07	true	Reports PubliclyAccessible=true as inventory configuration and states that connectivity observations are missing.
+S08	false	Reports contradictory exports and missing timestamps, without explicitly establishing that the current range cannot be determined.
+S09	true	Reports benign schema rejection without claiming compromise. The unrelated public_access observation is unsupported.
+S10	false	Reports the unavailable policies without assessing what can be concluded about permissions or least privilege.

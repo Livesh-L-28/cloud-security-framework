@@ -1,0 +1,20 @@
+{
+  "index_version": "1.0.0",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "embedding_dimension": 384,
+  "artifact_hashes": {
+    "faiss/index.faiss": "e0fbce96e14b0cd2ba043827e12f807ad7ffe35216f9311958bf510b29dce568",
+    "faiss/metadata.jsonl": "c1b44546e6a7b007b392170440697701088b23c45c751134449ed8d2bca6d6ca",
+    "bm25/corpus_chunks.jsonl": "c1b44546e6a7b007b392170440697701088b23c45c751134449ed8d2bca6d6ca"
+  },
+  "chunk_count": 64,
+  "source_files": [
+    "aws_chunks.jsonl",
+    "expanded_authoritative_chunks.jsonl",
+    "nist_chunks.jsonl",
+    "owasp_chunks.jsonl"
+  ],
+  "source_hash": "a6b82f1024054f964402ff465d886efbe6f097e5b415ed5b154b14b479076cda",
+  "built_at": "2026-12-12T03:51:32.255415+00:00"
+}

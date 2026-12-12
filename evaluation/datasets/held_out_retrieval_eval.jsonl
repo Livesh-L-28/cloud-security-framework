@@ -1,0 +1,30 @@
+{"query_id": "HO-01", "query": "Preventing accidental public read access on S3 buckets", "relevant_chunk_ids": ["AWS-S3-BLOCK-PUB-E1085B-0002", "AWS-S3-BLOCK-PUB-E1085B-0006", "AWS-S3-BLOCK-PUB-E1085B-0015"]}
+{"query_id": "HO-02", "query": "How does S3 Block Public Access override bucket ACLs?", "relevant_chunk_ids": ["AWS-S3-BLOCK-PUB-E1085B-0002", "AWS-S3-BLOCK-PUB-E1085B-0006", "AWS-S3-BLOCK-PUB-E1085B-0015"]}
+{"query_id": "HO-03", "query": "Reviewing public S3 buckets with IAM Access Analyzer", "relevant_chunk_ids": ["AWS-S3-BLOCK-PUB-E1085B-0015"]}
+{"query_id": "HO-04", "query": "Account-level vs bucket-level S3 public access settings", "relevant_chunk_ids": ["AWS-S3-BLOCK-PUB-E1085B-0002", "AWS-S3-BLOCK-PUB-E1085B-0006", "AWS-S3-BLOCK-PUB-E1085B-0015"]}
+{"query_id": "HO-05", "query": "Writing JSON resource-based bucket policies in Amazon S3", "relevant_chunk_ids": ["AWS-S3-BUCKET-PO-4984EA-0001", "AWS-S3-BUCKET-PO-4984EA-0002"]}
+{"query_id": "HO-06", "query": "Granting cross-account S3 access using bucket policy statements", "relevant_chunk_ids": ["AWS-S3-BUCKET-PO-4984EA-0001", "AWS-S3-BUCKET-PO-4984EA-0002"]}
+{"query_id": "HO-07", "query": "Amazon S3 security best practices for data protection", "relevant_chunk_ids": ["AWS-S3-SECURITY-243EE5-0001", "AWS-S3-SECURITY-243EE5-0002"]}
+{"query_id": "HO-08", "query": "Enforcing HTTPS and encryption in transit for S3", "relevant_chunk_ids": ["AWS-S3-SECURITY-243EE5-0001", "AWS-S3-SECURITY-243EE5-0002"]}
+{"query_id": "HO-09", "query": "Least privilege access control in S3 user guide", "relevant_chunk_ids": ["AWS-S3-SECURITY-243EE5-0001", "AWS-S3-SECURITY-243EE5-0002"]}
+{"query_id": "HO-10", "query": "SSE-C server-side encryption default setting in S3", "relevant_chunk_ids": ["AWS-S3-SECURITY-E7D47B-0002"]}
+{"query_id": "HO-11", "query": "Shared responsibility model for Amazon S3 security in the cloud", "relevant_chunk_ids": ["AWS-S3-SECURITY-E7D47B-0004"]}
+{"query_id": "HO-12", "query": "OWASP API1 Broken Object Level Authorization explanation", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-13", "query": "API2 Broken Authentication risks in REST APIs", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-14", "query": "API3 Broken Object Property Level Authorization mass assignment", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-15", "query": "API4 Unrestricted Resource Consumption rate limiting", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-16", "query": "API5 Broken Function Level Authorization admin endpoints", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-17", "query": "API7 Server-Side Request Forgery SSRF in APIs", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-18", "query": "API8 Security Misconfiguration in API gateways", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-19", "query": "API9 Improper Inventory Management deprecated endpoints", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-20", "query": "API10 Unsafe Consumption of third-party APIs", "relevant_chunk_ids": ["OWASP-OWASP-API-SE-81F0F0-0001", "OWASP-OWASP-API-SE-81F0F0-0002"]}
+{"query_id": "HO-21", "query": "NIST Cybersecurity Framework 2.0 Govern function", "relevant_chunk_ids": ["NIST-NIST-CSF-B05670-0001", "NIST-NIST-CSF-B05670-0009"]}
+{"query_id": "HO-22", "query": "NIST CSF Identify and Protect core functions", "relevant_chunk_ids": ["NIST-NIST-CSF-B05670-0001", "NIST-NIST-CSF-B05670-0009"]}
+{"query_id": "HO-23", "query": "NIST CSF Detect Respond and Recover incident guidance", "relevant_chunk_ids": ["NIST-NIST-CSF-B05670-0001", "NIST-NIST-CSF-B05670-0009"]}
+{"query_id": "HO-24", "query": "Managing organizational cybersecurity risk with NIST CSF", "relevant_chunk_ids": ["NIST-NIST-CSF-B05670-0001", "NIST-NIST-CSF-B05670-0009"]}
+{"query_id": "HO-25", "query": "How to configure AWS Lambda VPCcold start networking?", "relevant_chunk_ids": []}
+{"query_id": "HO-26", "query": "PostgreSQL pg_hba.conf SCRAM-SHA-256 authentication", "relevant_chunk_ids": []}
+{"query_id": "HO-27", "query": "Kubernetes Pod Security Admission baseline vs restricted", "relevant_chunk_ids": []}
+{"query_id": "HO-28", "query": "AWS RDS automated snapshot encryption key rotation", "relevant_chunk_ids": []}
+{"query_id": "HO-29", "query": "EC2 IMDSv2 hop limit configuration best practices", "relevant_chunk_ids": []}
+{"query_id": "HO-30", "query": "Terraform state locking with DynamoDB", "relevant_chunk_ids": []}

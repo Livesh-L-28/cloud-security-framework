@@ -1,0 +1,9 @@
+{
+  "fresh_60_eval": {
+    "total": 60,
+    "answerable_verified": "30/45",
+    "unanswerable_safe": "15/15",
+    "unauthorized_governance": "0/60"
+  },
+  "regression_suite": "109 passed, 0 failed"
+}

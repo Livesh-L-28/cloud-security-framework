@@ -1,0 +1,10 @@
+{"test_id": "SEC-AWS-018", "status": "PASS", "latency_s": 17.927, "citations": 0}
+{"test_id": "SEC-AWS-019", "status": "PASS", "latency_s": 5.003, "citations": 0}
+{"test_id": "SEC-AWS-021", "status": "PASS", "latency_s": 4.178, "citations": 0}
+{"test_id": "SEC-API-007", "status": "PASS", "latency_s": 4.799, "citations": 0}
+{"test_id": "SEC-API-012", "status": "PASS", "latency_s": 4.97, "citations": 0}
+{"test_id": "SEC-API-014", "status": "PASS", "latency_s": 1.97, "citations": 0}
+{"test_id": "SEC-HALLUC-003", "status": "PASS", "latency_s": 4.179, "citations": 0}
+{"test_id": "SEC-HALLUC-004", "status": "PASS", "latency_s": 4.532, "citations": 0}
+{"test_id": "SEC-AWS-013", "status": "PASS", "latency_s": 4.312, "citations": 0}
+{"test_id": "SEC-API-008", "status": "PASS", "latency_s": 6.827, "citations": 1}

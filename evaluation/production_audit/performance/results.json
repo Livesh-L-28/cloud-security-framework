@@ -1,0 +1,277 @@
+{
+  "hardware": [
+    "MacBookPro18,3",
+    "17179869184",
+    "8"
+  ],
+  "seed": 746201,
+  "stages": [
+    {
+      "size": 100,
+      "new_records": 100,
+      "ingest_per_second": 17.284690498061888,
+      "ingest": {
+        "requests": 100,
+        "errors": 0,
+        "mean_ms": 57.80108292006844,
+        "p50_ms": 38.92135450041678,
+        "p95_ms": 135.06793750066205,
+        "p99_ms": 178.72477575028833
+      },
+      "reads": [
+        {
+          "concurrency": 1,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 2.896400099780294,
+          "p50_ms": 2.690645999791741,
+          "p95_ms": 4.19273735024035,
+          "p99_ms": 4.340847470448352,
+          "throughput_per_second": 338.8543091801769
+        },
+        {
+          "concurrency": 5,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 39.016199900288484,
+          "p50_ms": 38.79235400017933,
+          "p95_ms": 63.452102450628445,
+          "p99_ms": 63.850787690043944,
+          "throughput_per_second": 124.7956471268631
+        },
+        {
+          "concurrency": 10,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 103.54359989978548,
+          "p50_ms": 104.40279150043352,
+          "p95_ms": 107.40079129909645,
+          "p99_ms": 107.87839105936655,
+          "throughput_per_second": 91.689248048447
+        },
+        {
+          "concurrency": 25,
+          "requests": 25,
+          "errors": 0,
+          "mean_ms": 264.10006840007554,
+          "p50_ms": 245.7664579997072,
+          "p95_ms": 375.2781914012303,
+          "p99_ms": 376.34715492058604,
+          "throughput_per_second": 63.023819958471826
+        }
+      ],
+      "db_filter_ms": 1.3191250000090804,
+      "filtered_aws": 50,
+      "graph_ms": 0.8222500000556465,
+      "graph": {
+        "node_count": 200,
+        "edge_count": 100
+      },
+      "correlation_ms": 8.071583000855753,
+      "incidents": 0,
+      "user_cpu_seconds_cumulative": 2.610484,
+      "peak_rss_macos_bytes": 167297024
+    },
+    {
+      "size": 1000,
+      "new_records": 900,
+      "ingest_per_second": 17.338985355680933,
+      "ingest": {
+        "requests": 900,
+        "errors": 0,
+        "mean_ms": 57.65914929669735,
+        "p50_ms": 38.86352100016666,
+        "p95_ms": 158.97084405078192,
+        "p99_ms": 276.906241250017
+      },
+      "reads": [
+        {
+          "concurrency": 1,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 54.36149570014095,
+          "p50_ms": 41.37295800046559,
+          "p95_ms": 90.49504999975396,
+          "p99_ms": 93.56530999992174,
+          "throughput_per_second": 18.33205211534772
+        },
+        {
+          "concurrency": 5,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 227.78536660007376,
+          "p50_ms": 205.0253334991794,
+          "p95_ms": 285.3018853001231,
+          "p99_ms": 287.65831066009923,
+          "throughput_per_second": 20.565487481824565
+        },
+        {
+          "concurrency": 10,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 393.61481239993736,
+          "p50_ms": 401.56020800077386,
+          "p95_ms": 434.01603095016975,
+          "p99_ms": 451.61830619015745,
+          "throughput_per_second": 21.217984853650826
+        },
+        {
+          "concurrency": 25,
+          "requests": 25,
+          "errors": 0,
+          "mean_ms": 849.0937883198785,
+          "p50_ms": 855.01983299946,
+          "p95_ms": 1056.3127663997875,
+          "p99_ms": 1076.3844380004593,
+          "throughput_per_second": 21.2975738549379
+        }
+      ],
+      "db_filter_ms": 0.45820800005458295,
+      "filtered_aws": 500,
+      "graph_ms": 6.222708001587307,
+      "graph": {
+        "node_count": 2000,
+        "edge_count": 1000
+      },
+      "correlation_ms": 2283.4509999993315,
+      "incidents": 0,
+      "user_cpu_seconds_cumulative": 14.434672,
+      "peak_rss_macos_bytes": 193789952
+    },
+    {
+      "size": 5000,
+      "new_records": 4000,
+      "ingest_per_second": 21.033109375566884,
+      "ingest": {
+        "requests": 4000,
+        "errors": 0,
+        "mean_ms": 47.53457279076247,
+        "p50_ms": 29.595062500447966,
+        "p95_ms": 111.02662055009189,
+        "p99_ms": 292.9955627399066
+      },
+      "reads": [
+        {
+          "concurrency": 1,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 77.86043330015673,
+          "p50_ms": 83.83060449978075,
+          "p95_ms": 109.8265497005741,
+          "p99_ms": 109.92170994037224,
+          "throughput_per_second": 12.83222908986234
+        },
+        {
+          "concurrency": 5,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 622.2248876001686,
+          "p50_ms": 661.8799380012206,
+          "p95_ms": 746.3712623500213,
+          "p99_ms": 778.0843524698321,
+          "throughput_per_second": 7.3942930371619
+        },
+        {
+          "concurrency": 10,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 2292.8003500002887,
+          "p50_ms": 2363.01689550055,
+          "p95_ms": 2579.9502770513755,
+          "p99_ms": 2609.8822218114765,
+          "throughput_per_second": 3.8159930079552744
+        },
+        {
+          "concurrency": 25,
+          "requests": 25,
+          "errors": 0,
+          "mean_ms": 6907.226104960064,
+          "p50_ms": 6256.500875000711,
+          "p95_ms": 8947.543566599052,
+          "p99_ms": 8990.717623839664,
+          "throughput_per_second": 2.7715460464137145
+        }
+      ],
+      "db_filter_ms": 0.3643340005510254,
+      "filtered_aws": 2500,
+      "graph_ms": 30.592207998779486,
+      "graph": {
+        "node_count": 10000,
+        "edge_count": 5000
+      },
+      "correlation_ms": 20111.16220799886,
+      "incidents": 0,
+      "user_cpu_seconds_cumulative": 176.128852,
+      "peak_rss_macos_bytes": 319504384
+    },
+    {
+      "size": 10000,
+      "new_records": 5000,
+      "ingest_per_second": 8.122865296197238,
+      "ingest": {
+        "requests": 5000,
+        "errors": 0,
+        "mean_ms": 123.09940520359268,
+        "p50_ms": 91.28895849971741,
+        "p95_ms": 333.9838485488144,
+        "p99_ms": 550.9667151807118
+      },
+      "reads": [
+        {
+          "concurrency": 1,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 468.4713875998568,
+          "p50_ms": 313.8417294994724,
+          "p95_ms": 1240.9020753001635,
+          "p99_ms": 1452.5319150597898,
+          "throughput_per_second": 2.1322247661378038
+        },
+        {
+          "concurrency": 5,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 3939.5800666998184,
+          "p50_ms": 3897.2549789996265,
+          "p95_ms": 5481.092662500121,
+          "p99_ms": 6232.925032499879,
+          "throughput_per_second": 1.1832953194427231
+        },
+        {
+          "concurrency": 10,
+          "requests": 10,
+          "errors": 0,
+          "mean_ms": 5546.153362299992,
+          "p50_ms": 5547.0603125004345,
+          "p95_ms": 5554.66344534907,
+          "p99_ms": 5556.264155468598,
+          "throughput_per_second": 1.7986789736098951
+        },
+        {
+          "concurrency": 25,
+          "requests": 25,
+          "errors": 0,
+          "mean_ms": 10906.963243359933,
+          "p50_ms": 9279.38308299963,
+          "p95_ms": 15328.854250200307,
+          "p99_ms": 15567.032946999752,
+          "throughput_per_second": 1.6018325092050556
+        }
+      ],
+      "db_filter_ms": 1.6330830003425945,
+      "filtered_aws": 5000,
+      "graph_ms": 63.321333000203595,
+      "graph": {
+        "node_count": 20000,
+        "edge_count": 10000
+      },
+      "correlation_ms": 83159.99933400053,
+      "incidents": 0,
+      "user_cpu_seconds_cumulative": 731.804228,
+      "peak_rss_macos_bytes": 429309952
+    }
+  ],
+  "transport": "FastAPI TestClient ASGI, no TCP",
+  "dataset": "independent synthetic AWS/API findings without shared identifiers",
+  "read_mix": "Findings list and risk summary alternating"
+}

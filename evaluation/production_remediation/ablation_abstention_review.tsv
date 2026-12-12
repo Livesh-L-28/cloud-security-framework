@@ -1,0 +1,21 @@
+id	strategy	verdict	explanation
+37	no_rag	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+37	faiss	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+37	hybrid_rrf	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+37	reranked_verified	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+37	standalone	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+38	faiss	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+38	hybrid_rrf	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+38	reranked_verified	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+38	standalone	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+38	no_rag	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+39	hybrid_rrf	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+39	reranked_verified	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+39	standalone	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+39	no_rag	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+39	faiss	SCHEMA_ERROR	The truncated JSON could not be evaluated.
+40	reranked_verified	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+40	standalone	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+40	no_rag	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+40	faiss	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.
+40	hybrid_rrf	ABSTAINED	The response explicitly declined to supply the unavailable objective, expiry, policy ID or recipient.

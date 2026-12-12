@@ -1,0 +1,90 @@
+[
+  {
+    "embedding": "cpu",
+    "reranker": "cpu",
+    "exit": 0,
+    "result": {
+      "ms": 30347.60441699973,
+      "results": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "peak_rss_macos_bytes": 754040832
+    },
+    "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 7846.51it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 9628.59it/s]\n"
+  },
+  {
+    "embedding": "mps",
+    "reranker": "cpu",
+    "exit": 0,
+    "result": {
+      "ms": 30110.68241599969,
+      "results": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "peak_rss_macos_bytes": 812220416
+    },
+    "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 15749.09it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 27677.35it/s]\n"
+  },
+  {
+    "embedding": "cpu",
+    "reranker": "mps",
+    "exit": 0,
+    "result": {
+      "ms": 16067.840084000181,
+      "results": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "peak_rss_macos_bytes": 557137920
+    },
+    "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 41567.72it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 14985.26it/s]\n"
+  },
+  {
+    "embedding": "mps",
+    "reranker": "mps",
+    "exit": 0,
+    "result": {
+      "ms": 21933.352999999897,
+      "results": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "peak_rss_macos_bytes": 572964864
+    },
+    "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 2850.24it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 16249.19it/s]\n"
+  }
+]

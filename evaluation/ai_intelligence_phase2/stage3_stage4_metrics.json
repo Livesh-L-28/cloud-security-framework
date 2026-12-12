@@ -1,0 +1,40 @@
+{
+  "stage3": {
+    "320": {
+      "schema_valid": 10,
+      "truncated": 0,
+      "anchor": 6,
+      "p50_ms": 2680.5
+    },
+    "600": {
+      "schema_valid": 10,
+      "truncated": 0,
+      "anchor": 6,
+      "p50_ms": 1032.7
+    },
+    "800": {
+      "schema_valid": 10,
+      "truncated": 0,
+      "anchor": 6,
+      "p50_ms": 995.0
+    }
+  },
+  "stage4": {
+    "llama3.2:3b": {
+      "schema_valid": 15,
+      "anchor": 7,
+      "cite_ok": 7,
+      "abstained": 4,
+      "cold_ms": 971.1,
+      "warm_p50_ms": 956.7
+    },
+    "gemma4:12b": {
+      "schema_valid": 12,
+      "anchor": 9,
+      "cite_ok": 8,
+      "abstained": 4,
+      "cold_ms": 32476.7,
+      "warm_p50_ms": 14256.9
+    }
+  }
+}

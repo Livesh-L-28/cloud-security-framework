@@ -1,0 +1,234 @@
+{
+  "dialect": "postgresql",
+  "read_mix": "Findings list and risk summary alternating",
+  "stages": [
+    {
+      "findings": 100,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 10.935143893394253,
+          "errors": 0,
+          "largest_response_bytes": 37581,
+          "p50_ms": 43.23554150005293,
+          "p95_ms": 309.28284565004515,
+          "p99_ms": 473.17683553008015
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 50.042337819417575,
+          "errors": 0,
+          "largest_response_bytes": 37581,
+          "p50_ms": 62.35172950005108,
+          "p95_ms": 134.4761627997741,
+          "p99_ms": 134.86313255981258
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 38.25827299287393,
+          "errors": 0,
+          "largest_response_bytes": 37581,
+          "p50_ms": 165.7927085002484,
+          "p95_ms": 232.36282964981,
+          "p99_ms": 232.91329952970045
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 55.552505229219626,
+          "errors": 0,
+          "largest_response_bytes": 37581,
+          "p50_ms": 284.0849590002108,
+          "p95_ms": 339.04874160025423,
+          "p99_ms": 346.4463519198034
+        }
+      ]
+    },
+    {
+      "findings": 1000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 13.817772135807477,
+          "errors": 0,
+          "largest_response_bytes": 37801,
+          "p50_ms": 61.14306249992296,
+          "p95_ms": 128.00829999994215,
+          "p99_ms": 142.729959999956
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 36.63835742915069,
+          "errors": 0,
+          "largest_response_bytes": 37801,
+          "p50_ms": 116.51672900006815,
+          "p95_ms": 146.39309824985958,
+          "p99_ms": 147.1652532498183
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 33.86840238525605,
+          "errors": 0,
+          "largest_response_bytes": 37801,
+          "p50_ms": 239.5587085002262,
+          "p95_ms": 264.1563814000392,
+          "p99_ms": 264.59727627999655
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 41.30836534119921,
+          "errors": 0,
+          "largest_response_bytes": 37801,
+          "p50_ms": 429.147667000052,
+          "p95_ms": 516.2946659999761,
+          "p99_ms": 522.7120148401082
+        }
+      ]
+    },
+    {
+      "findings": 5000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 13.850022263913257,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 57.29470849996687,
+          "p95_ms": 130.91046074971464,
+          "p99_ms": 161.61922574971413
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 40.97917694347995,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 109.77512500016928,
+          "p95_ms": 142.9256393998685,
+          "p99_ms": 143.19589427968367
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 26.64608402342299,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 243.86895849966095,
+          "p95_ms": 358.10711265005466,
+          "p99_ms": 364.15172253000947
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 42.8149395106813,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 389.54504200000883,
+          "p95_ms": 525.0235665998844,
+          "p99_ms": 528.9817119201507
+        }
+      ]
+    },
+    {
+      "findings": 10000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 14.14041145769792,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 70.94943750007587,
+          "p95_ms": 81.44006615002581,
+          "p99_ms": 83.9092460298707
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 34.42846955421849,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 126.18864599994595,
+          "p95_ms": 167.10982294998757,
+          "p99_ms": 170.47139818989308
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 36.803053717196555,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 214.6799170000122,
+          "p95_ms": 250.64088980016095,
+          "p99_ms": 251.28164516016113
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 48.190971180601906,
+          "errors": 0,
+          "largest_response_bytes": 38001,
+          "p50_ms": 390.4548329996942,
+          "p95_ms": 469.35839159978053,
+          "p99_ms": 477.26939499973014
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "SELECT * FROM findings ORDER BY id DESC": [
+      [
+        "Sort  (cost=235.86..236.93 rows=426 width=2703)"
+      ],
+      [
+        "  Sort Key: id DESC"
+      ],
+      [
+        "  ->  Seq Scan on findings  (cost=0.00..217.26 rows=426 width=2703)"
+      ]
+    ],
+    "SELECT id FROM findings WHERE source = 'AWS' ORDER BY id DESC LIMIT 100": [
+      [
+        "Limit  (cost=11.74..11.75 rows=2 width=4)"
+      ],
+      [
+        "  ->  Sort  (cost=11.74..11.75 rows=2 width=4)"
+      ],
+      [
+        "        Sort Key: id DESC"
+      ],
+      [
+        "        ->  Bitmap Heap Scan on findings  (cost=4.29..11.73 rows=2 width=4)"
+      ],
+      [
+        "              Recheck Cond: ((source)::text = 'AWS'::text)"
+      ],
+      [
+        "              ->  Bitmap Index Scan on ix_findings_source_id  (cost=0.00..4.29 rows=2 width=0)"
+      ],
+      [
+        "                    Index Cond: ((source)::text = 'AWS'::text)"
+      ]
+    ],
+    "SELECT risk_level, count(*) FROM findings GROUP BY risk_level": [
+      [
+        "HashAggregate  (cost=219.39..221.39 rows=200 width=90)"
+      ],
+      [
+        "  Group Key: risk_level"
+      ],
+      [
+        "  ->  Seq Scan on findings  (cost=0.00..217.26 rows=426 width=82)"
+      ]
+    ]
+  },
+  "peak_rss_macos_bytes": 192020480
+}

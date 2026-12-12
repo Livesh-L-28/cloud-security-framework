@@ -1,0 +1,11 @@
+# Document ingestion audit
+
+**PARTIALLY VERIFIED.** The extractor parsed all six local HTML files. The audit reconciled and inspected 56 chunk records. Raw HTML is ignored by Git, so deployment and another checkout cannot assume it is present. `load_document` supports HTML, PDF via pypdf, Markdown and TXT. PDF/page fidelity and table structure were not validated on a production source. The checked-in requirements omit pypdf despite the module requiring it.
+
+`chunk_sections` uses a default 600 whitespace-word target and 90-word sentence overlap, scoped to extracted sections. Whole sentences can overrun the target. Chunk IDs are document-derived plus ordinal, so insertion can shift later IDs. URL, section and page metadata are preserved where available. Duplicate exact text is suppressed within each document during ingestion. Forced ingestion appends to JSONL using existing IDs, which the index build rejects as duplicates. The manifest source hash covers the processed files, not the raw HTML.
+
+Twenty-five of 56 chunks exceed 1,000 stored characters. Prompt truncation selects a previous period if late enough, otherwise it appends an ellipsis to 1,000 characters, for a possible 1,003-character result. It can drop material conditions or warnings present in long AWS passages. The prompt has no total evidence token budget. Good samples include B10, a compact ACL definition, and B16, a section with permission mapping. Poor samples include B09, a heading without explanation, O01, long taxonomy/navigation text, and N01, federal site navigation. The same SSE-C announcement appears in S02 and P02 with different surrounding text. Exact document or vector hashes cannot detect that redundancy.
+
+The persisted FAISS IndexFlatIP had 56 L2-normalized 384-dimensional vectors, zero exact duplicate vectors and metadata in exact processed-row order. BM25 rows matched the same corpus. The manifest source hash was current. A clean rebuild and rank comparison are recorded separately when available.
+
+The clean rebuild matched the persisted source hash and all ten sampled hybrid rankings. Maximum reconstructed-vector difference was 1.94×10⁻⁷. Cached embedding revision was 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and reranker revision was 233902d25c440f23af6f7d6e94d2946bac0bee0a. Actual ranking samples are in ../retrieval_results/rebuild.json.

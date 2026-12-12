@@ -1,0 +1,406 @@
+{
+  "scope": "Installed Python dependency graph rooted at requirements, ingestion, PostgreSQL and graph imports",
+  "checked": 89,
+  "affected": [
+    {
+      "name": "filelock",
+      "version": "4.0.4",
+      "advisories": [
+        {
+          "id": "CVE-2026-112940",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112913",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112907",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112938",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112936",
+          "fix_versions": [
+            "4.0.9"
+          ]
+        },
+        {
+          "id": "CVE-2026-112910",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112934",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112909",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112911",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112939",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112915",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112935",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112912",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-112908",
+          "fix_versions": [
+            "4.2.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-144352",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144336",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144404",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144391",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144393",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144386",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144385",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144333",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144382",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144335",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144342",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144395",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144403",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144353",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144394",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144340",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144387",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144405",
+          "fix_versions": [
+            "4.2.12"
+          ]
+        },
+        {
+          "id": "CVE-2026-144383",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144384",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144389",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144392",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144339",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144334",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144338",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144381",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-144388",
+          "fix_versions": [
+            "4.3.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orjson",
+      "version": "3.13.0",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-4404",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4405",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4403",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2026-4406",
+          "fix_versions": []
+        }
+      ]
+    },
+    {
+      "name": "pypdf",
+      "version": "6.19.0",
+      "advisories": [
+        {
+          "id": "CVE-2026-113792",
+          "fix_versions": [
+            "6.20.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-113795",
+          "fix_versions": [
+            "6.20.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-113793",
+          "fix_versions": [
+            "6.20.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-113794",
+          "fix_versions": [
+            "6.20.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-113786",
+          "fix_versions": [
+            "6.21.1"
+          ]
+        },
+        {
+          "id": "CVE-2026-113791",
+          "fix_versions": [
+            "6.21.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-113790",
+          "fix_versions": [
+            "6.21.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-113789",
+          "fix_versions": [
+            "6.21.0"
+          ]
+        },
+        {
+          "id": "CVE-2026-115572",
+          "fix_versions": [
+            "6.21.2"
+          ]
+        },
+        {
+          "id": "CVE-2026-115585",
+          "fix_versions": [
+            "6.21.2"
+          ]
+        },
+        {
+          "id": "CVE-2026-115580",
+          "fix_versions": [
+            "6.21.2"
+          ]
+        },
+        {
+          "id": "CVE-2026-119208",
+          "fix_versions": [
+            "6.21.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-119206",
+          "fix_versions": [
+            "6.21.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-119209",
+          "fix_versions": [
+            "6.21.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-119207",
+          "fix_versions": [
+            "6.21.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-119203",
+          "fix_versions": [
+            "6.21.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-119205",
+          "fix_versions": [
+            "6.21.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-119204",
+          "fix_versions": [
+            "6.21.4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.0.0",
+      "advisories": [
+        {
+          "id": "GHSA-xmj3-9gf7-h52w",
+          "fix_versions": [
+            "84.1.0"
+          ]
+        }
+      ]
+    }
+  ]
+}

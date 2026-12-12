@@ -1,0 +1,6 @@
+Workflow W01 completed with HTTP 200 and 3 Ollama responses.
+Workflow W02 aborted after the two retrieval branches began loading models on Metal.
+Process exit status: 134.
+Observed stderr:
+-[AGXG13XFamilyCommandBuffer tryCoalescingPreviousComputeCommandEncoderWithConfig:nextEncoderClass:]:1173: failed assertion `A command encoder is already encoding to this command buffer'
+The fatal process exit prevented writing a completed W02 HTTP or persistence result.

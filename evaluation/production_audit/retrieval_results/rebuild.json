@@ -1,0 +1,248 @@
+{
+  "count": 56,
+  "dimension": 384,
+  "max_absolute_vector_delta": 1.9371509552001953e-07,
+  "source_hash_match": true,
+  "rankings": [
+    {
+      "query": "Which S3 public-block controls can an organization centrally impose across member accounts?",
+      "original": [
+        "AWS-S3-BLOCK-PUB-E1085B-0007",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0003",
+        "AWS-S3-BLOCK-PUB-E1085B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0001"
+      ],
+      "rebuild": [
+        "AWS-S3-BLOCK-PUB-E1085B-0007",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0003",
+        "AWS-S3-BLOCK-PUB-E1085B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0001"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "How does an operator choose the service namespace when configuring BPA on an S3 access point?",
+      "original": [
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-BLOCK-PUB-E1085B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0014",
+        "AWS-S3-BLOCK-PUB-E1085B-0008",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-SECURITY-243EE5-0006",
+        "AWS-S3-BLOCK-PUB-E1085B-0006",
+        "AWS-S3-BLOCK-PUB-E1085B-0017"
+      ],
+      "rebuild": [
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-BLOCK-PUB-E1085B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0014",
+        "AWS-S3-BLOCK-PUB-E1085B-0008",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-SECURITY-243EE5-0006",
+        "AWS-S3-BLOCK-PUB-E1085B-0006",
+        "AWS-S3-BLOCK-PUB-E1085B-0017"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Which server-side encryption mode is disabled for new general-purpose buckets under the April 2026 change?",
+      "original": [
+        "AWS-S3-SECURITY-243EE5-0002",
+        "AWS-S3-SECURITY-E7D47B-0002",
+        "AWS-S3-SECURITY-243EE5-0007",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0013",
+        "AWS-S3-BLOCK-PUB-E1085B-0006"
+      ],
+      "rebuild": [
+        "AWS-S3-SECURITY-243EE5-0002",
+        "AWS-S3-SECURITY-E7D47B-0002",
+        "AWS-S3-SECURITY-243EE5-0007",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0002",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-BLOCK-PUB-E1085B-0013",
+        "AWS-S3-BLOCK-PUB-E1085B-0006"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Which managed services are listed for monitoring the security of Amazon S3 data?",
+      "original": [
+        "AWS-S3-SECURITY-243EE5-0012",
+        "AWS-S3-SECURITY-243EE5-0003",
+        "AWS-S3-SECURITY-243EE5-0009",
+        "AWS-S3-SECURITY-243EE5-0001",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "AWS-S3-SECURITY-E7D47B-0003",
+        "AWS-S3-SECURITY-243EE5-0010"
+      ],
+      "rebuild": [
+        "AWS-S3-SECURITY-243EE5-0012",
+        "AWS-S3-SECURITY-243EE5-0003",
+        "AWS-S3-SECURITY-243EE5-0009",
+        "AWS-S3-SECURITY-243EE5-0001",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "AWS-S3-SECURITY-E7D47B-0003",
+        "AWS-S3-SECURITY-243EE5-0010"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Which category title mentions sensitive business flows?",
+      "original": [
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "NIST-NIST-CSF-B05670-0009",
+        "OWASP-OWASP-API-SE-81F0F0-0002",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0013"
+      ],
+      "rebuild": [
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "NIST-NIST-CSF-B05670-0009",
+        "OWASP-OWASP-API-SE-81F0F0-0002",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "AWS-S3-BLOCK-PUB-E1085B-0005",
+        "AWS-S3-BLOCK-PUB-E1085B-0013"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Who is the intended audience of OWASP API security guidance?",
+      "original": [
+        "OWASP-OWASP-API-SE-81F0F0-0002",
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "OWASP-OWASP-API-SE-81F0F0-0005",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "NIST-NIST-CSF-B05670-0009",
+        "AWS-S3-SECURITY-E7D47B-0003",
+        "AWS-S3-SECURITY-243EE5-0012"
+      ],
+      "rebuild": [
+        "OWASP-OWASP-API-SE-81F0F0-0002",
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "OWASP-OWASP-API-SE-81F0F0-0005",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "NIST-NIST-CSF-B05670-0009",
+        "AWS-S3-SECURITY-E7D47B-0003",
+        "AWS-S3-SECURITY-243EE5-0012"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "What is the stated goal of NIST CSF 2.0 on the indexed landing page?",
+      "original": [
+        "NIST-NIST-CSF-B05670-0008",
+        "NIST-NIST-CSF-B05670-0009",
+        "NIST-NIST-CSF-B05670-0004",
+        "NIST-NIST-CSF-B05670-0002",
+        "NIST-NIST-CSF-B05670-0006",
+        "NIST-NIST-CSF-B05670-0001",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "NIST-NIST-CSF-B05670-0007"
+      ],
+      "rebuild": [
+        "NIST-NIST-CSF-B05670-0008",
+        "NIST-NIST-CSF-B05670-0009",
+        "NIST-NIST-CSF-B05670-0004",
+        "NIST-NIST-CSF-B05670-0002",
+        "NIST-NIST-CSF-B05670-0006",
+        "NIST-NIST-CSF-B05670-0001",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "NIST-NIST-CSF-B05670-0007"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Which stored passages place encryption and classification under the data owner's responsibility?",
+      "original": [
+        "AWS-S3-SECURITY-243EE5-0007",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-SECURITY-E7D47B-0002",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BUCKET-PO-4984EA-0002",
+        "AWS-S3-SECURITY-243EE5-0002",
+        "AWS-S3-SECURITY-E7D47B-0005",
+        "AWS-S3-SECURITY-243EE5-0005"
+      ],
+      "rebuild": [
+        "AWS-S3-SECURITY-243EE5-0007",
+        "AWS-S3-SECURITY-E7D47B-0004",
+        "AWS-S3-SECURITY-E7D47B-0002",
+        "AWS-S3-SECURITY-243EE5-0004",
+        "AWS-S3-BUCKET-PO-4984EA-0002",
+        "AWS-S3-SECURITY-243EE5-0002",
+        "AWS-S3-SECURITY-E7D47B-0005",
+        "AWS-S3-SECURITY-243EE5-0005"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "Which passages describe the broad framework purpose and where to find profile templates?",
+      "original": [
+        "NIST-NIST-CSF-B05670-0006",
+        "NIST-NIST-CSF-B05670-0009",
+        "NIST-NIST-CSF-B05670-0002",
+        "NIST-NIST-CSF-B05670-0011",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "NIST-NIST-CSF-B05670-0005"
+      ],
+      "rebuild": [
+        "NIST-NIST-CSF-B05670-0006",
+        "NIST-NIST-CSF-B05670-0009",
+        "NIST-NIST-CSF-B05670-0002",
+        "NIST-NIST-CSF-B05670-0011",
+        "OWASP-OWASP-API-SE-81F0F0-0003",
+        "AWS-S3-SECURITY-243EE5-0013",
+        "AWS-S3-SECURITY-243EE5-0005",
+        "NIST-NIST-CSF-B05670-0005"
+      ],
+      "same_order": true
+    },
+    {
+      "query": "What log field identifies a failed TLS handshake on an Application Load Balancer?",
+      "original": [
+        "AWS-S3-SECURITY-243EE5-0013",
+        "AWS-S3-SECURITY-E7D47B-0005",
+        "AWS-S3-SECURITY-243EE5-0009",
+        "AWS-S3-SECURITY-243EE5-0010",
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "AWS-S3-SECURITY-243EE5-0012",
+        "AWS-S3-SECURITY-243EE5-0007"
+      ],
+      "rebuild": [
+        "AWS-S3-SECURITY-243EE5-0013",
+        "AWS-S3-SECURITY-E7D47B-0005",
+        "AWS-S3-SECURITY-243EE5-0009",
+        "AWS-S3-SECURITY-243EE5-0010",
+        "OWASP-OWASP-API-SE-81F0F0-0001",
+        "AWS-S3-SECURITY-243EE5-0014",
+        "AWS-S3-SECURITY-243EE5-0012",
+        "AWS-S3-SECURITY-243EE5-0007"
+      ],
+      "same_order": true
+    }
+  ]
+}

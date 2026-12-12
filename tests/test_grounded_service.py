@@ -187,3 +187,56 @@ def test_case_b_insufficient_evidence_for_event_counts() -> None:
     )
     assert result.evidence_citations == []
     assert len(result.limitations) >= 1
+
+
+def test_def001_reconstructs_trusted_citation_and_strips_copied_content() -> None:
+    """DEF-001 regression: copied 'content' in citation is stripped and metadata reconstructed."""
+    mock_client = MagicMock(spec=OllamaClient)
+    mock_client.generate.return_value = json.dumps(
+        {
+            "finding_id": None,
+            "summary": "Enable S3 Block Public Access.",
+            "observed_facts": ["Public access enabled."],
+            "potential_impact": "Unauthorized read access.",
+            "evidence_citations": [
+                {
+                    "chunk_id": "AWS-S3-0001",
+                    "document_id": "LLM-MODIFIED-DOC",
+                    "document_title": "LLM-MODIFIED-TITLE",
+                    "source_url": "https://tampered.example.com",
+                    "content": "Enable S3 Block Public Access to prevent public exposure.",
+                }
+            ],
+            "recommendations": ["Enable S3 Block Public Access."],
+            "limitations": [],
+            "approval_required": True,
+        }
+    )
+
+    result = analyze_with_evidence("How to block public S3?", [_evidence()], client=mock_client)
+    assert result.evidence_citations[0].chunk_id == "AWS-S3-0001"
+    # Trusted backend metadata is reconstructed, preventing LLM metadata tampering
+    assert result.evidence_citations[0].document_id == "AWS-S3-DOC"
+    assert (
+        result.evidence_citations[0].source_url
+        == "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html"
+    )
+
+
+def test_def001_rejects_malformed_non_dict_citation() -> None:
+    """Malformed non-dict citation entries must be rejected cleanly without AttributeError."""
+    mock_client = MagicMock(spec=OllamaClient)
+    mock_client.generate.return_value = json.dumps(
+        {
+            "finding_id": None,
+            "summary": "Summary",
+            "observed_facts": [],
+            "potential_impact": "Impact",
+            "evidence_citations": [["not-a-dict"]],
+            "recommendations": [],
+            "limitations": [],
+            "approval_required": True,
+        }
+    )
+    with pytest.raises(GroundedLLMError, match="Invalid citation"):
+        analyze_with_evidence("Query", [_evidence()], client=mock_client, max_retries=0)

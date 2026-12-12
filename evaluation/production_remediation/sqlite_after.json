@@ -1,0 +1,219 @@
+{
+  "dialect": "sqlite",
+  "read_mix": "Findings list and risk summary alternating",
+  "stages": [
+    {
+      "findings": 100,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 8.569068405159657,
+          "errors": 0,
+          "largest_response_bytes": 37481,
+          "p50_ms": 100.5187289999867,
+          "p95_ms": 204.98677310001764,
+          "p99_ms": 217.86398822000592
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 26.050607384372203,
+          "errors": 0,
+          "largest_response_bytes": 37481,
+          "p50_ms": 173.5346875000232,
+          "p95_ms": 199.378750149981,
+          "p99_ms": 200.10085003002132
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 47.203061201566186,
+          "errors": 0,
+          "largest_response_bytes": 37481,
+          "p50_ms": 147.99760400001105,
+          "p95_ms": 159.23774389993923,
+          "p99_ms": 162.6260487798936
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 38.47293236843505,
+          "errors": 0,
+          "largest_response_bytes": 37481,
+          "p50_ms": 571.1935000001631,
+          "p95_ms": 597.5172331999602,
+          "p99_ms": 608.6868930800938
+        }
+      ]
+    },
+    {
+      "findings": 1000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 12.827947142157006,
+          "errors": 0,
+          "largest_response_bytes": 37701,
+          "p50_ms": 52.40997949999837,
+          "p95_ms": 193.16490220002137,
+          "p99_ms": 242.07814683998325
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 75.20427398519915,
+          "errors": 0,
+          "largest_response_bytes": 37701,
+          "p50_ms": 47.07735399995272,
+          "p95_ms": 86.3216394000915,
+          "p99_ms": 87.15349428004401
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 37.784921974494196,
+          "errors": 0,
+          "largest_response_bytes": 37701,
+          "p50_ms": 235.20312449988978,
+          "p95_ms": 257.557425299899,
+          "p99_ms": 260.0387850598577
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 54.822547636668126,
+          "errors": 0,
+          "largest_response_bytes": 37701,
+          "p50_ms": 299.4160409998585,
+          "p95_ms": 388.54639200008023,
+          "p99_ms": 390.2543870000227
+        }
+      ]
+    },
+    {
+      "findings": 5000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 108.77758060987726,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 6.473124999956781,
+          "p95_ms": 22.396391449967705,
+          "p99_ms": 27.955511090015083
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 104.98949448850524,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 18.005104000053507,
+          "p95_ms": 81.82088124982556,
+          "p99_ms": 82.58997624981248
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 263.0606868904823,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 27.69779200002631,
+          "p95_ms": 35.80007515000716,
+          "p99_ms": 36.119515030020466
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 227.51592732099397,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 76.5737500000796,
+          "p95_ms": 93.70470859989835,
+          "p99_ms": 98.98970315987752
+        }
+      ]
+    },
+    {
+      "findings": 10000,
+      "loads": [
+        {
+          "parallel": 1,
+          "requests": 10,
+          "throughputs": 163.49987839693915,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 5.95641649999834,
+          "p95_ms": 8.913550299917002,
+          "p99_ms": 10.101610059887207
+        },
+        {
+          "parallel": 5,
+          "requests": 10,
+          "throughputs": 275.99117954232185,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 15.424165999888828,
+          "p95_ms": 19.984151900030152,
+          "p99_ms": 21.571196780009814
+        },
+        {
+          "parallel": 10,
+          "requests": 10,
+          "throughputs": 259.4659132881732,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 30.939916499960418,
+          "p95_ms": 37.80647064990035,
+          "p99_ms": 38.071460529815795
+        },
+        {
+          "parallel": 25,
+          "requests": 25,
+          "throughputs": 47.043253076030354,
+          "errors": 0,
+          "largest_response_bytes": 37901,
+          "p50_ms": 191.6094579999026,
+          "p95_ms": 387.1894914001126,
+          "p99_ms": 503.23765300004175
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "SELECT * FROM findings ORDER BY id DESC": [
+      [
+        3,
+        0,
+        0,
+        "SCAN findings"
+      ]
+    ],
+    "SELECT id FROM findings WHERE source = 'AWS' ORDER BY id DESC LIMIT 100": [
+      [
+        4,
+        0,
+        0,
+        "SEARCH findings USING COVERING INDEX ix_findings_source (source=?)"
+      ]
+    ],
+    "SELECT risk_level, count(*) FROM findings GROUP BY risk_level": [
+      [
+        6,
+        0,
+        0,
+        "SCAN findings"
+      ],
+      [
+        8,
+        0,
+        0,
+        "USE TEMP B-TREE FOR GROUP BY"
+      ]
+    ]
+  },
+  "peak_rss_macos_bytes": 195395584
+}

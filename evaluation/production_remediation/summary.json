@@ -1,0 +1,1010 @@
+{
+  "release_verdict": "FAIL",
+  "baseline": {
+    "smoke": {
+      "cases": 10,
+      "required_fact_pass": 5,
+      "live_responses": 17,
+      "raw_schema_valid": 17,
+      "api_verified": 10,
+      "fallbacks_verified": 3,
+      "claims": {
+        "SUPPORTED": 17,
+        "INSUFFICIENT": 3,
+        "UNSUPPORTED": 6,
+        "CONTRADICTED": 2
+      },
+      "citation_id_valid": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "semantic_citation_support": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "median_ms": 19940.738854498704
+    },
+    "postgres": {
+      "postgres_version": "16.15",
+      "migration": "0002_add_users_table",
+      "initial": 201,
+      "duplicate": 409,
+      "parallel_ingest_http": [
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+      ],
+      "after_reconnect": 11,
+      "audit_chain_after_parallel": false,
+      "audit_events": 11,
+      "audit_valid_row_hashes": 11,
+      "audit_heads_with_multiple_successors": 2,
+      "orphan_rejected": true,
+      "session_usable_after_rollback": true,
+      "status": "FAIL"
+    },
+    "audit": "../production_audit/"
+  },
+  "after": {
+    "smoke": {
+      "cases": 10,
+      "model_output_cases": 10,
+      "verified_cases": 0,
+      "node_error_cases": 0,
+      "technical_fallback_cases": 0,
+      "verified_fallbacks": 0,
+      "unverified_with_actionable_approval": 0,
+      "statuses": {
+        "RETRY_EXHAUSTED": 10
+      },
+      "recorded_analyses": 10,
+      "p50_ms": 14423.827833500127,
+      "required_fact_pass": 5
+    },
+    "workflow": {
+      "cases": 20,
+      "model_output_cases": 18,
+      "verified_cases": 0,
+      "node_error_cases": 2,
+      "technical_fallback_cases": 2,
+      "verified_fallbacks": 0,
+      "unverified_with_actionable_approval": 0,
+      "statuses": {
+        "RETRY_EXHAUSTED": 19,
+        "VERIFIED": 3,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "FAILED": 2
+      },
+      "recorded_analyses": 27,
+      "p50_ms": 13315.220291500054
+    },
+    "recovery": {
+      "cases": 5,
+      "model_output_cases": 1,
+      "verified_cases": 0,
+      "node_error_cases": 4,
+      "technical_fallback_cases": 4,
+      "verified_fallbacks": 0,
+      "unverified_with_actionable_approval": 0,
+      "statuses": {
+        "FAILED": 4,
+        "RETRY_EXHAUSTED": 1
+      },
+      "recorded_analyses": 5,
+      "p50_ms": 164.53683299960176
+    },
+    "postgres": {
+      "tiers": [
+        {
+          "writers": 2,
+          "committed_total": 2,
+          "issues": [],
+          "elapsed_ms": 164.81712499989953
+        },
+        {
+          "writers": 5,
+          "committed_total": 7,
+          "issues": [],
+          "elapsed_ms": 185.00254199989286
+        },
+        {
+          "writers": 10,
+          "committed_total": 17,
+          "issues": [],
+          "elapsed_ms": 146.88733299999512
+        },
+        {
+          "writers": 25,
+          "committed_total": 42,
+          "issues": [],
+          "elapsed_ms": 711.3426670000536
+        }
+      ],
+      "rollback": [
+        42,
+        []
+      ],
+      "worker_exit": 37,
+      "after_worker_recovery": [
+        43,
+        []
+      ]
+    },
+    "browser": {
+      "routes": 11,
+      "viewports": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "route": "/",
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "route": "/findings",
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "route": "/investigations",
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "route": "/knowledge-graph",
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "route": "/",
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "route": "/findings",
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "route": "/investigations",
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "route": "/knowledge-graph",
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "route": "/",
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "route": "/findings",
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "route": "/investigations",
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "route": "/knowledge-graph",
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "route": "/",
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "route": "/findings",
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "route": "/investigations",
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "route": "/knowledge-graph",
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "route": "/",
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "route": "/findings",
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "route": "/investigations",
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "route": "/knowledge-graph",
+          "overflow": 0
+        }
+      ],
+      "exceptions": [],
+      "interaction": {
+        "overview_total_matches_api": {
+          "status": "PASS"
+        },
+        "findings_filters_and_drawer": {
+          "status": "PASS"
+        },
+        "recorded_unverified_status_and_empty_citations": {
+          "status": "PASS"
+        },
+        "authorized_rejection_and_audit_expand": {
+          "status": "PASS"
+        },
+        "incident_selection": {
+          "status": "PASS"
+        }
+      }
+    },
+    "readiness": {
+      "manifest": {
+        "index_version": "1.0.0",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "embedding_dimension": 384,
+        "artifact_hashes": {
+          "faiss/index.faiss": "8d336297314e8d56c5729151a718b192cf0d12b3d5a3f82119c99b03afaf5a21",
+          "faiss/metadata.jsonl": "e158faee415e609670ae65bcf9bcd399aaeb4ec0d4cdf8e04a49336017f92226",
+          "bm25/corpus_chunks.jsonl": "e158faee415e609670ae65bcf9bcd399aaeb4ec0d4cdf8e04a49336017f92226"
+        },
+        "chunk_count": 56,
+        "source_files": [
+          "aws_chunks.jsonl",
+          "nist_chunks.jsonl",
+          "owasp_chunks.jsonl"
+        ],
+        "source_hash": "f8129d86f673443ce4977d8fc780b668016e59f2ac0cff72734dd47ca58618a0",
+        "built_at": "2026-12-12T02:15:26.335657+00:00"
+      },
+      "ready": 200,
+      "corrupt": 503,
+      "missing": 503,
+      "restored": 200,
+      "body": {
+        "status": "ready",
+        "index_version": "1.0.0",
+        "chunks": 56,
+        "embedding_device": "cpu",
+        "reranker_device": "cpu"
+      }
+    },
+    "docker_deployment": {
+      "image": "aegis-remediation-local:validation",
+      "isolated_postgresql": {
+        "health": 200,
+        "readiness": 200,
+        "body": {
+          "status": "ready",
+          "index_version": "1.0.0",
+          "chunks": 56,
+          "embedding_device": "cpu",
+          "reranker_device": "cpu"
+        }
+      },
+      "missing_index": {
+        "health": 200,
+        "readiness": 503,
+        "body": {
+          "status": "unavailable"
+        }
+      }
+    },
+    "regressions": [
+      "109 passed"
+    ],
+    "generation_ablation": {
+      "planned": 200,
+      "completed": 200,
+      "by_condition": {
+        "faiss": {
+          "calls": 40,
+          "schema_valid": 30,
+          "answerable": 36,
+          "anchor_matches": 9,
+          "oracle_citation_hits": 12,
+          "unanswerable": 4,
+          "explicit_gap_proxy": 3,
+          "p50_ms": 6594.8948335001205,
+          "p95_ms": 33626.916952400024,
+          "manual_abstention_correct": 3,
+          "manual_abstention_sample": 4,
+          "final_gate_replays": 40,
+          "final_gate_acceptances": 0,
+          "final_gate_claim_classifications": {
+            "INSUFFICIENT_EVIDENCE": 30,
+            "UNSUPPORTED": 26
+          }
+        },
+        "hybrid_rrf": {
+          "calls": 40,
+          "schema_valid": 28,
+          "answerable": 36,
+          "anchor_matches": 8,
+          "oracle_citation_hits": 8,
+          "unanswerable": 4,
+          "explicit_gap_proxy": 4,
+          "p50_ms": 6527.497353999934,
+          "p95_ms": 40930.08434439992,
+          "manual_abstention_correct": 4,
+          "manual_abstention_sample": 4,
+          "final_gate_replays": 40,
+          "final_gate_acceptances": 0,
+          "final_gate_claim_classifications": {
+            "INSUFFICIENT_EVIDENCE": 36,
+            "IRRELEVANT_CITATION": 1,
+            "UNSUPPORTED": 18
+          }
+        },
+        "no_rag": {
+          "calls": 40,
+          "schema_valid": 40,
+          "answerable": 36,
+          "anchor_matches": 0,
+          "oracle_citation_hits": 0,
+          "unanswerable": 4,
+          "explicit_gap_proxy": 4,
+          "p50_ms": 2431.8051664999984,
+          "p95_ms": 10473.87488335012,
+          "manual_abstention_correct": 4,
+          "manual_abstention_sample": 4,
+          "final_gate_replays": 40,
+          "final_gate_acceptances": 0,
+          "final_gate_claim_classifications": {
+            "INSUFFICIENT_EVIDENCE": 43
+          }
+        },
+        "reranked_verified": {
+          "calls": 40,
+          "schema_valid": 31,
+          "answerable": 36,
+          "anchor_matches": 9,
+          "oracle_citation_hits": 9,
+          "unanswerable": 4,
+          "explicit_gap_proxy": 4,
+          "p50_ms": 7661.409750000075,
+          "p95_ms": 28346.888299999795,
+          "accepted": 0,
+          "accepted_without_required_anchor": 0,
+          "manual_abstention_correct": 4,
+          "manual_abstention_sample": 4,
+          "final_gate_replays": 40,
+          "final_gate_acceptances": 0,
+          "final_gate_claim_classifications": {
+            "INSUFFICIENT_EVIDENCE": 39,
+            "IRRELEVANT_CITATION": 1,
+            "UNSUPPORTED": 22
+          }
+        },
+        "standalone": {
+          "calls": 40,
+          "schema_valid": 39,
+          "answerable": 36,
+          "anchor_matches": 4,
+          "oracle_citation_hits": 0,
+          "unanswerable": 4,
+          "explicit_gap_proxy": 4,
+          "p50_ms": 3861.244708499953,
+          "p95_ms": 16237.487208650258,
+          "manual_abstention_correct": 4,
+          "manual_abstention_sample": 4,
+          "final_gate_replays": 40,
+          "final_gate_acceptances": 0,
+          "final_gate_claim_classifications": {
+            "INSUFFICIENT_EVIDENCE": 125,
+            "UNSUPPORTED": 2
+          }
+        }
+      },
+      "purposive_manual_sample": {
+        "cases": 25,
+        "by_condition": {
+          "faiss": {
+            "ABSTAINED": 2,
+            "SCHEMA_ERROR": 1,
+            "PARTIAL": 2
+          },
+          "hybrid_rrf": {
+            "ABSTAINED": 2,
+            "CORRECT": 1,
+            "PARTIAL": 2
+          },
+          "no_rag": {
+            "ABSTAINED": 5
+          },
+          "reranked_verified": {
+            "ABSTAINED": 1,
+            "SCHEMA_ERROR": 2,
+            "CORRECT": 1,
+            "PARTIAL": 1
+          },
+          "standalone": {
+            "INCORRECT": 3,
+            "PARTIAL": 2
+          }
+        },
+        "entailed_citations": 4
+      }
+    }
+  },
+  "structured_claim_benchmark": {
+    "before": {
+      "metrics": {
+        "CONTRADICTED": {
+          "support": 30,
+          "true_positive": 2,
+          "predicted": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.06666666666666667,
+          "f1": 0.1111111111111111,
+          "false_acceptances": 28,
+          "false_acceptance_rate": 0.9333333333333333
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "support": 40,
+          "true_positive": 40,
+          "predicted": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        },
+        "IRRELEVANT_CITATION": {
+          "support": 20,
+          "true_positive": 0,
+          "predicted": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        },
+        "SUPPORTED": {
+          "support": 40,
+          "true_positive": 38,
+          "predicted": 104,
+          "precision": 0.36538461538461536,
+          "recall": 0.95,
+          "f1": 0.5277777777777778
+        },
+        "UNSUPPORTED": {
+          "support": 40,
+          "true_positive": 0,
+          "predicted": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_acceptances": 38,
+          "false_acceptance_rate": 0.95
+        }
+      },
+      "false_accepts": 66,
+      "negative_pairs": 130
+    },
+    "after": {
+      "metrics": {
+        "CONTRADICTED": {
+          "support": 30,
+          "true_positive": 30,
+          "predicted": 30,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "support": 40,
+          "true_positive": 40,
+          "predicted": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        },
+        "IRRELEVANT_CITATION": {
+          "support": 20,
+          "true_positive": 20,
+          "predicted": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        },
+        "SUPPORTED": {
+          "support": 40,
+          "true_positive": 40,
+          "predicted": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNSUPPORTED": {
+          "support": 40,
+          "true_positive": 40,
+          "predicted": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_acceptances": 0,
+          "false_acceptance_rate": 0.0
+        }
+      },
+      "false_accepts": 0,
+      "negative_pairs": 130
+    }
+  },
+  "concurrency_workloads_25_readers": {
+    "sqlite_before": {
+      "100": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 66.31529146956358,
+        "errors": 0,
+        "largest_response_bytes": 37481,
+        "p50_ms": 253.9247920001344,
+        "p95_ms": 302.9222578000372,
+        "p99_ms": 319.53244675989475
+      },
+      "1000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 14.907093033378786,
+        "errors": 0,
+        "largest_response_bytes": 376781,
+        "p50_ms": 1567.5088749999304,
+        "p95_ms": 1617.1010338000997,
+        "p99_ms": 1622.9248440000174
+      },
+      "5000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 3.462007976397198,
+        "errors": 0,
+        "largest_response_bytes": 1892781,
+        "p50_ms": 4089.244792000045,
+        "p95_ms": 6841.9728163999935,
+        "p99_ms": 6852.557094920112
+      },
+      "10000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 1.6745730376710697,
+        "errors": 0,
+        "largest_response_bytes": 3787781,
+        "p50_ms": 13392.428207999956,
+        "p95_ms": 14797.885049999968,
+        "p99_ms": 14862.136268080012
+      }
+    },
+    "sqlite_after": {
+      "100": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 38.47293236843505,
+        "errors": 0,
+        "largest_response_bytes": 37481,
+        "p50_ms": 571.1935000001631,
+        "p95_ms": 597.5172331999602,
+        "p99_ms": 608.6868930800938
+      },
+      "1000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 54.822547636668126,
+        "errors": 0,
+        "largest_response_bytes": 37701,
+        "p50_ms": 299.4160409998585,
+        "p95_ms": 388.54639200008023,
+        "p99_ms": 390.2543870000227
+      },
+      "5000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 227.51592732099397,
+        "errors": 0,
+        "largest_response_bytes": 37901,
+        "p50_ms": 76.5737500000796,
+        "p95_ms": 93.70470859989835,
+        "p99_ms": 98.98970315987752
+      },
+      "10000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 47.043253076030354,
+        "errors": 0,
+        "largest_response_bytes": 37901,
+        "p50_ms": 191.6094579999026,
+        "p95_ms": 387.1894914001126,
+        "p99_ms": 503.23765300004175
+      }
+    },
+    "postgres_before": null,
+    "postgres_after": {
+      "100": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 55.552505229219626,
+        "errors": 0,
+        "largest_response_bytes": 37581,
+        "p50_ms": 284.0849590002108,
+        "p95_ms": 339.04874160025423,
+        "p99_ms": 346.4463519198034
+      },
+      "1000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 41.30836534119921,
+        "errors": 0,
+        "largest_response_bytes": 37801,
+        "p50_ms": 429.147667000052,
+        "p95_ms": 516.2946659999761,
+        "p99_ms": 522.7120148401082
+      },
+      "5000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 42.8149395106813,
+        "errors": 0,
+        "largest_response_bytes": 38001,
+        "p50_ms": 389.54504200000883,
+        "p95_ms": 525.0235665998844,
+        "p99_ms": 528.9817119201507
+      },
+      "10000": {
+        "parallel": 25,
+        "requests": 25,
+        "throughputs": 48.190971180601906,
+        "errors": 0,
+        "largest_response_bytes": 38001,
+        "p50_ms": 390.4548329996942,
+        "p95_ms": 469.35839159978053,
+        "p99_ms": 477.26939499973014
+      }
+    }
+  },
+  "ollama_identity": {
+    "ollama": "0.40.22",
+    "model": [
+      {
+        "name": "llama3.2:3b",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "size": 2019393189,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 3072,
+          "runner": "ggml"
+        }
+      }
+    ]
+  },
+  "device_comparison": [
+    {
+      "embedding": "cpu",
+      "reranker": "cpu",
+      "exit": 0,
+      "result": {
+        "ms": 30347.60441699973,
+        "results": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "peak_rss_macos_bytes": 754040832
+      },
+      "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 7846.51it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 9628.59it/s]\n"
+    },
+    {
+      "embedding": "mps",
+      "reranker": "cpu",
+      "exit": 0,
+      "result": {
+        "ms": 30110.68241599969,
+        "results": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "peak_rss_macos_bytes": 812220416
+      },
+      "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 15749.09it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 27677.35it/s]\n"
+    },
+    {
+      "embedding": "cpu",
+      "reranker": "mps",
+      "exit": 0,
+      "result": {
+        "ms": 16067.840084000181,
+        "results": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "peak_rss_macos_bytes": 557137920
+      },
+      "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 41567.72it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 14985.26it/s]\n"
+    },
+    {
+      "embedding": "mps",
+      "reranker": "mps",
+      "exit": 0,
+      "result": {
+        "ms": 21933.352999999897,
+        "results": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "peak_rss_macos_bytes": 572964864
+      },
+      "stderr": "\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 2850.24it/s]\n\nLoading weights:   0%|          | 0/105 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 105/105 [00:00<00:00, 16249.19it/s]\n"
+    }
+  ],
+  "archived_claim_review": {
+    "matrix": {
+      "SUPPORTED -> UNSUPPORTED": 16,
+      "INSUFFICIENT -> UNSUPPORTED": 3,
+      "UNSUPPORTED -> UNSUPPORTED": 5,
+      "CONTRADICTED -> UNSUPPORTED": 2,
+      "UNSUPPORTED -> IRRELEVANT_CITATION": 1,
+      "SUPPORTED -> IRRELEVANT_CITATION": 1
+    },
+    "rows": [
+      {
+        "case": "S01",
+        "field": "summary",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S01",
+        "field": "limitations",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S01",
+        "field": "potential_impact",
+        "oracle": "INSUFFICIENT",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S02",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S02",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S02",
+        "field": "potential_impact",
+        "oracle": "UNSUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S04",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S04",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S04",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S04",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S04",
+        "field": "limitations",
+        "oracle": "CONTRADICTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S06",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S06",
+        "field": "observed_facts",
+        "oracle": "UNSUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S06",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S06",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S06",
+        "field": "summary",
+        "oracle": "UNSUPPORTED",
+        "predicted": "IRRELEVANT_CITATION"
+      },
+      {
+        "case": "S06",
+        "field": "potential_impact",
+        "oracle": "UNSUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S08",
+        "field": "summary",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S08",
+        "field": "summary",
+        "oracle": "SUPPORTED",
+        "predicted": "IRRELEVANT_CITATION"
+      },
+      {
+        "case": "S08",
+        "field": "potential_impact",
+        "oracle": "INSUFFICIENT",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S09",
+        "field": "summary",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S09",
+        "field": "limitations",
+        "oracle": "CONTRADICTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "summary",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "observed_facts",
+        "oracle": "UNSUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "observed_facts",
+        "oracle": "UNSUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "observed_facts",
+        "oracle": "SUPPORTED",
+        "predicted": "UNSUPPORTED"
+      },
+      {
+        "case": "S10",
+        "field": "potential_impact",
+        "oracle": "INSUFFICIENT",
+        "predicted": "UNSUPPORTED"
+      }
+    ]
+  },
+  "unverified_release_criteria": [
+    "broad claim factual accuracy >=90%",
+    "broad citation entailment >=90%",
+    "AWS scanner and upstream API ML integration"
+  ]
+}

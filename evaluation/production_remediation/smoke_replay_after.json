@@ -1,0 +1,62 @@
+[
+  {
+    "case": "S03",
+    "verified": false,
+    "errors": [
+      "investigation_agent fallback for AUDIT-SYNTHETIC-S03: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-S03', got 'None'."
+    ],
+    "status": {
+      "AUDIT-SYNTHETIC-S03": "RETRY_EXHAUSTED"
+    },
+    "governance": [
+      {
+        "finding_id": "AUDIT-SYNTHETIC-S03",
+        "risk_level": "HIGH",
+        "action_recommended": "NEEDS_VERIFICATION",
+        "approval_required": false,
+        "policy_reason": "Evidence/claim verification failed or is incomplete.",
+        "execution_allowed": false
+      }
+    ]
+  },
+  {
+    "case": "S05",
+    "verified": false,
+    "errors": [
+      "investigation_agent fallback for AUDIT-SYNTHETIC-S05: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-S05', got 'None'."
+    ],
+    "status": {
+      "AUDIT-SYNTHETIC-S05": "RETRY_EXHAUSTED"
+    },
+    "governance": [
+      {
+        "finding_id": "AUDIT-SYNTHETIC-S05",
+        "risk_level": "HIGH",
+        "action_recommended": "NEEDS_VERIFICATION",
+        "approval_required": false,
+        "policy_reason": "Evidence/claim verification failed or is incomplete.",
+        "execution_allowed": false
+      }
+    ]
+  },
+  {
+    "case": "S07",
+    "verified": false,
+    "errors": [
+      "investigation_agent fallback for AUDIT-SYNTHETIC-S07: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-S07', got 'None'."
+    ],
+    "status": {
+      "AUDIT-SYNTHETIC-S07": "RETRY_EXHAUSTED"
+    },
+    "governance": [
+      {
+        "finding_id": "AUDIT-SYNTHETIC-S07",
+        "risk_level": "HIGH",
+        "action_recommended": "NEEDS_VERIFICATION",
+        "approval_required": false,
+        "policy_reason": "Evidence/claim verification failed or is incomplete.",
+        "execution_allowed": false
+      }
+    ]
+  }
+]

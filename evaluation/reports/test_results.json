@@ -1,0 +1,28 @@
+{
+  "risk_scoring": {
+    "total": 25,
+    "passed": 25,
+    "accuracy": 1.0
+  },
+  "correlation": {
+    "total": 20,
+    "tp": 10,
+    "tn": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "claim_verification": {
+    "total": 20,
+    "correct": 20,
+    "accuracy": 1.0
+  },
+  "governance_and_audit": {
+    "governance_policy_passed": true,
+    "audit_valid_chain": true,
+    "audit_tamper_detected": true,
+    "approval_transition_ok": true
+  }
+}

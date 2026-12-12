@@ -43,6 +43,22 @@ class FindingInput(BaseModel):
         default_factory=dict,
         description="Raw scanner evidence key-value pairs; may be empty if none provided.",
     )
+    principal: str | None = Field(
+        default=None,
+        description="Optional IAM principal, role, or API client identifier.",
+    )
+    account_id: str | None = Field(
+        default=None,
+        description="Optional AWS account identifier.",
+    )
+    related_resource_id: str | None = Field(
+        default=None,
+        description="Optional related AWS resource ID (e.g., S3 bucket backing an API).",
+    )
+    is_synthetic: bool = Field(
+        default=False,
+        description="True when the finding is synthetic demonstration data.",
+    )
 
     @field_validator("evidence", mode="before")
     @classmethod

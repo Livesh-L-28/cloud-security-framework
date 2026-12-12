@@ -1,0 +1,372 @@
+..................F...F.....F..........................F................ [ 68%]
+.............................F...                                        [100%]
+=================================== FAILURES ===================================
+____________ test_full_backend_intelligence_approval_and_audit_flow ____________
+
+client = <starlette.testclient.TestClient object at 0x112a9ec60>
+
+    def test_full_backend_intelligence_approval_and_audit_flow(client: TestClient) -> None:
+        """Ingest AWS+API findings, run LangGraph workflow, correlate, approve, and check audit."""
+        analyst_h = _auth_headers(client, "analyst1")
+        approver_h = _auth_headers(client, "approver1")
+        assert client.post("/api/findings", json=_aws_payload(), headers=analyst_h).status_code == 201
+        assert client.post("/api/findings", json=_api_payload(), headers=analyst_h).status_code == 201
+    
+        aws_item = RerankedResultItem(
+            chunk_id="AWS-S3-0001",
+            document_id="DOC-AWS",
+            content="Enable S3 Block Public Access on prod-bucket-01 to prevent public access.",
+            source_category=SourceCategory.AWS,
+            document_title="S3 Security",
+            source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+            rrf_score=0.03,
+            rerank_score=5.0,
+        )
+        api_item = RerankedResultItem(
+            chunk_id="OWASP-API-0001",
+            document_id="DOC-OWASP",
+            content="BOLA occurs when an API endpoint lacks object-level authorization.",
+            source_category=SourceCategory.OWASP,
+            document_title="OWASP API Security",
+            source_url="https://owasp.org/API-Security/",
+            rrf_score=0.03,
+            rerank_score=4.5,
+        )
+    
+        def _fake_retrieve(query, **kwargs):
+            cat = kwargs.get("filters", {}).get("source_category")
+            items = [aws_item] if cat == "AWS" else [api_item]
+            return RerankedRetrievalResponse(
+                query=query, total_candidates=1, total_results=1, results=items
+            )
+    
+        mock_client = MagicMock(spec=OllamaClient)
+        mock_client.generate.side_effect = [
+            json.dumps(dict(
+                finding_id=payload["finding_id"], summary=payload["description"],
+                observed_facts=[payload["description"]], potential_impact="Unknown.",
+                evidence_citations=[], recommendations=[], approval_required=False,
+            ))
+            for payload in (_aws_payload(), _api_payload())
+        ]
+    
+        with (
+            patch("intelligence.agents.cloud_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+            patch("intelligence.agents.api_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+            patch("intelligence.agents.investigation_agent.OllamaClient", return_value=mock_client),
+        ):
+            analyze_resp = client.post("/api/analyze", json={}, headers=analyst_h)
+    
+        assert analyze_resp.status_code == 200
+        body = analyze_resp.json()
+        assert body["analyzed_findings"] == 2
+        assert body["correlated_incidents"] == 1
+>       assert body["verification_passed"] is True
+E       assert False is True
+
+tests/backend/test_api.py:182: AssertionError
+_____________ test_e2e_12_scenarios_and_persistence_across_restart _____________
+
+tmp_path = PosixPath('/private/var/folders/2p/5qd1djcd3wv6k8pf7gd77rsr0000gn/T/pytest-of-livesh/pytest-1/test_e2e_12_scenarios_and_pers0')
+
+    def test_e2e_12_scenarios_and_persistence_across_restart(tmp_path: Path) -> None:
+        """Cover Day 9 E2E scenarios 1-12 including DB persistence across session restart."""
+        db_file = tmp_path / "e2e_day9.db"
+        client, _ = _make_client(db_file)
+    
+        try:
+            with client:
+                analyst_h = _login(client, "analyst1")
+                approver_h = _login(client, "approver1")
+                # 1. Public S3 bucket (CRITICAL -> human approval)
+                s3 = _finding(
+                    "E2E-S3-1",
+                    "AWS",
+                    "prod-s3-bucket",
+                    "S3",
+                    "PUBLIC_BUCKET",
+                    "CRITICAL",
+                    "Public access enabled on prod-s3-bucket.",
+                    evidence={"public_access": True},
+                    principal="role/api-svc",
+                )
+                # 2. Permissive AWS security group
+                sg = _finding(
+                    "E2E-SG-1",
+                    "AWS",
+                    "sg-012345",
+                    "SECURITY_GROUP",
+                    "OPEN_INGRESS_0_0_0_0",
+                    "HIGH",
+                    "Security group allows 0.0.0.0/0 on port 22.",
+                    evidence={"internet_exposed": True},
+                )
+                # 3. API brute-force detection (correlated with S3 via principal + related_resource_id)
+                api_bf = _finding(
+                    "E2E-API-1",
+                    "API",
+                    "/api/v1/login",
+                    "REST_ENDPOINT",
+                    "BRUTE_FORCE_SUSPECTED",
+                    "HIGH",
+                    "High rate of failed login attempts.",
+                    principal="role/api-svc",
+                    related_resource_id="prod-s3-bucket",
+                )
+                # 5. Unrelated API finding
+                api_unrel = _finding(
+                    "E2E-API-2",
+                    "API",
+                    "/api/v1/healthz",
+                    "REST_ENDPOINT",
+                    "MISSING_SECURITY_HEADER",
+                    "LOW",
+                    "Missing X-Content-Type-Options header.",
+                )
+    
+                for p in (s3, sg, api_bf, api_unrel):
+                    assert client.post("/api/findings", json=p, headers=analyst_h).status_code == 201
+    
+                # 10. Duplicate finding submission -> 409
+                assert client.post("/api/findings", json=s3, headers=analyst_h).status_code == 409
+    
+                # 11. Invalid finding schema -> 422
+                assert (
+                    client.post("/api/findings", json={"finding_id": "BAD"}, headers=analyst_h).status_code
+                    == 422
+                )
+    
+                aws_chunk = RerankedResultItem(
+                    chunk_id="AWS-S3-0001",
+                    document_id="DOC-AWS",
+                    content="Enable S3 Block Public Access on prod-s3-bucket and restrict security group ingress.",
+                    source_category=SourceCategory.AWS,
+                    document_title="AWS Security",
+                    source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                    rrf_score=0.03,
+                    rerank_score=5.0,
+                )
+                api_chunk = RerankedResultItem(
+                    chunk_id="OWASP-API-0001",
+                    document_id="DOC-OWASP",
+                    content="Apply rate limiting and security headers on REST endpoints.",
+                    source_category=SourceCategory.OWASP,
+                    document_title="OWASP API Security",
+                    source_url="https://owasp.org/API-Security/",
+                    rrf_score=0.03,
+                    rerank_score=4.5,
+                )
+    
+                def _fake_retrieve(query, **kwargs):
+                    cat = kwargs.get("filters", {}).get("source_category")
+                    items = [aws_chunk] if cat == "AWS" else [api_chunk]
+                    return RerankedRetrievalResponse(
+                        query=query, total_candidates=1, total_results=1, results=items
+                    )
+    
+                # 6 & 7: First response for E2E-API-2 cites invalid chunk -> bounded retry -> valid
+                mock_llm = MagicMock(spec=OllamaClient)
+                mock_llm.generate.side_effect = [
+                    json.dumps(dict(
+                        finding_id=payload["finding_id"], summary=payload["description"],
+                        observed_facts=[payload["description"]], potential_impact="Unknown.",
+                        evidence_citations=[], recommendations=[], approval_required=False,
+                    ))
+                    for payload in (s3, sg, api_bf, api_unrel)
+                ]
+    
+                with (
+                    patch("intelligence.agents.cloud_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+                    patch("intelligence.agents.api_agent.retrieve_and_rerank", side_effect=_fake_retrieve),
+                    patch("intelligence.agents.investigation_agent.OllamaClient", return_value=mock_llm),
+                ):
+                    res = client.post("/api/analyze", json={}, headers=analyst_h)
+    
+                assert res.status_code == 200
+                assert res.json()["analyzed_findings"] == 4
+                # 4. E2E-S3-1 + E2E-API-1 correlated; E2E-SG-1 and E2E-API-2 remain separate
+                assert res.json()["correlated_incidents"] == 1
+    
+                # 8 & 9. Critical finding requires human approval; reject one approval
+                approvals = client.get("/api/governance/approvals", headers=approver_h).json()
+>               assert len(approvals) >= 3
+E               assert 0 >= 3
+E                +  where 0 = len([])
+
+tests/e2e/test_day9_e2e_and_security.py:214: AssertionError
+__________________ test_day6_plus_day7_end_to_end_integration __________________
+
+    def test_day6_plus_day7_end_to_end_integration() -> None:
+        """End-to-end Day 6 LangGraph + Day 7 verification, approval, simulation, and audit."""
+        finding = FindingInput(
+            finding_id="AWS-1",
+            source="AWS",
+            resource_id="bucket-001",
+            resource_type="S3",
+            finding_type="PUBLIC_BUCKET",
+            severity="CRITICAL",
+            description="Public access is enabled on bucket-001.",
+            confidence=0.95,
+            timestamp=datetime(2026, 12, 10, 10, 0, tzinfo=UTC),
+            evidence={"public_access": True},
+        )
+        aws_item = RerankedResultItem(
+            chunk_id="AWS-S3-0001",
+            document_id="DOC-AWS",
+            content="Enable S3 Block Public Access on bucket-001 to prevent public access.",
+            source_category=SourceCategory.AWS,
+            document_title="S3 Security",
+            source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+            rrf_score=0.03,
+            rerank_score=5.0,
+        )
+        fake_resp = RerankedRetrievalResponse(
+            query="q", total_candidates=1, total_results=1, results=[aws_item]
+        )
+    
+        mock_client = MagicMock(spec=OllamaClient)
+        mock_client.generate.return_value = json.dumps(
+            {
+                "finding_id": "AWS-1",
+                "summary": "Enable S3 Block Public Access to prevent public access on bucket-001.",
+                "observed_facts": ["Public access is enabled on bucket-001."],
+                "potential_impact": "Unauthorized read access.",
+                "evidence_citations": [
+                    {
+                        "chunk_id": "AWS-S3-0001",
+                        "document_id": "DOC-AWS",
+                        "document_title": "S3 Security",
+                        "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                    }
+                ],
+                "recommendations": ["Enable S3 Block Public Access."],
+                "limitations": [],
+                "approval_required": True,
+            }
+        )
+    
+        with patch("intelligence.agents.cloud_agent.retrieve_and_rerank", return_value=fake_resp):
+            wf = run_security_workflow([finding], llm_client=mock_client)
+    
+>       assert wf["verification_passed"] is True
+E       assert False is True
+
+tests/governance/test_audit_and_integration.py:106: AssertionError
+____________________ test_build_indexes_and_stale_detection ____________________
+
+tmp_path = PosixPath('/private/var/folders/2p/5qd1djcd3wv6k8pf7gd77rsr0000gn/T/pytest-of-livesh/pytest-1/test_build_indexes_and_stale_d0')
+
+    def test_build_indexes_and_stale_detection(tmp_path: Path) -> None:
+        """Indexing should build FAISS + BM25, write manifest, and detect stale data."""
+        proc_dir = tmp_path / "processed"
+        proc_dir.mkdir()
+        jsonl = proc_dir / "aws_chunks.jsonl"
+        _write_chunk(jsonl, "AWS-1", "S3 Block Public Access")
+    
+        mock_engine = MagicMock()
+        mock_engine.model_name = "mock-minilm"
+        mock_engine.encode_texts.return_value = np.array([[1.0, 0.0]], dtype=np.float32)
+    
+        manifest_path = tmp_path / "indexes" / "index_manifest.json"
+>       manifest = build_indexes(
+            processed_dir=proc_dir,
+            faiss_dir=tmp_path / "indexes" / "faiss",
+            bm25_dir=tmp_path / "indexes" / "bm25",
+            manifest_path=manifest_path,
+            engine=mock_engine,
+        )
+
+tests/test_indexing.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+intelligence/rag/indexing.py:104: in build_indexes
+    manifest_file.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x1768ca990>
+o = <MagicMock name='mock.revision' id='6268114592'>
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return JSONEncoder.default(self, o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type MagicMock is not JSON serializable
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py:180: TypeError
+_______________________ test_unsupported_claim_detected ________________________
+
+    def test_unsupported_claim_detected() -> None:
+        """Claim unrelated to cited passage should be marked UNSUPPORTED."""
+        analysis = GroundedSecurityAnalysis(
+            finding_id="AWS-1",
+            summary="Kubernetes etcd cluster lacks TLS encryption.",
+            observed_facts=[],
+            potential_impact="Cluster compromise.",
+            evidence_citations=[
+                EvidenceCitation(
+                    chunk_id="AWS-S3-0001",
+                    document_id="DOC-1",
+                    document_title="S3 Security",
+                    source_url="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html",
+                )
+            ],
+            recommendations=[],
+            limitations=[],
+            approval_required=True,
+        )
+        report = verify_analysis_claims(analysis, [_chunk()], finding=_finding())
+        assert report.overall_passed is False
+>       assert report.claims[0].status == ClaimStatus.UNSUPPORTED
+E       AssertionError: assert <ClaimStatus....ANT_CITATION'> == <ClaimStatus....'UNSUPPORTED'>
+E         
+E         - UNSUPPORTED
+E         + IRRELEVANT_CITATION
+
+tests/verification/test_claim_verifier.py:110: AssertionError
+=============================== warnings summary ===============================
+tests/test_embeddings.py:46
+  /Users/livesh/cloud_security/tests/test_embeddings.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+tests/test_llm_service.py:120
+  /Users/livesh/cloud_security/tests/test_llm_service.py:120: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/backend/test_api.py::test_full_backend_intelligence_approval_and_audit_flow
+FAILED tests/e2e/test_day9_e2e_and_security.py::test_e2e_12_scenarios_and_persistence_across_restart
+FAILED tests/governance/test_audit_and_integration.py::test_day6_plus_day7_end_to_end_integration
+FAILED tests/test_indexing.py::test_build_indexes_and_stale_detection - TypeE...
+FAILED tests/verification/test_claim_verifier.py::test_unsupported_claim_detected
+5 failed, 100 passed, 1 deselected, 2 warnings in 73.65s (0:01:13)

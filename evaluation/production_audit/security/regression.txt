@@ -1,0 +1,373 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.1.1, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+rootdir: /Users/livesh/cloud_security
+collecting ... collected 103 items
+
+tests/agents/test_api_agent.py::test_api_agent_scores_and_retrieves_owasp_evidence PASSED [  0%]
+tests/agents/test_cloud_agent.py::test_cloud_agent_scores_and_retrieves_aws_evidence PASSED [  1%]
+tests/agents/test_cloud_agent.py::test_cloud_agent_handles_retrieval_error_safely PASSED [  2%]
+tests/agents/test_correlation_agent.py::test_correlation_agent_produces_incidents_and_graph PASSED [  3%]
+tests/agents/test_governance_agent.py::test_governance_high_risk_requires_human_approval_and_disables_execution PASSED [  4%]
+tests/agents/test_governance_agent.py::test_governance_low_risk_verified_is_advisory_only PASSED [  5%]
+tests/agents/test_governance_agent.py::test_governance_failed_verification_forces_needs_verification PASSED [  6%]
+tests/agents/test_graph_workflow.py::test_routing_logic PASSED           [  7%]
+tests/agents/test_graph_workflow.py::test_end_to_end_parallel_workflow_and_correlation PASSED [  8%]
+tests/agents/test_graph_workflow.py::test_workflow_bounded_fallback_when_llm_unavailable PASSED [  9%]
+tests/agents/test_investigation_agent.py::test_investigation_agent_success PASSED [ 10%]
+tests/agents/test_investigation_agent.py::test_investigation_agent_fallback_on_ollama_failure PASSED [ 11%]
+tests/agents/test_verification_agent.py::test_verification_passes_for_valid_citations PASSED [ 12%]
+tests/agents/test_verification_agent.py::test_verification_flags_invalid_citation_and_unsupported_breach_claim PASSED [ 13%]
+tests/backend/test_api.py::test_health_and_validation_and_duplicate_handling PASSED [ 14%]
+tests/backend/test_api.py::test_full_backend_intelligence_approval_and_audit_flow PASSED [ 15%]
+tests/backend/test_auth_rbac.py::test_unauthenticated_and_expired_token_rejected PASSED [ 16%]
+tests/backend/test_auth_rbac.py::test_rbac_permissions_and_self_approval_blocked PASSED [ 17%]
+tests/backend/test_auth_rbac.py::test_self_approval_is_forbidden_even_for_admin PASSED [ 18%]
+tests/e2e/test_day9_e2e_and_security.py::test_e2e_12_scenarios_and_persistence_across_restart PASSED [ 19%]
+tests/e2e/test_day9_e2e_and_security.py::test_backend_security_sqli_cors_and_error_leakage[FIND-1' OR '1'='1] PASSED [ 20%]
+tests/e2e/test_day9_e2e_and_security.py::test_backend_security_sqli_cors_and_error_leakage[FIND-1; DROP TABLE findings;--] PASSED [ 21%]
+tests/governance/test_approval_and_remediation.py::test_approval_lifecycle_pending_approved_rejected_expired PASSED [ 22%]
+tests/governance/test_approval_and_remediation.py::test_remediation_simulation_requires_approval_and_never_executes_live PASSED [ 23%]
+tests/governance/test_audit_and_integration.py::test_audit_trail_integrity_and_tamper_detection PASSED [ 24%]
+tests/governance/test_audit_and_integration.py::test_day6_plus_day7_end_to_end_integration PASSED [ 25%]
+tests/governance/test_policy_engine.py::test_critical_and_high_risk_governance PASSED [ 26%]
+tests/governance/test_policy_engine.py::test_critical_finding_with_insufficient_evidence_requires_investigation PASSED [ 27%]
+tests/governance/test_policy_engine.py::test_approval_statuses_affect_policy_deterministically PASSED [ 28%]
+tests/test_chunking.py::test_chunk_size_and_overlap PASSED               [ 29%]
+tests/test_chunking.py::test_chunk_short_and_empty_sections PASSED       [ 30%]
+tests/test_document_loader.py::test_load_txt_document PASSED             [ 31%]
+tests/test_document_loader.py::test_load_markdown_preserves_headings PASSED [ 32%]
+tests/test_document_loader.py::test_load_html_extracts_title_and_headings PASSED [ 33%]
+tests/test_document_loader.py::test_load_pdf_preserves_page_numbers PASSED [ 33%]
+tests/test_document_loader.py::test_load_empty_file_raises PASSED        [ 34%]
+tests/test_document_loader.py::test_load_missing_file_raises PASSED      [ 35%]
+tests/test_document_loader.py::test_load_unsupported_format_raises PASSED [ 36%]
+tests/test_document_loader.py::test_load_corrupt_pdf_raises PASSED       [ 37%]
+tests/test_document_loader.py::test_load_document_propagates_source_url PASSED [ 38%]
+tests/test_embeddings.py::test_encode_texts_shape_and_normalization PASSED [ 39%]
+tests/test_embeddings.py::test_encode_empty_input_and_empty_query PASSED [ 40%]
+tests/test_embeddings.py::test_real_sentence_transformer_embedding PASSED [ 41%]
+tests/test_fusion.py::test_rrf_merges_deduplicates_and_preserves_scores PASSED [ 42%]
+tests/test_grounded_service.py::test_build_grounded_prompt_includes_evidence PASSED [ 43%]
+tests/test_grounded_service.py::test_analyze_with_evidence_valid_citations PASSED [ 44%]
+tests/test_grounded_service.py::test_analyze_with_evidence_rejects_invalid_citation_and_retries PASSED [ 45%]
+tests/test_grounded_service.py::test_analyze_with_evidence_handles_missing_evidence PASSED [ 46%]
+tests/test_grounded_service.py::test_case_a_sufficient_evidence_cites_real_chunks PASSED [ 47%]
+tests/test_grounded_service.py::test_case_b_insufficient_evidence_for_event_counts PASSED [ 48%]
+tests/test_grounded_service.py::test_def001_reconstructs_trusted_citation_and_strips_copied_content PASSED [ 49%]
+tests/test_grounded_service.py::test_def001_rejects_malformed_non_dict_citation PASSED [ 50%]
+tests/test_indexing.py::test_build_indexes_and_stale_detection PASSED    [ 51%]
+tests/test_indexing.py::test_indexing_rejects_duplicate_chunk_ids PASSED [ 52%]
+tests/test_ingestion.py::test_ingest_document_persistence_and_duplicate_skip PASSED [ 53%]
+tests/test_ingestion.py::test_ingest_directory_records_failures_without_crashing PASSED [ 54%]
+tests/test_ingestion.py::test_source_url_persisted_in_jsonl_manifest_and_duplicate_rerun PASSED [ 55%]
+tests/test_ingestion.py::test_document_without_url_retains_null PASSED   [ 56%]
+tests/test_keyword_search.py::test_technical_tokenization_preserves_identifiers PASSED [ 57%]
+tests/test_keyword_search.py::test_bm25_exact_match_filter_and_persistence PASSED [ 58%]
+tests/test_llm_schema.py::test_valid_aws_finding PASSED                  [ 59%]
+tests/test_llm_schema.py::test_valid_api_finding_without_aws_fields PASSED [ 60%]
+tests/test_llm_schema.py::test_invalid_severity PASSED                   [ 61%]
+tests/test_llm_schema.py::test_invalid_confidence[-0.1] PASSED           [ 62%]
+tests/test_llm_schema.py::test_invalid_confidence[1.05] PASSED           [ 63%]
+tests/test_llm_schema.py::test_missing_required_fields PASSED            [ 64%]
+tests/test_llm_schema.py::test_valid_security_analysis_schema PASSED     [ 65%]
+tests/test_llm_service.py::test_analyze_finding_valid_response PASSED    [ 66%]
+tests/test_llm_service.py::test_analyze_finding_malformed_json_retries_and_fails PASSED [ 66%]
+tests/test_llm_service.py::test_analyze_finding_wrong_finding_id PASSED  [ 67%]
+tests/test_llm_service.py::test_analyze_finding_ollama_unavailable PASSED [ 68%]
+tests/test_llm_service.py::test_analyze_finding_missing_model PASSED     [ 69%]
+tests/test_llm_service.py::test_analyze_finding_empty_response PASSED    [ 70%]
+tests/test_llm_service.py::test_manual_ollama_integration FAILED         [ 71%]
+tests/test_metadata.py::test_stable_id_generation PASSED                 [ 72%]
+tests/test_metadata.py::test_metadata_validation_and_missing_required_fields PASSED [ 73%]
+tests/test_rag_metrics.py::test_rag_metrics_manual_calculation_and_recall_le_hit PASSED [ 74%]
+tests/test_rag_metrics.py::test_rag_metrics_rejects_empty_relevance_set PASSED [ 75%]
+tests/test_reranker.py::test_reranker_sorts_by_score_preserves_metadata_and_top_k PASSED [ 76%]
+tests/test_reranker.py::test_reranker_empty_candidates PASSED            [ 77%]
+tests/test_retriever.py::test_hybrid_retriever_filters_and_invalid_query PASSED [ 78%]
+tests/test_text_cleaner.py::test_clean_text_normalizes_whitespace_and_page_artifacts PASSED [ 79%]
+tests/test_vector_store.py::test_vector_store_build_search_persist_and_reload PASSED [ 80%]
+tests/test_vector_store.py::test_vector_store_duplicate_id_and_empty_index PASSED [ 81%]
+tests/threat_intelligence/test_correlation.py::test_same_resource_correlation PASSED [ 82%]
+tests/threat_intelligence/test_correlation.py::test_api_to_aws_resource_and_shared_identity PASSED [ 83%]
+tests/threat_intelligence/test_correlation.py::test_no_correlation_for_unrelated_or_similar_descriptions_or_time_only PASSED [ 84%]
+tests/threat_intelligence/test_correlation.py::test_contextual_account_match_respects_time_window PASSED [ 85%]
+tests/threat_intelligence/test_engine.py::test_engine_aws_only_and_api_only PASSED [ 86%]
+tests/threat_intelligence/test_engine.py::test_engine_related_and_unrelated_findings PASSED [ 87%]
+tests/threat_intelligence/test_knowledge_graph.py::test_knowledge_graph_nodes_edges_queries_and_export PASSED [ 88%]
+tests/threat_intelligence/test_risk_scoring.py::test_formula_and_classification PASSED [ 89%]
+tests/threat_intelligence/test_risk_scoring.py::test_min_and_max_bounds PASSED [ 90%]
+tests/threat_intelligence/test_risk_scoring.py::test_invalid_or_missing_factors_raise[-1.0] PASSED [ 91%]
+tests/threat_intelligence/test_risk_scoring.py::test_invalid_or_missing_factors_raise[101.0] PASSED [ 92%]
+tests/threat_intelligence/test_risk_scoring.py::test_invalid_or_missing_factors_raise[None] PASSED [ 93%]
+tests/threat_intelligence/test_risk_scoring.py::test_reproducibility PASSED [ 94%]
+tests/verification/test_claim_verifier.py::test_valid_evidence_backed_claims PASSED [ 95%]
+tests/verification/test_claim_verifier.py::test_invalid_citation_fails_verification PASSED [ 96%]
+tests/verification/test_claim_verifier.py::test_unsupported_claim_detected PASSED [ 97%]
+tests/verification/test_claim_verifier.py::test_contradictory_evidence_detected PASSED [ 98%]
+tests/verification/test_claim_verifier.py::test_insufficient_evidence_detected PASSED [ 99%]
+tests/verification/test_recommendation_validator.py::test_rejects_ssec_for_public_s3_and_categorizes_valid_controls PASSED [100%]
+
+=================================== FAILURES ===================================
+________________________ test_manual_ollama_integration ________________________
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+>           yield
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_transports/default.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_transports/default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:256: in handle_request
+    raise exc from None
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_sync/connection.py:101: in handle_request
+    raise exc
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_sync/connection.py:78: in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_sync/connection.py:124: in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_backends/sync.py:207: in connect_tcp
+    with map_exceptions(exc_map):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map = {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+
+    @contextlib.contextmanager
+    def map_exceptions(map: ExceptionMapping) -> typing.Iterator[None]:
+        try:
+            yield
+        except Exception as exc:  # noqa: PIE786
+            for from_exc, to_exc in map.items():
+                if isinstance(exc, from_exc):
+>                   raise to_exc(exc) from exc
+E                   httpcore.ConnectError: [Errno 1] Operation not permitted
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpcore/_exceptions.py:14: ConnectError
+
+The above exception was the direct cause of the following exception:
+
+self = <intelligence.llm.ollama_client.OllamaClient object at 0x179f4f1d0>
+prompt = 'Analyze the following untrusted security finding data and respond with ONLY a JSON object matching the required schem... "S3",\n  "severity": "HIGH",\n  "source": "AWS",\n  "timestamp": "2026-12-09T10:00:00Z"\n}\n</UNTRUSTED_FINDING_DATA>'
+system_prompt = 'You are an AWS and API Security Analyst.\nYour task is to analyze a single structured security finding and return a v...ions": list of strings\n   - "approval_required": boolean (true if human approval is recommended before remediation)\n'
+json_mode = True, json_schema = None
+
+    def generate(
+        self,
+        prompt: str,
+        system_prompt: str | None = None,
+        json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
+    ) -> str:
+        """Send a generation request to Ollama and return the raw text response."""
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+        }
+        if system_prompt:
+            payload["system"] = system_prompt
+        if json_schema is not None:
+            payload["format"] = json_schema
+        elif json_mode:
+            payload["format"] = "json"
+    
+        url = f"{self.base_url}/api/generate"
+    
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+>               response = client.post(url, json=payload)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+intelligence/llm/ollama_client.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_transports/default.py:249: in handle_request
+    with map_httpcore_exceptions():
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+            yield
+        except Exception as exc:
+            mapped_exc = None
+    
+            for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+                if not isinstance(exc, from_exc):
+                    continue
+                # We want to map to the most specific exception we can find.
+                # Eg if `exc` is an `httpcore.ReadTimeout`, we want to map to
+                # `httpx.ReadTimeout`, not just `httpx.TimeoutException`.
+                if mapped_exc is None or issubclass(to_exc, mapped_exc):
+                    mapped_exc = to_exc
+    
+            if mapped_exc is None:  # pragma: no cover
+                raise
+    
+            message = str(exc)
+>           raise mapped_exc(message) from exc
+E           httpx.ConnectError: [Errno 1] Operation not permitted
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/httpx/_transports/default.py:118: ConnectError
+
+The above exception was the direct cause of the following exception:
+
+finding = FindingInput(finding_id='FIND-001', source=<FindingSource.AWS: 'AWS'>, resource_id='bucket-001', resource_type='S3', f...o(0)), evidence={'public_access': True}, principal=None, account_id=None, related_resource_id=None, is_synthetic=False)
+client = None, max_retries = 1
+
+    def analyze_finding(
+        finding: FindingInput,
+        client: OllamaClient | None = None,
+        max_retries: int = 1,
+    ) -> SecurityAnalysis:
+        """Validate a finding, query the local Ollama model, and return a validated SecurityAnalysis."""
+        if not isinstance(finding, FindingInput):
+            finding = FindingInput.model_validate(finding)
+    
+        if max_retries < 0:
+            raise ValueError("max_retries must be >= 0")
+    
+        llm_client = client or OllamaClient()
+        prompt = build_finding_prompt(finding)
+    
+        last_error: Exception | None = None
+        attempts = 1 + max_retries
+    
+        for _ in range(attempts):
+            try:
+>               raw_output = llm_client.generate(
+                    prompt=prompt,
+                    system_prompt=SYSTEM_PROMPT,
+                    json_mode=True,
+                )
+
+intelligence/llm/llm_service.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <intelligence.llm.ollama_client.OllamaClient object at 0x179f4f1d0>
+prompt = 'Analyze the following untrusted security finding data and respond with ONLY a JSON object matching the required schem... "S3",\n  "severity": "HIGH",\n  "source": "AWS",\n  "timestamp": "2026-12-09T10:00:00Z"\n}\n</UNTRUSTED_FINDING_DATA>'
+system_prompt = 'You are an AWS and API Security Analyst.\nYour task is to analyze a single structured security finding and return a v...ions": list of strings\n   - "approval_required": boolean (true if human approval is recommended before remediation)\n'
+json_mode = True, json_schema = None
+
+    def generate(
+        self,
+        prompt: str,
+        system_prompt: str | None = None,
+        json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
+    ) -> str:
+        """Send a generation request to Ollama and return the raw text response."""
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+        }
+        if system_prompt:
+            payload["system"] = system_prompt
+        if json_schema is not None:
+            payload["format"] = json_schema
+        elif json_mode:
+            payload["format"] = "json"
+    
+        url = f"{self.base_url}/api/generate"
+    
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+                response = client.post(url, json=payload)
+        except (httpx.ConnectError, httpx.TimeoutException, httpx.NetworkError) as exc:
+>           raise OllamaConnectionError(
+                f"Failed to connect to Ollama at {self.base_url}: {exc}"
+            ) from exc
+E           intelligence.llm.ollama_client.OllamaConnectionError: Failed to connect to Ollama at http://localhost:11434: [Errno 1] Operation not permitted
+
+intelligence/llm/ollama_client.py:70: OllamaConnectionError
+
+The above exception was the direct cause of the following exception:
+
+sample_aws_finding = FindingInput(finding_id='FIND-001', source=<FindingSource.AWS: 'AWS'>, resource_id='bucket-001', resource_type='S3', f...o(0)), evidence={'public_access': True}, principal=None, account_id=None, related_resource_id=None, is_synthetic=False)
+
+    @pytest.mark.integration
+    def test_manual_ollama_integration(sample_aws_finding: FindingInput) -> None:
+        """Manual integration test against the local Ollama service and llama3.2:3b."""
+>       result = analyze_finding(sample_aws_finding)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_llm_service.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+finding = FindingInput(finding_id='FIND-001', source=<FindingSource.AWS: 'AWS'>, resource_id='bucket-001', resource_type='S3', f...o(0)), evidence={'public_access': True}, principal=None, account_id=None, related_resource_id=None, is_synthetic=False)
+client = None, max_retries = 1
+
+    def analyze_finding(
+        finding: FindingInput,
+        client: OllamaClient | None = None,
+        max_retries: int = 1,
+    ) -> SecurityAnalysis:
+        """Validate a finding, query the local Ollama model, and return a validated SecurityAnalysis."""
+        if not isinstance(finding, FindingInput):
+            finding = FindingInput.model_validate(finding)
+    
+        if max_retries < 0:
+            raise ValueError("max_retries must be >= 0")
+    
+        llm_client = client or OllamaClient()
+        prompt = build_finding_prompt(finding)
+    
+        last_error: Exception | None = None
+        attempts = 1 + max_retries
+    
+        for _ in range(attempts):
+            try:
+                raw_output = llm_client.generate(
+                    prompt=prompt,
+                    system_prompt=SYSTEM_PROMPT,
+                    json_mode=True,
+                )
+            except OllamaClientError as exc:
+>               raise LLMServiceError(f"Ollama request failed: {exc}") from exc
+E               intelligence.llm.llm_service.LLMServiceError: Ollama request failed: Failed to connect to Ollama at http://localhost:11434: [Errno 1] Operation not permitted
+
+intelligence/llm/llm_service.py:54: LLMServiceError
+=============================== warnings summary ===============================
+tests/test_embeddings.py:46
+  /Users/livesh/cloud_security/tests/test_embeddings.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+tests/test_llm_service.py:120
+  /Users/livesh/cloud_security/tests/test_llm_service.py:120: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_llm_service.py::test_manual_ollama_integration - intelligence.llm.llm_service.LLMServiceError: Ollama request failed: Failed to connect to Ollama at http://localhost:11434: [Errno 1] Operation not permitted
+================== 1 failed, 102 passed, 2 warnings in 36.56s ==================

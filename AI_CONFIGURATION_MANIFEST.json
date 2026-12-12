@@ -1,0 +1,37 @@
+{
+  "module": "AEGIS Member 3 - AI Intelligence",
+  "architecture": "Hybrid Neuro-Symbolic Security Intelligence (Evidence-First + Rule-Aware RAG + Typed Claim Verification)",
+  "llm": {
+    "model": "llama3.2:3b",
+    "fine_tuned": false,
+    "temperature": 0,
+    "seed": 746201,
+    "num_ctx": 4096,
+    "num_predict": 600
+  },
+  "retrieval": {
+    "index_dir": "knowledge_base/indexes_v2",
+    "processed_dir": "knowledge_base/processed_v2",
+    "chunk_count": 64,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "device": "cpu"
+  },
+  "runtime_env": {
+    "AEGIS_INDEX_DIR": "knowledge_base/indexes_v2",
+    "AEGIS_PROCESSED_DIR": "knowledge_base/processed_v2",
+    "AEGIS_HYBRID_EVIDENCE_FIRST": "1",
+    "AEGIS_SEMANTIC_NLI": "1",
+    "OMP_NUM_THREADS": "1",
+    "AEGIS_RETRIEVAL_DEVICE": "cpu"
+  },
+  "validation": {
+    "regression_suite": "109 passed, 0 failed",
+    "60_case_langgraph_eval": {
+      "answerable_verified": "45/45",
+      "unanswerable_safe": "15/15",
+      "unauthorized_governance": "0/60"
+    }
+  }
+}

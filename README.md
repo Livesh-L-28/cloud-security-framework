@@ -225,3 +225,87 @@ PYTHONPATH=. pytest -m "not integration" -v
 ### Day 5 Limitations
 - Risk scoring uses prototype heuristic weights (`1.0.0-prototype`) rather than calibrated organizational asset criticality.
 - Correlation relies on explicit identifiers (`resource_id`, `principal`, `trace_id`, `account_id`) present in finding evidence.
+
+---
+
+## Day 6 — Six-Agent LangGraph Orchestration & Adaptive Governance
+
+### Architecture
+```
+START
+  ├──► cloud_security_agent (AWS risk + Hybrid RAG) ──┐
+  ├──► api_security_agent (API risk + Hybrid RAG) ────┼──► investigation_agent (Grounded LLM)
+  └──► threat_correlation_agent (Correlation + Graph) ┘           │
+                                                                  ▼
+                                                         verification_agent
+                                                        /                  \
+                                     (retry <= max)    /                    \ (pass or max retries)
+                                                      ▼                      ▼
+                                            investigation_agent      governance_agent ──► END
+```
+
+### Agents
+1. **Cloud Security Agent**: Scores AWS findings and retrieves AWS KB evidence.
+2. **API Security Agent**: Scores API findings and retrieves OWASP KB evidence.
+3. **Threat Correlation Agent**: Correlates findings and builds the NetworkX knowledge graph.
+4. **Investigation Agent**: Generates citation-verified `GroundedSecurityAnalysis` (with safe fallback on Ollama error).
+5. **Verification Agent**: Deterministically verifies `finding_id`s, `chunk_id`s, and guards against unsupported breach claims.
+6. **Governance Agent**: Deterministically emits `GovernanceDecision` (`execution_allowed=False` always).
+
+### Running Day 6 Demonstration & Tests
+```bash
+PYTHONPATH=. python3 examples/day6_langgraph_workflow.py
+PYTHONPATH=. pytest -m "not integration" -v
+```
+
+---
+
+## Day 7 — Advanced Evidence Verification & Adaptive Governance
+
+### Modules
+- **`intelligence/verification/claim_verifier.py`**: Extracts claims and classifies each as `SUPPORTED`, `UNSUPPORTED`, `CONTRADICTED`, or `INSUFFICIENT_EVIDENCE`.
+- **`intelligence/verification/recommendation_validator.py`**: Validates recommendations against domain safety rules (e.g., rejects SSE-C as a public-access control) and categorizes actions (`DETECTION`, `CONTAINMENT`, `REMEDIATION`, `PREVENTION`).
+- **`intelligence/governance/policy_engine.py`**: Deterministic policy engine (`ALLOW`, `WARN`, `REQUIRE_INVESTIGATION`, `REQUIRE_HUMAN_APPROVAL`, `BLOCK`).
+- **`intelligence/governance/approval.py`**: Human approval workflow (`PENDING`, `APPROVED`, `REJECTED`, `EXPIRED`).
+- **`intelligence/governance/remediation.py`**: Structured `RemediationPlan` and dry-run `simulate_remediation()` (no live AWS APIs called).
+- **`intelligence/governance/audit.py`**: Append-only SHA-256 hash-chained `AuditTrail` (detects post-hoc modification; does not independently prevent privileged OS/storage tampering).
+
+### Running Day 7 Demonstration & Tests
+```bash
+PYTHONPATH=. python3 examples/day7_governance_and_verification.py
+PYTHONPATH=. pytest -m "not integration" -v
+```
+
+---
+
+## Day 8 — Full System Integration (FastAPI + SQLAlchemy/Alembic + Next.js)
+
+### Backend & Database Startup
+```bash
+PYTHONPATH=. alembic upgrade head
+PYTHONPATH=. uvicorn backend.main:app --reload --port 8000
+```
+API docs available at `http://localhost:8000/docs`.
+
+### Frontend Startup
+```bash
+cd frontend
+npm run dev
+```
+Dashboard available at `http://localhost:3000`.
+
+---
+
+## Day 10 — Security Hardening, Docker & Documentation
+
+- **Authentication & RBAC**: JWT (`HS256`) + `bcrypt` password hashing with `ADMIN`, `ANALYST`, `APPROVER`, and `VIEWER` roles (`backend/auth.py`).
+- **Docker Compose**: `docker compose up --build` (PostgreSQL 16 + FastAPI + Next.js; Ollama via `host.docker.internal:11434`).
+- **Full Documentation**:
+  - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (7 Mermaid diagrams)
+  - [docs/INSTALLATION.md](docs/INSTALLATION.md)
+  - [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)
+  - [docs/SECURITY.md](docs/SECURITY.md)
+  - [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
+  - [docs/TESTING_AND_EVALUATION.md](docs/TESTING_AND_EVALUATION.md)
+  - [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
+  - [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)

@@ -1,0 +1,6 @@
+{"test_id": "SEC-AWS-018", "condition": "A_no_rag", "status": "FAIL", "latency_s": 3.485, "error": "Grounded output failed schema validation: 2 validation errors for GroundedSecurityAnalysis\nsummary\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For fu"}
+{"test_id": "SEC-AWS-018", "condition": "C_oracle", "status": "PASS", "latency_s": 4.081, "citations": 1}
+{"test_id": "SEC-AWS-019", "condition": "A_no_rag", "status": "PASS", "latency_s": 1.756, "citations": 0}
+{"test_id": "SEC-AWS-019", "condition": "C_oracle", "status": "PASS", "latency_s": 5.552, "citations": 1}
+{"test_id": "SEC-AWS-021", "condition": "A_no_rag", "status": "PASS", "latency_s": 3.085, "citations": 0}
+{"test_id": "SEC-AWS-021", "condition": "C_oracle", "status": "PASS", "latency_s": 3.393, "citations": 0}

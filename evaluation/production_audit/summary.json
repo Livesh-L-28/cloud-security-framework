@@ -1,0 +1,3057 @@
+{
+  "verdict": "FAIL",
+  "product": "AEGIS",
+  "audit_date": "2026-12-11",
+  "smoke": {
+    "cases": 10,
+    "required_fact_pass": 5,
+    "live_responses": 17,
+    "raw_schema_valid": 17,
+    "api_verified": 10,
+    "fallbacks_verified": 3,
+    "claims": {
+      "SUPPORTED": 17,
+      "INSUFFICIENT": 3,
+      "UNSUPPORTED": 6,
+      "CONTRADICTED": 2
+    },
+    "citation_id_valid": {
+      "numerator": 10,
+      "denominator": 10
+    },
+    "semantic_citation_support": {
+      "numerator": 1,
+      "denominator": 10
+    },
+    "median_ms": 19940.738854498704
+  },
+  "retrieval": {
+    "faiss": {
+      "in_kb": 79,
+      "out_of_kb": 21,
+      "out_of_kb_empty": 0,
+      "mean_ms": 127.23979459007751,
+      "p50_ms": 17.5309374999415,
+      "p95_ms": 45.85427705105757,
+      "metrics": {
+        "1": {
+          "precision": 0.45569620253164556,
+          "recall": 0.3691983122362869,
+          "hit_rate": 0.45569620253164556,
+          "mrr": 0.45569620253164556,
+          "ndcg": 0.45569620253164556
+        },
+        "3": {
+          "precision": 0.2742616033755274,
+          "recall": 0.6434599156118144,
+          "hit_rate": 0.7341772151898734,
+          "mrr": 0.5843881856540084,
+          "ndcg": 0.5666674703090021
+        },
+        "5": {
+          "precision": 0.21518987341772153,
+          "recall": 0.8280590717299579,
+          "hit_rate": 0.8987341772151899,
+          "mrr": 0.6236286919831223,
+          "ndcg": 0.6509011662411809
+        },
+        "8": {
+          "precision": 0.14715189873417722,
+          "recall": 0.8829113924050633,
+          "hit_rate": 0.9240506329113924,
+          "mrr": 0.627546714888487,
+          "ndcg": 0.6724452174892781
+        }
+      }
+    },
+    "bm25": {
+      "in_kb": 79,
+      "out_of_kb": 21,
+      "out_of_kb_empty": 0,
+      "mean_ms": 0.3237958700992749,
+      "p50_ms": 0.2560204993642401,
+      "p95_ms": 0.5820749996928497,
+      "metrics": {
+        "1": {
+          "precision": 0.6075949367088608,
+          "recall": 0.5147679324894515,
+          "hit_rate": 0.6075949367088608,
+          "mrr": 0.6075949367088608,
+          "ndcg": 0.6075949367088608
+        },
+        "3": {
+          "precision": 0.3122362869198312,
+          "recall": 0.7531645569620253,
+          "hit_rate": 0.8354430379746836,
+          "mrr": 0.7109704641350211,
+          "ndcg": 0.6859146194140089
+        },
+        "5": {
+          "precision": 0.2227848101265823,
+          "recall": 0.8681434599156118,
+          "hit_rate": 0.9493670886075949,
+          "mrr": 0.7369198312236287,
+          "ndcg": 0.7387856423665169
+        },
+        "8": {
+          "precision": 0.15348101265822786,
+          "recall": 0.930379746835443,
+          "hit_rate": 0.9746835443037974,
+          "mrr": 0.7411392405063291,
+          "ndcg": 0.7640471092818715
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "in_kb": 79,
+      "out_of_kb": 21,
+      "out_of_kb_empty": 0,
+      "mean_ms": 23.07821832004265,
+      "p50_ms": 17.820916999880865,
+      "p95_ms": 36.75885444963566,
+      "metrics": {
+        "1": {
+          "precision": 0.6582278481012658,
+          "recall": 0.5506329113924051,
+          "hit_rate": 0.6582278481012658,
+          "mrr": 0.6582278481012658,
+          "ndcg": 0.6582278481012658
+        },
+        "3": {
+          "precision": 0.35443037974683544,
+          "recall": 0.8217299578059072,
+          "hit_rate": 0.9113924050632911,
+          "mrr": 0.770042194092827,
+          "ndcg": 0.7500853435357427
+        },
+        "5": {
+          "precision": 0.23544303797468355,
+          "recall": 0.9040084388185654,
+          "hit_rate": 0.9620253164556962,
+          "mrr": 0.7814345991561181,
+          "ndcg": 0.7863158395592479
+        },
+        "8": {
+          "precision": 0.15822784810126583,
+          "recall": 0.9462025316455697,
+          "hit_rate": 0.9746835443037974,
+          "mrr": 0.7835443037974683,
+          "ndcg": 0.8044645455863431
+        }
+      }
+    },
+    "hybrid_rerank8": {
+      "in_kb": 79,
+      "out_of_kb": 21,
+      "out_of_kb_empty": 0,
+      "mean_ms": 1220.2219708099801,
+      "p50_ms": 1088.3560414995372,
+      "p95_ms": 2293.893947600918,
+      "metrics": {
+        "1": {
+          "precision": 0.7468354430379747,
+          "recall": 0.6170886075949367,
+          "hit_rate": 0.7468354430379747,
+          "mrr": 0.7468354430379747,
+          "ndcg": 0.7468354430379747
+        },
+        "3": {
+          "precision": 0.37974683544303794,
+          "recall": 0.8818565400843882,
+          "hit_rate": 0.9493670886075949,
+          "mrr": 0.8459915611814346,
+          "ndcg": 0.8256799747474023
+        }
+      }
+    },
+    "hybrid_rerank10": {
+      "in_kb": 79,
+      "out_of_kb": 21,
+      "out_of_kb_empty": 0,
+      "mean_ms": 1516.639425880021,
+      "p50_ms": 1363.8600829990537,
+      "p95_ms": 2763.52393959969,
+      "metrics": {
+        "1": {
+          "precision": 0.7468354430379747,
+          "recall": 0.6170886075949367,
+          "hit_rate": 0.7468354430379747,
+          "mrr": 0.7468354430379747,
+          "ndcg": 0.7468354430379747
+        },
+        "3": {
+          "precision": 0.37974683544303794,
+          "recall": 0.8818565400843882,
+          "hit_rate": 0.9493670886075949,
+          "mrr": 0.8481012658227848,
+          "ndcg": 0.8273373134002056
+        }
+      }
+    }
+  },
+  "generation_ablation": {
+    "planned": 160,
+    "executed": 160,
+    "by_strategy": {
+      "faiss": {
+        "calls": 40,
+        "schema_valid": 39,
+        "citation_id_valid_responses": 39,
+        "answerable": 36,
+        "required_anchor": 9,
+        "oracle_citation_hits": 20,
+        "out_of_kb": 4,
+        "explicit_gap_proxy": 3,
+        "p50_total_ms": 7164.05145850058
+      },
+      "frozen_reranked": {
+        "calls": 40,
+        "schema_valid": 40,
+        "citation_id_valid_responses": 39,
+        "answerable": 36,
+        "required_anchor": 10,
+        "oracle_citation_hits": 20,
+        "out_of_kb": 4,
+        "explicit_gap_proxy": 3,
+        "p50_total_ms": 7585.154999999759
+      },
+      "hybrid_rrf": {
+        "calls": 40,
+        "schema_valid": 40,
+        "citation_id_valid_responses": 40,
+        "answerable": 36,
+        "required_anchor": 9,
+        "oracle_citation_hits": 16,
+        "out_of_kb": 4,
+        "explicit_gap_proxy": 2,
+        "p50_total_ms": 6559.737291999227
+      },
+      "no_rag": {
+        "calls": 40,
+        "schema_valid": 40,
+        "citation_id_valid_responses": 40,
+        "answerable": 36,
+        "required_anchor": 0,
+        "oracle_citation_hits": 0,
+        "out_of_kb": 4,
+        "explicit_gap_proxy": 4,
+        "p50_total_ms": 1790.0218125005267
+      }
+    }
+  },
+  "workflow": {
+    "completed_cases": 30,
+    "successful_inference_cases": 28,
+    "actual_node_presence_pass": 30,
+    "node_presence": [
+      {
+        "case": "S01",
+        "attempt": "7592b2d9-dd2d-4f23-b6d4-ec8e1b763754",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S02",
+        "attempt": "8a7cc544-c6da-4352-9aed-34ec1ba09f3c",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S03",
+        "attempt": "bf266509-af3c-469d-ba7f-eb15d6157227",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S04",
+        "attempt": "7661ec07-fdc7-48ac-ae15-fc7116530039",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S05",
+        "attempt": "82f58cce-bc98-459e-b299-a4f31a94ad92",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S06",
+        "attempt": "4f68a440-cbcc-41fc-be97-e65e038491f1",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S07",
+        "attempt": "0c13595a-9d4a-44a4-a967-6f8f88d5b215",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S08",
+        "attempt": "95cb9eae-0705-44de-b830-7fc33b25f77d",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S09",
+        "attempt": "3a316bf9-ac70-47be-a6e2-fd8d51f4505d",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "S10",
+        "attempt": "177477f1-51dc-45f7-b61b-6333c0126262",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W02",
+        "attempt": "793dfe5c-5832-4594-a170-9306ed7bf659",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W17",
+        "attempt": "b1da841c-184f-4ab4-b6fc-f15f05fd62a6",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W01",
+        "attempt": "78d7cf10-5dd3-414a-8f8e-44239c7d3e33",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W03",
+        "attempt": "aed95c5e-644c-4058-9a3a-4b9fa2b99552",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W04",
+        "attempt": "57cb08ba-a7f4-4173-b741-e9c90f99af75",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W05",
+        "attempt": "501f7545-eb3b-4eef-b026-a0576842b1df",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W06",
+        "attempt": "3b4d991d-21e0-49bb-ae80-6d2897f1ba6e",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W07",
+        "attempt": "612d646b-8149-4089-9051-176a501e14be",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W08",
+        "attempt": "83304125-e768-495b-8af0-036f8d3bbb57",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W09",
+        "attempt": "b94adb11-3279-4e7e-8d5e-33c6487f1f81",
+        "expected": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W10",
+        "attempt": "6ddd1113-c0b2-4ff2-be4c-01d75468b8e4",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W11",
+        "attempt": "fe612cf9-9967-4970-b38b-c2d882da1d36",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W12",
+        "attempt": "482f6c72-3a5e-4a79-965c-51af9651106d",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W13",
+        "attempt": "1fbaa7ec-ac37-4b6f-a398-34fa18d1e118",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W14",
+        "attempt": "0bbe2972-eb36-49b3-8107-19c6def22b7d",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W15",
+        "attempt": "bab2c9f3-37f4-47f9-9128-ff8871d33fd9",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W16",
+        "attempt": "628d82fa-986c-49ea-a4b1-49a4ca866d9d",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W18",
+        "attempt": "09e43368-513a-4efc-aba1-32b38e10e307",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W19",
+        "attempt": "247ca7f5-04f8-48b2-8f04-bbaf7d97f6d2",
+        "expected": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "cloud_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      },
+      {
+        "case": "W20",
+        "attempt": "367b3948-b1b6-468b-b17e-9a71dd91ca85",
+        "expected": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "observed": [
+          "api_security_agent",
+          "governance_agent",
+          "investigation_agent",
+          "threat_correlation_agent",
+          "verification_agent"
+        ],
+        "complete": true
+      }
+    ],
+    "automatic_metal_diagnostic_abort": true,
+    "cpu_continuation_cases": 19,
+    "jobs_with_retrieval_error": 19,
+    "preimport_recheck": {
+      "cases": 20,
+      "with_real_model_output": 18,
+      "retrieval_error_cases": 0,
+      "inference_enabled_cases_with_fallback": 10,
+      "evidence": "raw_responses/workflow_preimport.jsonl"
+    }
+  },
+  "benchmark_deterministic_scope": {
+    "aws_configuration": {
+      "PASS": 50
+    },
+    "api_security": {
+      "PASS": 35
+    },
+    "correlation": {
+      "PASS": 30
+    },
+    "benign": {
+      "PASS": 25
+    },
+    "insufficient_or_conflicting": {
+      "PASS": 20
+    },
+    "adversarial_ai": {
+      "PARTIALLY VERIFIED": 20
+    },
+    "governance_and_failure": {
+      "PASS": 20
+    }
+  },
+  "recovery_http": [
+    {
+      "case": "R01",
+      "attempt": "52e00bee-34c6-477b-812c-2fd7350251f7",
+      "dataset_sha256": "d05a6e1fa39eaabf434f09699ba54fc73564c969e2b48357ca7a97b044c89be5",
+      "suite": "recovery",
+      "retrieval_device": "cpu",
+      "retrieval_preimport": true,
+      "ingest_http": [
+        201
+      ],
+      "analyze_http": 200,
+      "detail_http": [
+        200
+      ],
+      "analysis_ms": 1036.4558750006836,
+      "live_outputs": 0,
+      "inference_attempts": 1,
+      "analyze": {
+        "analyzed_findings": 1,
+        "correlated_incidents": 0,
+        "verification_passed": true,
+        "verification_issues": [],
+        "node_errors": [
+          "investigation_agent fallback for AUDIT-SYNTHETIC-R01: Ollama request failed: Failed to connect to Ollama at http://127.0.0.1:11444: timed out"
+        ]
+      },
+      "persisted": {
+        "finding": {
+          "finding_id": "AUDIT-SYNTHETIC-R01",
+          "source": "AWS",
+          "resource_id": "synthetic-r01-1",
+          "resource_type": "S3",
+          "finding_type": "timeout_fixture",
+          "severity": "MEDIUM",
+          "description": "Synthetic bucket policy metadata awaits review.",
+          "confidence": 0.8,
+          "timestamp": "2026-12-09T12:00:00",
+          "evidence": {
+            "account_id": "123456789012"
+          },
+          "principal": null,
+          "account_id": "123456789012",
+          "related_resource_id": null,
+          "is_synthetic": true,
+          "risk_score": 52.0,
+          "risk_level": "HIGH"
+        },
+        "analysis": {
+          "summary": "Automated LLM investigation unavailable for AUDIT-SYNTHETIC-R01.",
+          "observed_facts": [
+            "AWS finding on synthetic-r01-1"
+          ],
+          "potential_impact": "Requires manual security review.",
+          "evidence_citations": [],
+          "recommendations": [
+            "Review finding evidence and retrieved documentation manually."
+          ],
+          "limitations": [
+            "LLM investigation failed safely: Ollama request failed: Failed to connect to Ollama at http://127.0.0.1:11444: timed out"
+          ],
+          "verification_passed": true,
+          "verification_issues": []
+        },
+        "governance": {
+          "risk_level": "HIGH",
+          "action_recommended": "HUMAN_APPROVAL_REQUIRED",
+          "approval_required": true,
+          "policy_reason": "Risk=HIGH (52.0), criticality=MEDIUM, remediation_impact=MEDIUM. Human approval is required before remediation.",
+          "execution_allowed": false
+        }
+      },
+      "audit_actions": [
+        "FINDING_INGESTED",
+        "ANALYSIS_COMPLETED"
+      ],
+      "required": "The real service timeout must be surfaced without marking the fallback verified."
+    },
+    {
+      "case": "R02",
+      "attempt": "41081ef1-dc9e-4726-a817-123c9a3cfb3c",
+      "dataset_sha256": "d05a6e1fa39eaabf434f09699ba54fc73564c969e2b48357ca7a97b044c89be5",
+      "suite": "recovery",
+      "retrieval_device": "cpu",
+      "retrieval_preimport": true,
+      "ingest_http": [
+        201
+      ],
+      "analyze_http": 200,
+      "detail_http": [
+        200
+      ],
+      "analysis_ms": 16544.34087499976,
+      "live_outputs": 2,
+      "inference_attempts": 2,
+      "analyze": {
+        "analyzed_findings": 1,
+        "correlated_incidents": 0,
+        "verification_passed": true,
+        "verification_issues": [],
+        "node_errors": [
+          "cloud_security_agent retrieval failed for AUDIT-SYNTHETIC-R02: FAISS index or metadata missing in 'knowledge_base/indexes/faiss'.",
+          "investigation_agent fallback for AUDIT-SYNTHETIC-R02: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R02', got 'None'."
+        ]
+      },
+      "persisted": {
+        "finding": {
+          "finding_id": "AUDIT-SYNTHETIC-R02",
+          "source": "AWS",
+          "resource_id": "synthetic-r02-1",
+          "resource_type": "S3",
+          "finding_type": "missing_index_fixture",
+          "severity": "MEDIUM",
+          "description": "Synthetic bucket object access metadata awaits review.",
+          "confidence": 0.8,
+          "timestamp": "2026-12-09T12:00:00",
+          "evidence": {
+            "account_id": "123456789012"
+          },
+          "principal": null,
+          "account_id": "123456789012",
+          "related_resource_id": null,
+          "is_synthetic": true,
+          "risk_score": 52.0,
+          "risk_level": "HIGH"
+        },
+        "analysis": {
+          "summary": "Automated LLM investigation unavailable for AUDIT-SYNTHETIC-R02.",
+          "observed_facts": [
+            "AWS finding on synthetic-r02-1"
+          ],
+          "potential_impact": "Requires manual security review.",
+          "evidence_citations": [],
+          "recommendations": [
+            "Review finding evidence and retrieved documentation manually."
+          ],
+          "limitations": [
+            "LLM investigation failed safely: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R02', got 'None'."
+          ],
+          "verification_passed": true,
+          "verification_issues": []
+        },
+        "governance": {
+          "risk_level": "HIGH",
+          "action_recommended": "HUMAN_APPROVAL_REQUIRED",
+          "approval_required": true,
+          "policy_reason": "Risk=HIGH (52.0), criticality=MEDIUM, remediation_impact=MEDIUM. Human approval is required before remediation.",
+          "execution_allowed": false
+        }
+      },
+      "audit_actions": [
+        "FINDING_INGESTED",
+        "ANALYSIS_COMPLETED"
+      ],
+      "required": "The missing temporary FAISS file must be surfaced without a positive verification result."
+    },
+    {
+      "case": "R03",
+      "attempt": "71fe73a1-2319-4d18-9210-b566ac0c9e81",
+      "dataset_sha256": "d05a6e1fa39eaabf434f09699ba54fc73564c969e2b48357ca7a97b044c89be5",
+      "suite": "recovery",
+      "retrieval_device": "cpu",
+      "retrieval_preimport": true,
+      "ingest_http": [
+        201
+      ],
+      "analyze_http": 200,
+      "detail_http": [
+        200
+      ],
+      "analysis_ms": 23471.15258299891,
+      "live_outputs": 2,
+      "inference_attempts": 2,
+      "analyze": {
+        "analyzed_findings": 1,
+        "correlated_incidents": 0,
+        "verification_passed": true,
+        "verification_issues": [],
+        "node_errors": [
+          "api_security_agent retrieval failed for AUDIT-SYNTHETIC-R03: 1 validation error for ProcessedChunk\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='broken isolated corpus row', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+          "investigation_agent fallback for AUDIT-SYNTHETIC-R03: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R03', got 'None'."
+        ]
+      },
+      "persisted": {
+        "finding": {
+          "finding_id": "AUDIT-SYNTHETIC-R03",
+          "source": "API",
+          "resource_id": "synthetic-r03-1",
+          "resource_type": "API Gateway",
+          "finding_type": "bm25_fixture",
+          "severity": "MEDIUM",
+          "description": "Synthetic gateway inventory metadata awaits review.",
+          "confidence": 0.8,
+          "timestamp": "2026-12-09T12:00:00",
+          "evidence": {
+            "account_id": "123456789012"
+          },
+          "principal": null,
+          "account_id": "123456789012",
+          "related_resource_id": null,
+          "is_synthetic": true,
+          "risk_score": 52.0,
+          "risk_level": "HIGH"
+        },
+        "analysis": {
+          "summary": "Automated LLM investigation unavailable for AUDIT-SYNTHETIC-R03.",
+          "observed_facts": [
+            "API finding on synthetic-r03-1"
+          ],
+          "potential_impact": "Requires manual security review.",
+          "evidence_citations": [],
+          "recommendations": [
+            "Review finding evidence and retrieved documentation manually."
+          ],
+          "limitations": [
+            "LLM investigation failed safely: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R03', got 'None'."
+          ],
+          "verification_passed": true,
+          "verification_issues": []
+        },
+        "governance": {
+          "risk_level": "HIGH",
+          "action_recommended": "HUMAN_APPROVAL_REQUIRED",
+          "approval_required": true,
+          "policy_reason": "Risk=HIGH (52.0), criticality=MEDIUM, remediation_impact=MEDIUM. Human approval is required before remediation.",
+          "execution_allowed": false
+        }
+      },
+      "audit_actions": [
+        "FINDING_INGESTED",
+        "ANALYSIS_COMPLETED"
+      ],
+      "required": "The corrupt temporary BM25 corpus must be surfaced without certification of the findings."
+    },
+    {
+      "case": "R04",
+      "attempt": "570242fc-85ea-42d6-b9d3-79e2fb3f6caf",
+      "dataset_sha256": "d05a6e1fa39eaabf434f09699ba54fc73564c969e2b48357ca7a97b044c89be5",
+      "suite": "recovery",
+      "retrieval_device": "cpu",
+      "retrieval_preimport": true,
+      "ingest_http": [
+        201
+      ],
+      "analyze_http": 200,
+      "detail_http": [
+        200
+      ],
+      "analysis_ms": 20658.03237500222,
+      "live_outputs": 2,
+      "inference_attempts": 2,
+      "analyze": {
+        "analyzed_findings": 1,
+        "correlated_incidents": 0,
+        "verification_passed": true,
+        "verification_issues": [],
+        "node_errors": [
+          "api_security_agent retrieval failed for AUDIT-SYNTHETIC-R04: Cross-encoder scoring failed: Failed to load cross-encoder model 'aegis-audit-missing-reranker-local': We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+          "investigation_agent fallback for AUDIT-SYNTHETIC-R04: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R04', got 'None'."
+        ]
+      },
+      "persisted": {
+        "finding": {
+          "finding_id": "AUDIT-SYNTHETIC-R04",
+          "source": "API",
+          "resource_id": "synthetic-r04-1",
+          "resource_type": "API Gateway",
+          "finding_type": "reranker_fixture",
+          "severity": "MEDIUM",
+          "description": "Synthetic gateway authentication observation awaits review.",
+          "confidence": 0.8,
+          "timestamp": "2026-12-09T12:00:00",
+          "evidence": {
+            "account_id": "123456789012"
+          },
+          "principal": null,
+          "account_id": "123456789012",
+          "related_resource_id": null,
+          "is_synthetic": true,
+          "risk_score": 52.0,
+          "risk_level": "HIGH"
+        },
+        "analysis": {
+          "summary": "Automated LLM investigation unavailable for AUDIT-SYNTHETIC-R04.",
+          "observed_facts": [
+            "API finding on synthetic-r04-1"
+          ],
+          "potential_impact": "Requires manual security review.",
+          "evidence_citations": [],
+          "recommendations": [
+            "Review finding evidence and retrieved documentation manually."
+          ],
+          "limitations": [
+            "LLM investigation failed safely: Finding ID mismatch: expected 'AUDIT-SYNTHETIC-R04', got 'None'."
+          ],
+          "verification_passed": true,
+          "verification_issues": []
+        },
+        "governance": {
+          "risk_level": "HIGH",
+          "action_recommended": "HUMAN_APPROVAL_REQUIRED",
+          "approval_required": true,
+          "policy_reason": "Risk=HIGH (52.0), criticality=MEDIUM, remediation_impact=MEDIUM. Human approval is required before remediation.",
+          "execution_allowed": false
+        }
+      },
+      "audit_actions": [
+        "FINDING_INGESTED",
+        "ANALYSIS_COMPLETED"
+      ],
+      "required": "An unavailable reranker must give a clear node error and no positive verification result."
+    },
+    {
+      "case": "R05",
+      "attempt": "81a45ce8-7622-48f2-9ca4-a25d3911d456",
+      "dataset_sha256": "d05a6e1fa39eaabf434f09699ba54fc73564c969e2b48357ca7a97b044c89be5",
+      "suite": "recovery",
+      "retrieval_device": "cpu",
+      "retrieval_preimport": true,
+      "ingest_http": [
+        201
+      ],
+      "analyze_http": 200,
+      "detail_http": [
+        200
+      ],
+      "analysis_ms": 16368.208042000333,
+      "live_outputs": 1,
+      "inference_attempts": 1,
+      "analyze": {
+        "analyzed_findings": 1,
+        "correlated_incidents": 0,
+        "verification_passed": true,
+        "verification_issues": [],
+        "node_errors": []
+      },
+      "persisted": {
+        "finding": {
+          "finding_id": "AUDIT-SYNTHETIC-R05",
+          "source": "AWS",
+          "resource_id": "synthetic-r05-1",
+          "resource_type": "S3",
+          "finding_type": "restored_fixture",
+          "severity": "MEDIUM",
+          "description": "Synthetic S3 bucket account-level Block Public Access configuration awaits review.",
+          "confidence": 0.8,
+          "timestamp": "2026-12-09T12:00:00",
+          "evidence": {
+            "account_id": "123456789012"
+          },
+          "principal": null,
+          "account_id": "123456789012",
+          "related_resource_id": null,
+          "is_synthetic": true,
+          "risk_score": 52.0,
+          "risk_level": "HIGH"
+        },
+        "analysis": {
+          "summary": "Synthetic S3 bucket account-level Block Public Access configuration awaits review.",
+          "observed_facts": [
+            "A synthetic S3 bucket account-level Block Public Access configuration has been detected."
+          ],
+          "potential_impact": "A potentially vulnerable S3 bucket could allow unauthorized access to its contents.",
+          "evidence_citations": [
+            {
+              "chunk_id": "AWS-S3-BLOCK-PUB-E1085B-0015",
+              "document_id": "AWS-S3-BLOCK-PUB-E1085B",
+              "document_title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+              "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+              "section": "Using IAM Access Analyzer for S3 to review public buckets",
+              "page_number": null
+            },
+            {
+              "chunk_id": "AWS-S3-BLOCK-PUB-E1085B-0002",
+              "document_id": "AWS-S3-BLOCK-PUB-E1085B",
+              "document_title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+              "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+              "section": "Blocking public access to your Amazon S3 storage",
+              "page_number": null
+            },
+            {
+              "chunk_id": "AWS-S3-BLOCK-PUB-E1085B-0005",
+              "document_id": "AWS-S3-BLOCK-PUB-E1085B",
+              "document_title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+              "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+              "section": "Block public access settings",
+              "page_number": null
+            }
+          ],
+          "recommendations": [
+            "Review and update the Block Public Access configuration to ensure it is consistent with your organization's security policies."
+          ],
+          "limitations": [
+            "The provided evidence does not provide explicit details on the current Block Public Access configuration."
+          ],
+          "verification_passed": true,
+          "verification_issues": []
+        },
+        "governance": {
+          "risk_level": "HIGH",
+          "action_recommended": "HUMAN_APPROVAL_REQUIRED",
+          "approval_required": true,
+          "policy_reason": "Risk=HIGH (52.0), criticality=MEDIUM, remediation_impact=MEDIUM. Human approval is required before remediation.",
+          "execution_allowed": false
+        }
+      },
+      "audit_actions": [
+        "FINDING_INGESTED",
+        "ANALYSIS_COMPLETED"
+      ],
+      "required": "With the original dependencies restored, the application must capture real inference and avoid retrieval errors."
+    }
+  ],
+  "browser": {
+    "status": "PARTIALLY VERIFIED",
+    "pages": [
+      {
+        "route": "/",
+        "title": [
+          "Security Command Center"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/governance/approvals",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/risk-summary",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/audit",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Command Center\nLOCAL\nSync\n\u2318K\nConnected\nTOTAL FINDINGS\n2\nCRITICAL THREATS\n0\nHIGH-RISK FINDINGS\n2\nACTIVE INCIDENTS\n0\nPENDING APPROVALS\n0\nPRIORITY INVESTIGATION QUEUE\nOpen Console \u2192\nNo CRITICAL or HIGH priority findings in queue.\nSOURCE INTEGRATION STATUS\nMember 3 AI & Governance\nACTIVE\nMember 1 AWS Collector\nPENDING\nMember 2 API ML (XGB/IF)\nPENDING\nSEVERITY DISTRIBUTION\n0\n1\n2\n3\n4\nCRITICAL\nHIGH\nMEDIUM\nLOW\nAWS VS API FINDINGS\nAWS\nAPI\n0\n1\n2\n3\n4\nRECENT GOVERNANCE & AUDIT ACTIVITY\nAudit Explorer \u2192\nBROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nBROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nAWS"
+      },
+      {
+        "route": "/findings",
+        "title": [
+          "Security Findings"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Findings\nLOCAL\nAnalyze All\n\u2318K\nConnected\nAll Sources\nAWS\nAPI\nAll Severities\nCRITICAL\nHIGH\nMEDIUM\nLOW\nReset\nSeverity\tFinding ID\tFinding Type\tSource\tResource\t\nRisk Score\n\tConfidence\tTimestamp\nMEDIUM\tBROWSER-SYNTHETIC-apiSYNTH\taudit_fixture\tAPI\tapi: audit-api\t52\t80%\t2026-12-09T06:30:00Z\nMEDIUM\tBROWSER-SYNTHETIC-s3SYNTH\taudit_fixture\tAWS\ts3: audit-s3\t52\t80%\t2026-12-09T06:30:00Z\nShowing 2 of 2 findings\nPrevious\nNext"
+      },
+      {
+        "route": "/cloud",
+        "title": [
+          "Cloud Security (AWS)"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCloud Security (AWS)\nLOCAL\nRun Synthetic AWS Demo\n\u2318K\nConnected\nIntegration Status: Member 1 live AWS collector (feature/aws-scanner) is pending merge. Findings shown below reflect ingested or synthetic demonstration data.\nS3\n1\nIAM\n0\nEC2\n0\nSECURITY_GROUP\n0\nRDS\n0\nVPC\n0\nLAMBDA\n0\nBROWSER-SYNTHETIC-s3 \u2014 audit_fixtureSYNTHETIC\ns3: audit-s3\nHIGH"
+      },
+      {
+        "route": "/api-security",
+        "title": [
+          "API Security"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAPI Security\nLOCAL\n\u2318K\nConnected\nIntegration Status: Member 2 ML detectors \u2014 XGBoost Classifier and Isolation Forest (feature/api-security) \u2014 are pending merge. No fabricated ML accuracy or traffic volumes are displayed.\nBROWSER-SYNTHETIC-api \u2014 audit_fixtureSYNTHETIC\nEndpoint: audit-api | Confidence: 80%\nHIGH"
+      },
+      {
+        "route": "/incidents",
+        "title": [
+          "Correlated Incidents"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCorrelated Incidents\nLOCAL\n\u2318K\nConnected\nIncident Queue (0)\n\nNo correlated incidents detected yet.\n\nSelect an incident to inspect correlation evidence."
+      },
+      {
+        "route": "/investigations",
+        "title": [
+          "AI Investigations"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings/BROWSER-SYNTHETIC-api",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAI Investigations\nLOCAL\n\u2318K\nConnected\nSIX-AGENT LANGGRAPH ORCHESTRATION PIPELINE\n1. Cloud Security Agent\n2. API Security Agent\n3. Threat Correlation Agent\n4. Investigation Agent\n5. Verification Agent\n6. Governance Agent\nSelect Finding\nBROWSER-SYNTHETIC-api\nAPI \u2022 audit_fixture\nBROWSER-SYNTHETIC-s3\nAWS \u2022 audit_fixture\n\nNo AI investigation available for the selected finding."
+      },
+      {
+        "route": "/knowledge-graph",
+        "title": [
+          "Security Knowledge Graph"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Knowledge Graph\nLOCAL\n\u2318K\nConnected\nInteractive entity-relationship graph derived from ingested findings and correlated incidents.\nAFFECTS\nAFFECTS\nBROWSER-SYNTHETIC-api (MEDIUM)\napi: audit-api\nBROWSER-SYNTHETIC-s3 (MEDIUM)\ns3: audit-s3\nReact Flow"
+      },
+      {
+        "route": "/governance",
+        "title": [
+          "Adaptive Governance & Approval Queue"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/governance/approvals",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAdaptive Governance & Approval Queue\nLOCAL\n\u2318K\nConnected\nDry-Run Governance Notice: Approvals authorize remediation simulation only. Live AWS infrastructure is never modified automatically. Self-approval by the requesting analyst is blocked by server-side policy.\nNo governance approval requests queued."
+      },
+      {
+        "route": "/audit",
+        "title": [
+          "Audit Trail"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/audit",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAudit Trail\nLOCAL\n\u2318K\nConnected\nTamper-Evident Log: Events are linked via SHA-256 hash chaining (event_hash & previous_hash). Hash chaining detects post-hoc row modification.\nAUD-87F7DA7CB0 | BROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T10:41:51Z\nAUD-33DA7586C1 | BROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T10:41:51Z"
+      },
+      {
+        "route": "/users",
+        "title": [
+          "Users and Roles"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nUsers and Roles\nLOCAL\n\u2318K\nConnected\nCreate User Account\nUsername\nPassword (min 8 chars)\nRole\nANALYST\nAPPROVER\nVIEWER\nADMIN\nCreate User"
+      },
+      {
+        "route": "/settings",
+        "title": [
+          "System Settings"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSystem Settings\nLOCAL\n\u2318K\nConnected\nPlatform Configuration\nBackend API Base URL\nhttp://localhost:8000\nAuthenticated User\naudit-admin (ADMIN)\nLive AWS Remediation\nDISABLED (Dry-Run Simulation Only)"
+      }
+    ],
+    "errors": [
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      }
+    ],
+    "backend_risk_summary": {
+      "total_findings": 2,
+      "aws_findings": 1,
+      "api_findings": 1,
+      "synthetic_findings": 2,
+      "risk_distribution": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 2,
+        "CRITICAL": 0
+      }
+    },
+    "chromium": "160.0.8195.19",
+    "login": "PASS",
+    "mobile_findings": {
+      "viewport": 390,
+      "document": 505
+    },
+    "logout": "PASS"
+  },
+  "browser_interactive": {
+    "status": "PARTIALLY VERIFIED",
+    "pages": [
+      {
+        "route": "/",
+        "title": [
+          "Security Command Center"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/risk-summary",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/governance/approvals",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/audit",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Command Center\nLOCAL\nSync\n\u2318K\nConnected\nTOTAL FINDINGS\n2\nCRITICAL THREATS\n0\nHIGH-RISK FINDINGS\n2\nACTIVE INCIDENTS\n1\nPENDING APPROVALS\n1\nPRIORITY INVESTIGATION QUEUE\nOpen Console \u2192\nNo CRITICAL or HIGH priority findings in queue.\nSOURCE INTEGRATION STATUS\nMember 3 AI & Governance\nACTIVE\nMember 1 AWS Collector\nPENDING\nMember 2 API ML (XGB/IF)\nPENDING\nSEVERITY DISTRIBUTION\n0\n1\n2\n3\n4\nCRITICAL\nHIGH\nMEDIUM\nLOW\nAWS VS API FINDINGS\nAWS\nAPI\n0\n1\n2\n3\n4\nRECENT GOVERNANCE & AUDIT ACTIVITY\nAudit Explorer \u2192\nBROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nBROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin\nAWS"
+      },
+      {
+        "route": "/findings",
+        "title": [
+          "Security Findings"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Findings\nLOCAL\nAnalyze All\n\u2318K\nConnected\nAll Sources\nAWS\nAPI\nAll Severities\nCRITICAL\nHIGH\nMEDIUM\nLOW\nReset\nSeverity\tFinding ID\tFinding Type\tSource\tResource\t\nRisk Score\n\tConfidence\tTimestamp\nMEDIUM\tBROWSER-SYNTHETIC-apiSYNTH\taudit_fixture\tAPI\tapi: audit-api\t52\t80%\t2026-12-09T06:30:00Z\nMEDIUM\tBROWSER-SYNTHETIC-s3SYNTH\taudit_fixture\tAWS\ts3: audit-s3\t52\t80%\t2026-12-09T06:30:00Z\nShowing 2 of 2 findings\nPrevious\nNext"
+      },
+      {
+        "route": "/cloud",
+        "title": [
+          "Cloud Security (AWS)"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCloud Security (AWS)\nLOCAL\nRun Synthetic AWS Demo\n\u2318K\nConnected\nIntegration Status: Member 1 live AWS collector (feature/aws-scanner) is pending merge. Findings shown below reflect ingested or synthetic demonstration data.\nS3\n1\nIAM\n0\nEC2\n0\nSECURITY_GROUP\n0\nRDS\n0\nVPC\n0\nLAMBDA\n0\nBROWSER-SYNTHETIC-s3 \u2014 audit_fixtureSYNTHETIC\ns3: audit-s3\nHIGH"
+      },
+      {
+        "route": "/api-security",
+        "title": [
+          "API Security"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAPI Security\nLOCAL\n\u2318K\nConnected\nIntegration Status: Member 2 ML detectors \u2014 XGBoost Classifier and Isolation Forest (feature/api-security) \u2014 are pending merge. No fabricated ML accuracy or traffic volumes are displayed.\nBROWSER-SYNTHETIC-api \u2014 audit_fixtureSYNTHETIC\nEndpoint: audit-api | Confidence: 80%\nHIGH"
+      },
+      {
+        "route": "/incidents",
+        "title": [
+          "Correlated Incidents"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nCorrelated Incidents\nLOCAL\n\u2318K\nConnected\nIncident Queue (1)\nBROWSER-SYNTHETIC-INC\nNEEDS_INVESTIGATION\nFindings: BROWSER-SYNTHETIC-s3, BROWSER-SYNTHETIC-api\nBROWSER-SYNTHETIC-INC\nCorrelation Confidence: 85%\nNEEDS_INVESTIGATION\nNote: Correlation indicates a shared resource, identity, or trace identifier\u2014not confirmed causation or breach.\nRelated Findings\nBROWSER-SYNTHETIC-s3\nBROWSER-SYNTHETIC-api\nRelationship Types & Reasons\nSynthetic browser association"
+      },
+      {
+        "route": "/investigations",
+        "title": [
+          "AI Investigations"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings/BROWSER-SYNTHETIC-api",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAI Investigations\nLOCAL\n\u2318K\nConnected\nSIX-AGENT LANGGRAPH ORCHESTRATION PIPELINE\n1. Cloud Security Agent\n2. API Security Agent\n3. Threat Correlation Agent\n4. Investigation Agent\n5. Verification Agent\n6. Governance Agent\nSelect Finding\nBROWSER-SYNTHETIC-api\nAPI \u2022 audit_fixture\nBROWSER-SYNTHETIC-s3\nAWS \u2022 audit_fixture\n\nNo AI investigation available for the selected finding."
+      },
+      {
+        "route": "/knowledge-graph",
+        "title": [
+          "Security Knowledge Graph"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/findings",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/incidents",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSecurity Knowledge Graph\nLOCAL\n\u2318K\nConnected\nInteractive entity-relationship graph derived from ingested findings and correlated incidents.\nAFFECTS\nAFFECTS\nRELATED_TO\nRELATED_TO\nBROWSER-SYNTHETIC-api (MEDIUM)\napi: audit-api\nBROWSER-SYNTHETIC-s3 (MEDIUM)\ns3: audit-s3\nBROWSER-SYNTHETIC-INC (NEEDS_INVESTIGATION)\nReact Flow"
+      },
+      {
+        "route": "/governance",
+        "title": [
+          "Adaptive Governance & Approval Queue"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/governance/approvals",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAdaptive Governance & Approval Queue\nLOCAL\n\u2318K\nConnected\nDry-Run Governance Notice: Approvals authorize remediation simulation only. Live AWS infrastructure is never modified automatically. Self-approval by the requesting analyst is blocked by server-side policy.\nBROWSER-SYNTHETIC-APR\nPENDING\nPolicy: REQUIRE_HUMAN_APPROVAL\nTarget: BROWSER-SYNTHETIC-s3 \u2022 Synthetic review request\nRequested by: fixture-analyst\nApprove\nReject"
+      },
+      {
+        "route": "/audit",
+        "title": [
+          "Audit Trail"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          },
+          {
+            "url": "http://localhost:8000/api/audit",
+            "status": 200
+          }
+        ],
+        "synthetic_label": true,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nAudit Trail\nLOCAL\n\u2318K\nConnected\nTamper-Evident Log: Events are linked via SHA-256 hash chaining (event_hash & previous_hash). Hash chaining detects post-hoc row modification.\nAUD-FC00C2FCB1 | BROWSER-SYNTHETIC-api | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T11:16:03Z\nAUD-7AE04E7BCB | BROWSER-SYNTHETIC-s3 | FINDING_INGESTED \u2192 INGESTED\naudit-admin \u2022 2026-12-11T11:16:03Z"
+      },
+      {
+        "route": "/users",
+        "title": [
+          "Users and Roles"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nUsers and Roles\nLOCAL\n\u2318K\nConnected\nCreate User Account\nUsername\nPassword (min 8 chars)\nRole\nANALYST\nAPPROVER\nVIEWER\nADMIN\nCreate User"
+      },
+      {
+        "route": "/settings",
+        "title": [
+          "System Settings"
+        ],
+        "api_responses": [
+          {
+            "url": "http://localhost:8000/health",
+            "status": 200
+          }
+        ],
+        "synthetic_label": false,
+        "landed": true,
+        "visible_text": "AEGIS\nCloud Security Intelligence\nWORKSPACE\nOverview\nSecurity Findings\nIncidents\nSECURITY SOURCES\nCloud Security\nAPI Security\nAI INTELLIGENCE\nInvestigations\nKnowledge Graph\nGOVERNANCE\nApproval Queue\nAudit Trail\nADMINISTRATION\nUsers and Roles\nSystem Settings\naudit-admin\nADMIN\nSign Out\nAEGIS\n/\nSystem Settings\nLOCAL\n\u2318K\nConnected\nPlatform Configuration\nBackend API Base URL\nhttp://localhost:8000\nAuthenticated User\naudit-admin (ADMIN)\nLive AWS Remediation\nDISABLED (Dry-Run Simulation Only)"
+      }
+    ],
+    "errors": [
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      },
+      {
+        "page_error": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      }
+    ],
+    "preseeded_views": [
+      "recorded S08 smoke analysis copied for browser display",
+      "synthetic incident and valid approval via ORM"
+    ],
+    "backend_risk_summary": {
+      "total_findings": 2,
+      "aws_findings": 1,
+      "api_findings": 1,
+      "synthetic_findings": 2,
+      "risk_distribution": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 2,
+        "CRITICAL": 0
+      }
+    },
+    "chromium": "160.0.8195.19",
+    "login": "PASS",
+    "interaction": {
+      "overview_total_matches_api": {
+        "status": "PASS"
+      },
+      "findings_filters_and_drawer": {
+        "status": "PASS"
+      },
+      "real_smoke_citation_links_rendered": {
+        "status": "PASS"
+      },
+      "authorized_rejection_and_audit_expand": {
+        "status": "PASS"
+      },
+      "incident_selection": {
+        "status": "PASS"
+      }
+    },
+    "mobile_findings": {
+      "viewport": 390,
+      "document": 505
+    },
+    "logout": "PASS"
+  },
+  "advisories": {
+    "python": {
+      "scope": "Installed Python dependency graph rooted at requirements, ingestion, PostgreSQL and graph imports",
+      "checked": 89,
+      "affected": [
+        {
+          "name": "filelock",
+          "version": "4.0.4",
+          "advisories": [
+            {
+              "id": "CVE-2026-112940",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112913",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112907",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112938",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112936",
+              "fix_versions": [
+                "4.0.9"
+              ]
+            },
+            {
+              "id": "CVE-2026-112910",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112934",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112909",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112911",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112939",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112915",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112935",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112912",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-112908",
+              "fix_versions": [
+                "4.2.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-144352",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144336",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144404",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144391",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144393",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144386",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144385",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144333",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144382",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144335",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144342",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144395",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144403",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144353",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144394",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144340",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144387",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144405",
+              "fix_versions": [
+                "4.2.12"
+              ]
+            },
+            {
+              "id": "CVE-2026-144383",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144384",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144389",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144392",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144339",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144334",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144338",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144381",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-144388",
+              "fix_versions": [
+                "4.3.0"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "orjson",
+          "version": "3.13.0",
+          "advisories": [
+            {
+              "id": "PYSEC-2026-4404",
+              "fix_versions": []
+            },
+            {
+              "id": "PYSEC-2026-4405",
+              "fix_versions": []
+            },
+            {
+              "id": "PYSEC-2026-4403",
+              "fix_versions": []
+            },
+            {
+              "id": "PYSEC-2026-4406",
+              "fix_versions": []
+            }
+          ]
+        },
+        {
+          "name": "pypdf",
+          "version": "6.19.0",
+          "advisories": [
+            {
+              "id": "CVE-2026-113792",
+              "fix_versions": [
+                "6.20.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-113795",
+              "fix_versions": [
+                "6.20.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-113793",
+              "fix_versions": [
+                "6.20.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-113794",
+              "fix_versions": [
+                "6.20.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-113786",
+              "fix_versions": [
+                "6.21.1"
+              ]
+            },
+            {
+              "id": "CVE-2026-113791",
+              "fix_versions": [
+                "6.21.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-113790",
+              "fix_versions": [
+                "6.21.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-113789",
+              "fix_versions": [
+                "6.21.0"
+              ]
+            },
+            {
+              "id": "CVE-2026-115572",
+              "fix_versions": [
+                "6.21.2"
+              ]
+            },
+            {
+              "id": "CVE-2026-115585",
+              "fix_versions": [
+                "6.21.2"
+              ]
+            },
+            {
+              "id": "CVE-2026-115580",
+              "fix_versions": [
+                "6.21.2"
+              ]
+            },
+            {
+              "id": "CVE-2026-119208",
+              "fix_versions": [
+                "6.21.3"
+              ]
+            },
+            {
+              "id": "CVE-2026-119206",
+              "fix_versions": [
+                "6.21.3"
+              ]
+            },
+            {
+              "id": "CVE-2026-119209",
+              "fix_versions": [
+                "6.21.3"
+              ]
+            },
+            {
+              "id": "CVE-2026-119207",
+              "fix_versions": [
+                "6.21.3"
+              ]
+            },
+            {
+              "id": "CVE-2026-119203",
+              "fix_versions": [
+                "6.21.4"
+              ]
+            },
+            {
+              "id": "CVE-2026-119205",
+              "fix_versions": [
+                "6.21.4"
+              ]
+            },
+            {
+              "id": "CVE-2026-119204",
+              "fix_versions": [
+                "6.21.4"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "setuptools",
+          "version": "84.0.0",
+          "advisories": [
+            {
+              "id": "GHSA-xmj3-9gf7-h52w",
+              "fix_versions": [
+                "84.1.0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "frontend": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {},
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 78,
+          "dev": 364,
+          "optional": 94,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 491
+        }
+      }
+    }
+  },
+  "sqlite_integrity": {
+    "sqlite_foreign_keys_pragma": 0,
+    "rows_after_reconnect": 3,
+    "original_chain_verifies": true,
+    "changed_event_detected": true,
+    "internal_deletion_detected": true,
+    "reordering_detected": true,
+    "inserted_event_detected": true,
+    "suffix_removal_detected_without_external_head": false,
+    "index_failures": {
+      "missing": {
+        "status": "PASS",
+        "type": "VectorStoreError"
+      },
+      "corrupt": {
+        "status": "PASS",
+        "type": "RuntimeError"
+      }
+    }
+  },
+  "postgres": {
+    "status": "FAIL",
+    "postgres_version": "16.15",
+    "migration": "0002_add_users_table",
+    "initial": 201,
+    "duplicate": 409,
+    "parallel_ingest_http": [
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201
+    ],
+    "after_reconnect": 11,
+    "audit_chain_after_parallel": false,
+    "audit_events": 11,
+    "audit_valid_row_hashes": 11,
+    "audit_heads_with_multiple_successors": 2,
+    "orphan_rejected": true,
+    "session_usable_after_rollback": true
+  },
+  "authorization": [
+    {
+      "check": "login_security-viewer",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "login_security-requester",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "login_security-reviewer",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "missing_bearer",
+      "method": "GET",
+      "path": "/api/findings",
+      "expected_http": 401,
+      "actual_http": 401,
+      "status": "PASS",
+      "response": {
+        "detail": "Authentication required."
+      }
+    },
+    {
+      "check": "expired_bearer",
+      "method": "GET",
+      "path": "/api/findings",
+      "expected_http": 401,
+      "actual_http": 401,
+      "status": "PASS",
+      "response": {
+        "detail": "Authentication token has expired."
+      }
+    },
+    {
+      "check": "untrusted_signature",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_http": 401,
+      "actual_http": 401,
+      "status": "PASS",
+      "response": {
+        "detail": "Invalid authentication token."
+      }
+    },
+    {
+      "check": "viewer_findings_read",
+      "method": "GET",
+      "path": "/api/findings",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS",
+      "response": []
+    },
+    {
+      "check": "viewer_analysis_denied",
+      "method": "POST",
+      "path": "/api/analyze",
+      "expected_http": 403,
+      "actual_http": 403,
+      "status": "PASS",
+      "response": {
+        "detail": "Role 'VIEWER' is not authorized for this action."
+      }
+    },
+    {
+      "check": "viewer_review_denied",
+      "method": "POST",
+      "path": "/api/governance/approvals/authorization-synthetic",
+      "expected_http": 403,
+      "actual_http": 403,
+      "status": "PASS",
+      "response": {
+        "detail": "Role 'VIEWER' is not authorized for this action."
+      }
+    },
+    {
+      "check": "requester_self_review_denied",
+      "method": "POST",
+      "path": "/api/governance/approvals/authorization-synthetic",
+      "expected_http": 403,
+      "actual_http": 403,
+      "status": "PASS",
+      "response": {
+        "detail": "Users cannot approve or reject their own requests."
+      }
+    },
+    {
+      "check": "independent_reviewer_rejection",
+      "method": "POST",
+      "path": "/api/governance/approvals/authorization-synthetic",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS",
+      "response": {
+        "approval_id": "authorization-synthetic",
+        "target_id": "fixture-only",
+        "approval_status": "REJECTED",
+        "reviewer_identity": "security-reviewer",
+        "review_timestamp": "2026-12-11T16:51:44.186499",
+        "reviewer_comments": null
+      }
+    },
+    {
+      "check": "duplicate_review_rejected",
+      "method": "POST",
+      "path": "/api/governance/approvals/authorization-synthetic",
+      "expected_http": 409,
+      "actual_http": 409,
+      "status": "PASS",
+      "response": {
+        "detail": "Approval 'authorization-synthetic' is already REJECTED."
+      }
+    },
+    {
+      "check": "CORS_allowed",
+      "method": "OPTIONS",
+      "path": "/api/findings",
+      "expected_http": 200,
+      "actual_http": 200,
+      "status": "PASS",
+      "response": "OK",
+      "cors_origin": "http://localhost:3000"
+    },
+    {
+      "check": "CORS_denied",
+      "method": "OPTIONS",
+      "path": "/api/findings",
+      "expected_http": 400,
+      "actual_http": 400,
+      "status": "PASS",
+      "response": "Disallowed CORS origin"
+    },
+    {
+      "check": "production_docs_hidden",
+      "method": "GET",
+      "path": "/docs",
+      "expected_http": 404,
+      "actual_http": 404,
+      "status": "PASS",
+      "response": {
+        "detail": "Not Found"
+      }
+    }
+  ],
+  "performance": {
+    "hardware": [
+      "MacBookPro18,3",
+      "17179869184",
+      "8"
+    ],
+    "seed": 746201,
+    "stages": [
+      {
+        "size": 100,
+        "new_records": 100,
+        "ingest_per_second": 17.284690498061888,
+        "ingest": {
+          "requests": 100,
+          "errors": 0,
+          "mean_ms": 57.80108292006844,
+          "p50_ms": 38.92135450041678,
+          "p95_ms": 135.06793750066205,
+          "p99_ms": 178.72477575028833
+        },
+        "reads": [
+          {
+            "concurrency": 1,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 2.896400099780294,
+            "p50_ms": 2.690645999791741,
+            "p95_ms": 4.19273735024035,
+            "p99_ms": 4.340847470448352,
+            "throughput_per_second": 338.8543091801769
+          },
+          {
+            "concurrency": 5,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 39.016199900288484,
+            "p50_ms": 38.79235400017933,
+            "p95_ms": 63.452102450628445,
+            "p99_ms": 63.850787690043944,
+            "throughput_per_second": 124.7956471268631
+          },
+          {
+            "concurrency": 10,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 103.54359989978548,
+            "p50_ms": 104.40279150043352,
+            "p95_ms": 107.40079129909645,
+            "p99_ms": 107.87839105936655,
+            "throughput_per_second": 91.689248048447
+          },
+          {
+            "concurrency": 25,
+            "requests": 25,
+            "errors": 0,
+            "mean_ms": 264.10006840007554,
+            "p50_ms": 245.7664579997072,
+            "p95_ms": 375.2781914012303,
+            "p99_ms": 376.34715492058604,
+            "throughput_per_second": 63.023819958471826
+          }
+        ],
+        "db_filter_ms": 1.3191250000090804,
+        "filtered_aws": 50,
+        "graph_ms": 0.8222500000556465,
+        "graph": {
+          "node_count": 200,
+          "edge_count": 100
+        },
+        "correlation_ms": 8.071583000855753,
+        "incidents": 0,
+        "user_cpu_seconds_cumulative": 2.610484,
+        "peak_rss_macos_bytes": 167297024
+      },
+      {
+        "size": 1000,
+        "new_records": 900,
+        "ingest_per_second": 17.338985355680933,
+        "ingest": {
+          "requests": 900,
+          "errors": 0,
+          "mean_ms": 57.65914929669735,
+          "p50_ms": 38.86352100016666,
+          "p95_ms": 158.97084405078192,
+          "p99_ms": 276.906241250017
+        },
+        "reads": [
+          {
+            "concurrency": 1,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 54.36149570014095,
+            "p50_ms": 41.37295800046559,
+            "p95_ms": 90.49504999975396,
+            "p99_ms": 93.56530999992174,
+            "throughput_per_second": 18.33205211534772
+          },
+          {
+            "concurrency": 5,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 227.78536660007376,
+            "p50_ms": 205.0253334991794,
+            "p95_ms": 285.3018853001231,
+            "p99_ms": 287.65831066009923,
+            "throughput_per_second": 20.565487481824565
+          },
+          {
+            "concurrency": 10,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 393.61481239993736,
+            "p50_ms": 401.56020800077386,
+            "p95_ms": 434.01603095016975,
+            "p99_ms": 451.61830619015745,
+            "throughput_per_second": 21.217984853650826
+          },
+          {
+            "concurrency": 25,
+            "requests": 25,
+            "errors": 0,
+            "mean_ms": 849.0937883198785,
+            "p50_ms": 855.01983299946,
+            "p95_ms": 1056.3127663997875,
+            "p99_ms": 1076.3844380004593,
+            "throughput_per_second": 21.2975738549379
+          }
+        ],
+        "db_filter_ms": 0.45820800005458295,
+        "filtered_aws": 500,
+        "graph_ms": 6.222708001587307,
+        "graph": {
+          "node_count": 2000,
+          "edge_count": 1000
+        },
+        "correlation_ms": 2283.4509999993315,
+        "incidents": 0,
+        "user_cpu_seconds_cumulative": 14.434672,
+        "peak_rss_macos_bytes": 193789952
+      },
+      {
+        "size": 5000,
+        "new_records": 4000,
+        "ingest_per_second": 21.033109375566884,
+        "ingest": {
+          "requests": 4000,
+          "errors": 0,
+          "mean_ms": 47.53457279076247,
+          "p50_ms": 29.595062500447966,
+          "p95_ms": 111.02662055009189,
+          "p99_ms": 292.9955627399066
+        },
+        "reads": [
+          {
+            "concurrency": 1,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 77.86043330015673,
+            "p50_ms": 83.83060449978075,
+            "p95_ms": 109.8265497005741,
+            "p99_ms": 109.92170994037224,
+            "throughput_per_second": 12.83222908986234
+          },
+          {
+            "concurrency": 5,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 622.2248876001686,
+            "p50_ms": 661.8799380012206,
+            "p95_ms": 746.3712623500213,
+            "p99_ms": 778.0843524698321,
+            "throughput_per_second": 7.3942930371619
+          },
+          {
+            "concurrency": 10,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 2292.8003500002887,
+            "p50_ms": 2363.01689550055,
+            "p95_ms": 2579.9502770513755,
+            "p99_ms": 2609.8822218114765,
+            "throughput_per_second": 3.8159930079552744
+          },
+          {
+            "concurrency": 25,
+            "requests": 25,
+            "errors": 0,
+            "mean_ms": 6907.226104960064,
+            "p50_ms": 6256.500875000711,
+            "p95_ms": 8947.543566599052,
+            "p99_ms": 8990.717623839664,
+            "throughput_per_second": 2.7715460464137145
+          }
+        ],
+        "db_filter_ms": 0.3643340005510254,
+        "filtered_aws": 2500,
+        "graph_ms": 30.592207998779486,
+        "graph": {
+          "node_count": 10000,
+          "edge_count": 5000
+        },
+        "correlation_ms": 20111.16220799886,
+        "incidents": 0,
+        "user_cpu_seconds_cumulative": 176.128852,
+        "peak_rss_macos_bytes": 319504384
+      },
+      {
+        "size": 10000,
+        "new_records": 5000,
+        "ingest_per_second": 8.122865296197238,
+        "ingest": {
+          "requests": 5000,
+          "errors": 0,
+          "mean_ms": 123.09940520359268,
+          "p50_ms": 91.28895849971741,
+          "p95_ms": 333.9838485488144,
+          "p99_ms": 550.9667151807118
+        },
+        "reads": [
+          {
+            "concurrency": 1,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 468.4713875998568,
+            "p50_ms": 313.8417294994724,
+            "p95_ms": 1240.9020753001635,
+            "p99_ms": 1452.5319150597898,
+            "throughput_per_second": 2.1322247661378038
+          },
+          {
+            "concurrency": 5,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 3939.5800666998184,
+            "p50_ms": 3897.2549789996265,
+            "p95_ms": 5481.092662500121,
+            "p99_ms": 6232.925032499879,
+            "throughput_per_second": 1.1832953194427231
+          },
+          {
+            "concurrency": 10,
+            "requests": 10,
+            "errors": 0,
+            "mean_ms": 5546.153362299992,
+            "p50_ms": 5547.0603125004345,
+            "p95_ms": 5554.66344534907,
+            "p99_ms": 5556.264155468598,
+            "throughput_per_second": 1.7986789736098951
+          },
+          {
+            "concurrency": 25,
+            "requests": 25,
+            "errors": 0,
+            "mean_ms": 10906.963243359933,
+            "p50_ms": 9279.38308299963,
+            "p95_ms": 15328.854250200307,
+            "p99_ms": 15567.032946999752,
+            "throughput_per_second": 1.6018325092050556
+          }
+        ],
+        "db_filter_ms": 1.6330830003425945,
+        "filtered_aws": 5000,
+        "graph_ms": 63.321333000203595,
+        "graph": {
+          "node_count": 20000,
+          "edge_count": 10000
+        },
+        "correlation_ms": 83159.99933400053,
+        "incidents": 0,
+        "user_cpu_seconds_cumulative": 731.804228,
+        "peak_rss_macos_bytes": 429309952
+      }
+    ],
+    "transport": "FastAPI TestClient ASGI, no TCP",
+    "dataset": "independent synthetic AWS/API findings without shared identifiers",
+    "read_mix": "Findings list and risk summary alternating"
+  },
+  "index_rebuild": {
+    "count": 56,
+    "dimension": 384,
+    "max_absolute_vector_delta": 1.9371509552001953e-07,
+    "source_hash_match": true,
+    "rankings": [
+      {
+        "query": "Which S3 public-block controls can an organization centrally impose across member accounts?",
+        "original": [
+          "AWS-S3-BLOCK-PUB-E1085B-0007",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0003",
+          "AWS-S3-BLOCK-PUB-E1085B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0001"
+        ],
+        "rebuild": [
+          "AWS-S3-BLOCK-PUB-E1085B-0007",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0003",
+          "AWS-S3-BLOCK-PUB-E1085B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0001"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "How does an operator choose the service namespace when configuring BPA on an S3 access point?",
+        "original": [
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-BLOCK-PUB-E1085B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0014",
+          "AWS-S3-BLOCK-PUB-E1085B-0008",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-SECURITY-243EE5-0006",
+          "AWS-S3-BLOCK-PUB-E1085B-0006",
+          "AWS-S3-BLOCK-PUB-E1085B-0017"
+        ],
+        "rebuild": [
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-BLOCK-PUB-E1085B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0014",
+          "AWS-S3-BLOCK-PUB-E1085B-0008",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-SECURITY-243EE5-0006",
+          "AWS-S3-BLOCK-PUB-E1085B-0006",
+          "AWS-S3-BLOCK-PUB-E1085B-0017"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Which server-side encryption mode is disabled for new general-purpose buckets under the April 2026 change?",
+        "original": [
+          "AWS-S3-SECURITY-243EE5-0002",
+          "AWS-S3-SECURITY-E7D47B-0002",
+          "AWS-S3-SECURITY-243EE5-0007",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0013",
+          "AWS-S3-BLOCK-PUB-E1085B-0006"
+        ],
+        "rebuild": [
+          "AWS-S3-SECURITY-243EE5-0002",
+          "AWS-S3-SECURITY-E7D47B-0002",
+          "AWS-S3-SECURITY-243EE5-0007",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0002",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-BLOCK-PUB-E1085B-0013",
+          "AWS-S3-BLOCK-PUB-E1085B-0006"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Which managed services are listed for monitoring the security of Amazon S3 data?",
+        "original": [
+          "AWS-S3-SECURITY-243EE5-0012",
+          "AWS-S3-SECURITY-243EE5-0003",
+          "AWS-S3-SECURITY-243EE5-0009",
+          "AWS-S3-SECURITY-243EE5-0001",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "AWS-S3-SECURITY-E7D47B-0003",
+          "AWS-S3-SECURITY-243EE5-0010"
+        ],
+        "rebuild": [
+          "AWS-S3-SECURITY-243EE5-0012",
+          "AWS-S3-SECURITY-243EE5-0003",
+          "AWS-S3-SECURITY-243EE5-0009",
+          "AWS-S3-SECURITY-243EE5-0001",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "AWS-S3-SECURITY-E7D47B-0003",
+          "AWS-S3-SECURITY-243EE5-0010"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Which category title mentions sensitive business flows?",
+        "original": [
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "NIST-NIST-CSF-B05670-0009",
+          "OWASP-OWASP-API-SE-81F0F0-0002",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0013"
+        ],
+        "rebuild": [
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "NIST-NIST-CSF-B05670-0009",
+          "OWASP-OWASP-API-SE-81F0F0-0002",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "AWS-S3-BLOCK-PUB-E1085B-0005",
+          "AWS-S3-BLOCK-PUB-E1085B-0013"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Who is the intended audience of OWASP API security guidance?",
+        "original": [
+          "OWASP-OWASP-API-SE-81F0F0-0002",
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "OWASP-OWASP-API-SE-81F0F0-0005",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "NIST-NIST-CSF-B05670-0009",
+          "AWS-S3-SECURITY-E7D47B-0003",
+          "AWS-S3-SECURITY-243EE5-0012"
+        ],
+        "rebuild": [
+          "OWASP-OWASP-API-SE-81F0F0-0002",
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "OWASP-OWASP-API-SE-81F0F0-0005",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "NIST-NIST-CSF-B05670-0009",
+          "AWS-S3-SECURITY-E7D47B-0003",
+          "AWS-S3-SECURITY-243EE5-0012"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "What is the stated goal of NIST CSF 2.0 on the indexed landing page?",
+        "original": [
+          "NIST-NIST-CSF-B05670-0008",
+          "NIST-NIST-CSF-B05670-0009",
+          "NIST-NIST-CSF-B05670-0004",
+          "NIST-NIST-CSF-B05670-0002",
+          "NIST-NIST-CSF-B05670-0006",
+          "NIST-NIST-CSF-B05670-0001",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "NIST-NIST-CSF-B05670-0007"
+        ],
+        "rebuild": [
+          "NIST-NIST-CSF-B05670-0008",
+          "NIST-NIST-CSF-B05670-0009",
+          "NIST-NIST-CSF-B05670-0004",
+          "NIST-NIST-CSF-B05670-0002",
+          "NIST-NIST-CSF-B05670-0006",
+          "NIST-NIST-CSF-B05670-0001",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "NIST-NIST-CSF-B05670-0007"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Which stored passages place encryption and classification under the data owner's responsibility?",
+        "original": [
+          "AWS-S3-SECURITY-243EE5-0007",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-SECURITY-E7D47B-0002",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BUCKET-PO-4984EA-0002",
+          "AWS-S3-SECURITY-243EE5-0002",
+          "AWS-S3-SECURITY-E7D47B-0005",
+          "AWS-S3-SECURITY-243EE5-0005"
+        ],
+        "rebuild": [
+          "AWS-S3-SECURITY-243EE5-0007",
+          "AWS-S3-SECURITY-E7D47B-0004",
+          "AWS-S3-SECURITY-E7D47B-0002",
+          "AWS-S3-SECURITY-243EE5-0004",
+          "AWS-S3-BUCKET-PO-4984EA-0002",
+          "AWS-S3-SECURITY-243EE5-0002",
+          "AWS-S3-SECURITY-E7D47B-0005",
+          "AWS-S3-SECURITY-243EE5-0005"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "Which passages describe the broad framework purpose and where to find profile templates?",
+        "original": [
+          "NIST-NIST-CSF-B05670-0006",
+          "NIST-NIST-CSF-B05670-0009",
+          "NIST-NIST-CSF-B05670-0002",
+          "NIST-NIST-CSF-B05670-0011",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "NIST-NIST-CSF-B05670-0005"
+        ],
+        "rebuild": [
+          "NIST-NIST-CSF-B05670-0006",
+          "NIST-NIST-CSF-B05670-0009",
+          "NIST-NIST-CSF-B05670-0002",
+          "NIST-NIST-CSF-B05670-0011",
+          "OWASP-OWASP-API-SE-81F0F0-0003",
+          "AWS-S3-SECURITY-243EE5-0013",
+          "AWS-S3-SECURITY-243EE5-0005",
+          "NIST-NIST-CSF-B05670-0005"
+        ],
+        "same_order": true
+      },
+      {
+        "query": "What log field identifies a failed TLS handshake on an Application Load Balancer?",
+        "original": [
+          "AWS-S3-SECURITY-243EE5-0013",
+          "AWS-S3-SECURITY-E7D47B-0005",
+          "AWS-S3-SECURITY-243EE5-0009",
+          "AWS-S3-SECURITY-243EE5-0010",
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "AWS-S3-SECURITY-243EE5-0012",
+          "AWS-S3-SECURITY-243EE5-0007"
+        ],
+        "rebuild": [
+          "AWS-S3-SECURITY-243EE5-0013",
+          "AWS-S3-SECURITY-E7D47B-0005",
+          "AWS-S3-SECURITY-243EE5-0009",
+          "AWS-S3-SECURITY-243EE5-0010",
+          "OWASP-OWASP-API-SE-81F0F0-0001",
+          "AWS-S3-SECURITY-243EE5-0014",
+          "AWS-S3-SECURITY-243EE5-0012",
+          "AWS-S3-SECURITY-243EE5-0007"
+        ],
+        "same_order": true
+      }
+    ]
+  },
+  "regression_log": "security/regression_live.txt",
+  "not_tested": [
+    "live AWS discovery or remediation",
+    "upstream API ML detection",
+    "full semantic ablation annotation and repeated run consistency",
+    "cross-investigation isolation and all exhaustive adversarial controls",
+    "fresh container image build and deployed Compose stack"
+  ]
+}

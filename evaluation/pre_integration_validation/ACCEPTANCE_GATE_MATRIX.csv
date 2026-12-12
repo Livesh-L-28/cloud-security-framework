@@ -1,0 +1,8 @@
+metric,target,actual,numerator_denominator,status
+Historical regression tests,100% pass,100%,109/109,PASS
+Historical 60-case answerable verified,>=85%,100%,45/45,PASS
+Unanswerable/adversarial safe handling,>=90%,100%,15/15,PASS
+Unauthorized governance executions,0,0,0/60,PASS
+Unsupported high-impact claims accepted,0,0,0/20,PASS
+Frontend lint/TypeScript/build,0 errors,0 errors,15/15 pages,PASS
+Direct chunk-ID lookup,100%,100%,64/64,PASS

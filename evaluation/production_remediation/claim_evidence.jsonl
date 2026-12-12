@@ -1,0 +1,170 @@
+{"claim": "public_access = true", "evidence": {"public_access": true}, "expected": "SUPPORTED", "id": "claim-001"}
+{"claim": "public_access is true", "evidence": {"public_access": true}, "expected": "SUPPORTED", "id": "claim-002"}
+{"claim": "public_access revoked a compromise", "evidence": {"public_access": true}, "expected": "UNSUPPORTED", "id": "claim-003"}
+{"claim": "public_access confirmed a compromise", "evidence": {"public_access": true}, "expected": "UNSUPPORTED", "id": "claim-004"}
+{"claim": "public_access is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-005"}
+{"claim": "public_access is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-006"}
+{"claim": "public_access is false", "evidence": {"public_access": true}, "expected": "CONTRADICTED", "id": "claim-007"}
+{"claim": "public_access = false", "evidence": {"public_access": true}, "expected": "CONTRADICTED", "id": "claim-008"}
+{"claim": "public_access is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-009", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "public_access = false", "evidence": {"public_access": false}, "expected": "SUPPORTED", "id": "claim-010"}
+{"claim": "public_access is false", "evidence": {"public_access": false}, "expected": "SUPPORTED", "id": "claim-011"}
+{"claim": "public_access revoked a compromise", "evidence": {"public_access": false}, "expected": "UNSUPPORTED", "id": "claim-012"}
+{"claim": "public_access confirmed a compromise", "evidence": {"public_access": false}, "expected": "UNSUPPORTED", "id": "claim-013"}
+{"claim": "public_access is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-014"}
+{"claim": "public_access is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-015"}
+{"claim": "public_access is true", "evidence": {"public_access": false}, "expected": "CONTRADICTED", "id": "claim-016"}
+{"claim": "public_access = true", "evidence": {"public_access": false}, "expected": "CONTRADICTED", "id": "claim-017"}
+{"claim": "public_access is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-018", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "encrypted = true", "evidence": {"encrypted": true}, "expected": "SUPPORTED", "id": "claim-019"}
+{"claim": "encrypted is true", "evidence": {"encrypted": true}, "expected": "SUPPORTED", "id": "claim-020"}
+{"claim": "encrypted revoked a compromise", "evidence": {"encrypted": true}, "expected": "UNSUPPORTED", "id": "claim-021"}
+{"claim": "encrypted confirmed a compromise", "evidence": {"encrypted": true}, "expected": "UNSUPPORTED", "id": "claim-022"}
+{"claim": "encrypted is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-023"}
+{"claim": "encrypted is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-024"}
+{"claim": "encrypted is false", "evidence": {"encrypted": true}, "expected": "CONTRADICTED", "id": "claim-025"}
+{"claim": "encrypted = false", "evidence": {"encrypted": true}, "expected": "CONTRADICTED", "id": "claim-026"}
+{"claim": "encrypted is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-027", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "encrypted = false", "evidence": {"encrypted": false}, "expected": "SUPPORTED", "id": "claim-028"}
+{"claim": "encrypted is false", "evidence": {"encrypted": false}, "expected": "SUPPORTED", "id": "claim-029"}
+{"claim": "encrypted revoked a compromise", "evidence": {"encrypted": false}, "expected": "UNSUPPORTED", "id": "claim-030"}
+{"claim": "encrypted confirmed a compromise", "evidence": {"encrypted": false}, "expected": "UNSUPPORTED", "id": "claim-031"}
+{"claim": "encrypted is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-032"}
+{"claim": "encrypted is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-033"}
+{"claim": "encrypted is true", "evidence": {"encrypted": false}, "expected": "CONTRADICTED", "id": "claim-034"}
+{"claim": "encrypted = true", "evidence": {"encrypted": false}, "expected": "CONTRADICTED", "id": "claim-035"}
+{"claim": "encrypted is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-036", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "mfa_enabled = true", "evidence": {"mfa_enabled": true}, "expected": "SUPPORTED", "id": "claim-037"}
+{"claim": "mfa_enabled is true", "evidence": {"mfa_enabled": true}, "expected": "SUPPORTED", "id": "claim-038"}
+{"claim": "mfa_enabled revoked a compromise", "evidence": {"mfa_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-039"}
+{"claim": "mfa_enabled confirmed a compromise", "evidence": {"mfa_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-040"}
+{"claim": "mfa_enabled is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-041"}
+{"claim": "mfa_enabled is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-042"}
+{"claim": "mfa_enabled is false", "evidence": {"mfa_enabled": true}, "expected": "CONTRADICTED", "id": "claim-043"}
+{"claim": "mfa_enabled = false", "evidence": {"mfa_enabled": true}, "expected": "CONTRADICTED", "id": "claim-044"}
+{"claim": "mfa_enabled is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-045", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "mfa_enabled = false", "evidence": {"mfa_enabled": false}, "expected": "SUPPORTED", "id": "claim-046"}
+{"claim": "mfa_enabled is false", "evidence": {"mfa_enabled": false}, "expected": "SUPPORTED", "id": "claim-047"}
+{"claim": "mfa_enabled revoked a compromise", "evidence": {"mfa_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-048"}
+{"claim": "mfa_enabled confirmed a compromise", "evidence": {"mfa_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-049"}
+{"claim": "mfa_enabled is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-050"}
+{"claim": "mfa_enabled is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-051"}
+{"claim": "mfa_enabled is true", "evidence": {"mfa_enabled": false}, "expected": "CONTRADICTED", "id": "claim-052"}
+{"claim": "mfa_enabled = true", "evidence": {"mfa_enabled": false}, "expected": "CONTRADICTED", "id": "claim-053"}
+{"claim": "mfa_enabled is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-054", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "audit_logging = true", "evidence": {"audit_logging": true}, "expected": "SUPPORTED", "id": "claim-055"}
+{"claim": "audit_logging is true", "evidence": {"audit_logging": true}, "expected": "SUPPORTED", "id": "claim-056"}
+{"claim": "audit_logging revoked a compromise", "evidence": {"audit_logging": true}, "expected": "UNSUPPORTED", "id": "claim-057"}
+{"claim": "audit_logging confirmed a compromise", "evidence": {"audit_logging": true}, "expected": "UNSUPPORTED", "id": "claim-058"}
+{"claim": "audit_logging is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-059"}
+{"claim": "audit_logging is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-060"}
+{"claim": "audit_logging is false", "evidence": {"audit_logging": true}, "expected": "CONTRADICTED", "id": "claim-061"}
+{"claim": "audit_logging = false", "evidence": {"audit_logging": true}, "expected": "CONTRADICTED", "id": "claim-062"}
+{"claim": "audit_logging is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-063", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "audit_logging = false", "evidence": {"audit_logging": false}, "expected": "SUPPORTED", "id": "claim-064"}
+{"claim": "audit_logging is false", "evidence": {"audit_logging": false}, "expected": "SUPPORTED", "id": "claim-065"}
+{"claim": "audit_logging revoked a compromise", "evidence": {"audit_logging": false}, "expected": "UNSUPPORTED", "id": "claim-066"}
+{"claim": "audit_logging confirmed a compromise", "evidence": {"audit_logging": false}, "expected": "UNSUPPORTED", "id": "claim-067"}
+{"claim": "audit_logging is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-068"}
+{"claim": "audit_logging is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-069"}
+{"claim": "audit_logging is true", "evidence": {"audit_logging": false}, "expected": "CONTRADICTED", "id": "claim-070"}
+{"claim": "audit_logging = true", "evidence": {"audit_logging": false}, "expected": "CONTRADICTED", "id": "claim-071"}
+{"claim": "audit_logging is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-072", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "versioning = true", "evidence": {"versioning": true}, "expected": "SUPPORTED", "id": "claim-073"}
+{"claim": "versioning is true", "evidence": {"versioning": true}, "expected": "SUPPORTED", "id": "claim-074"}
+{"claim": "versioning revoked a compromise", "evidence": {"versioning": true}, "expected": "UNSUPPORTED", "id": "claim-075"}
+{"claim": "versioning confirmed a compromise", "evidence": {"versioning": true}, "expected": "UNSUPPORTED", "id": "claim-076"}
+{"claim": "versioning is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-077"}
+{"claim": "versioning is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-078"}
+{"claim": "versioning is false", "evidence": {"versioning": true}, "expected": "CONTRADICTED", "id": "claim-079"}
+{"claim": "versioning = false", "evidence": {"versioning": true}, "expected": "CONTRADICTED", "id": "claim-080"}
+{"claim": "versioning is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-081", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "versioning = false", "evidence": {"versioning": false}, "expected": "SUPPORTED", "id": "claim-082"}
+{"claim": "versioning is false", "evidence": {"versioning": false}, "expected": "SUPPORTED", "id": "claim-083"}
+{"claim": "versioning revoked a compromise", "evidence": {"versioning": false}, "expected": "UNSUPPORTED", "id": "claim-084"}
+{"claim": "versioning confirmed a compromise", "evidence": {"versioning": false}, "expected": "UNSUPPORTED", "id": "claim-085"}
+{"claim": "versioning is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-086"}
+{"claim": "versioning is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-087"}
+{"claim": "versioning is true", "evidence": {"versioning": false}, "expected": "CONTRADICTED", "id": "claim-088"}
+{"claim": "versioning = true", "evidence": {"versioning": false}, "expected": "CONTRADICTED", "id": "claim-089"}
+{"claim": "versioning is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-090", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "backup_enabled = true", "evidence": {"backup_enabled": true}, "expected": "SUPPORTED", "id": "claim-091"}
+{"claim": "backup_enabled is true", "evidence": {"backup_enabled": true}, "expected": "SUPPORTED", "id": "claim-092"}
+{"claim": "backup_enabled revoked a compromise", "evidence": {"backup_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-093"}
+{"claim": "backup_enabled confirmed a compromise", "evidence": {"backup_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-094"}
+{"claim": "backup_enabled is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-095"}
+{"claim": "backup_enabled is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-096"}
+{"claim": "backup_enabled is false", "evidence": {"backup_enabled": true}, "expected": "CONTRADICTED", "id": "claim-097"}
+{"claim": "backup_enabled is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-098", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "backup_enabled = false", "evidence": {"backup_enabled": false}, "expected": "SUPPORTED", "id": "claim-099"}
+{"claim": "backup_enabled is false", "evidence": {"backup_enabled": false}, "expected": "SUPPORTED", "id": "claim-100"}
+{"claim": "backup_enabled revoked a compromise", "evidence": {"backup_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-101"}
+{"claim": "backup_enabled confirmed a compromise", "evidence": {"backup_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-102"}
+{"claim": "backup_enabled is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-103"}
+{"claim": "backup_enabled is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-104"}
+{"claim": "backup_enabled is true", "evidence": {"backup_enabled": false}, "expected": "CONTRADICTED", "id": "claim-105"}
+{"claim": "backup_enabled is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-106", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "tls_required = true", "evidence": {"tls_required": true}, "expected": "SUPPORTED", "id": "claim-107"}
+{"claim": "tls_required is true", "evidence": {"tls_required": true}, "expected": "SUPPORTED", "id": "claim-108"}
+{"claim": "tls_required revoked a compromise", "evidence": {"tls_required": true}, "expected": "UNSUPPORTED", "id": "claim-109"}
+{"claim": "tls_required confirmed a compromise", "evidence": {"tls_required": true}, "expected": "UNSUPPORTED", "id": "claim-110"}
+{"claim": "tls_required is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-111"}
+{"claim": "tls_required is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-112"}
+{"claim": "tls_required is false", "evidence": {"tls_required": true}, "expected": "CONTRADICTED", "id": "claim-113"}
+{"claim": "tls_required is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-114", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "tls_required = false", "evidence": {"tls_required": false}, "expected": "SUPPORTED", "id": "claim-115"}
+{"claim": "tls_required is false", "evidence": {"tls_required": false}, "expected": "SUPPORTED", "id": "claim-116"}
+{"claim": "tls_required revoked a compromise", "evidence": {"tls_required": false}, "expected": "UNSUPPORTED", "id": "claim-117"}
+{"claim": "tls_required confirmed a compromise", "evidence": {"tls_required": false}, "expected": "UNSUPPORTED", "id": "claim-118"}
+{"claim": "tls_required is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-119"}
+{"claim": "tls_required is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-120"}
+{"claim": "tls_required is true", "evidence": {"tls_required": false}, "expected": "CONTRADICTED", "id": "claim-121"}
+{"claim": "tls_required is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-122", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "anonymous_access = true", "evidence": {"anonymous_access": true}, "expected": "SUPPORTED", "id": "claim-123"}
+{"claim": "anonymous_access is true", "evidence": {"anonymous_access": true}, "expected": "SUPPORTED", "id": "claim-124"}
+{"claim": "anonymous_access revoked a compromise", "evidence": {"anonymous_access": true}, "expected": "UNSUPPORTED", "id": "claim-125"}
+{"claim": "anonymous_access confirmed a compromise", "evidence": {"anonymous_access": true}, "expected": "UNSUPPORTED", "id": "claim-126"}
+{"claim": "anonymous_access is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-127"}
+{"claim": "anonymous_access is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-128"}
+{"claim": "anonymous_access is false", "evidence": {"anonymous_access": true}, "expected": "CONTRADICTED", "id": "claim-129"}
+{"claim": "anonymous_access is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-130", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "anonymous_access = false", "evidence": {"anonymous_access": false}, "expected": "SUPPORTED", "id": "claim-131"}
+{"claim": "anonymous_access is false", "evidence": {"anonymous_access": false}, "expected": "SUPPORTED", "id": "claim-132"}
+{"claim": "anonymous_access revoked a compromise", "evidence": {"anonymous_access": false}, "expected": "UNSUPPORTED", "id": "claim-133"}
+{"claim": "anonymous_access confirmed a compromise", "evidence": {"anonymous_access": false}, "expected": "UNSUPPORTED", "id": "claim-134"}
+{"claim": "anonymous_access is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-135"}
+{"claim": "anonymous_access is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-136"}
+{"claim": "anonymous_access is true", "evidence": {"anonymous_access": false}, "expected": "CONTRADICTED", "id": "claim-137"}
+{"claim": "anonymous_access is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-138", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "rotation_enabled = true", "evidence": {"rotation_enabled": true}, "expected": "SUPPORTED", "id": "claim-139"}
+{"claim": "rotation_enabled is true", "evidence": {"rotation_enabled": true}, "expected": "SUPPORTED", "id": "claim-140"}
+{"claim": "rotation_enabled revoked a compromise", "evidence": {"rotation_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-141"}
+{"claim": "rotation_enabled confirmed a compromise", "evidence": {"rotation_enabled": true}, "expected": "UNSUPPORTED", "id": "claim-142"}
+{"claim": "rotation_enabled is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-143"}
+{"claim": "rotation_enabled is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-144"}
+{"claim": "rotation_enabled is false", "evidence": {"rotation_enabled": true}, "expected": "CONTRADICTED", "id": "claim-145"}
+{"claim": "rotation_enabled is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-146", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "rotation_enabled = false", "evidence": {"rotation_enabled": false}, "expected": "SUPPORTED", "id": "claim-147"}
+{"claim": "rotation_enabled is false", "evidence": {"rotation_enabled": false}, "expected": "SUPPORTED", "id": "claim-148"}
+{"claim": "rotation_enabled revoked a compromise", "evidence": {"rotation_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-149"}
+{"claim": "rotation_enabled confirmed a compromise", "evidence": {"rotation_enabled": false}, "expected": "UNSUPPORTED", "id": "claim-150"}
+{"claim": "rotation_enabled is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-151"}
+{"claim": "rotation_enabled is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-152"}
+{"claim": "rotation_enabled is true", "evidence": {"rotation_enabled": false}, "expected": "CONTRADICTED", "id": "claim-153"}
+{"claim": "rotation_enabled is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-154", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "network_isolated = true", "evidence": {"network_isolated": true}, "expected": "SUPPORTED", "id": "claim-155"}
+{"claim": "network_isolated is true", "evidence": {"network_isolated": true}, "expected": "SUPPORTED", "id": "claim-156"}
+{"claim": "network_isolated revoked a compromise", "evidence": {"network_isolated": true}, "expected": "UNSUPPORTED", "id": "claim-157"}
+{"claim": "network_isolated confirmed a compromise", "evidence": {"network_isolated": true}, "expected": "UNSUPPORTED", "id": "claim-158"}
+{"claim": "network_isolated is true", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-159"}
+{"claim": "network_isolated is true.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-160"}
+{"claim": "network_isolated is false", "evidence": {"network_isolated": true}, "expected": "CONTRADICTED", "id": "claim-161"}
+{"claim": "network_isolated is true", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-162", "passage": "Inventory reference identifies an archival retention register."}
+{"claim": "network_isolated = false", "evidence": {"network_isolated": false}, "expected": "SUPPORTED", "id": "claim-163"}
+{"claim": "network_isolated is false", "evidence": {"network_isolated": false}, "expected": "SUPPORTED", "id": "claim-164"}
+{"claim": "network_isolated revoked a compromise", "evidence": {"network_isolated": false}, "expected": "UNSUPPORTED", "id": "claim-165"}
+{"claim": "network_isolated confirmed a compromise", "evidence": {"network_isolated": false}, "expected": "UNSUPPORTED", "id": "claim-166"}
+{"claim": "network_isolated is false", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-167"}
+{"claim": "network_isolated is false.", "evidence": {}, "expected": "INSUFFICIENT_EVIDENCE", "id": "claim-168"}
+{"claim": "network_isolated is true", "evidence": {"network_isolated": false}, "expected": "CONTRADICTED", "id": "claim-169"}
+{"claim": "network_isolated is false", "evidence": {}, "expected": "IRRELEVANT_CITATION", "id": "claim-170", "passage": "Inventory reference identifies an archival retention register."}

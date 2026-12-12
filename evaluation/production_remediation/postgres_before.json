@@ -1,0 +1,26 @@
+{
+  "postgres_version": "16.15",
+  "migration": "0002_add_users_table",
+  "initial": 201,
+  "duplicate": 409,
+  "parallel_ingest_http": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+  ],
+  "after_reconnect": 11,
+  "audit_chain_after_parallel": false,
+  "audit_events": 11,
+  "audit_valid_row_hashes": 11,
+  "audit_heads_with_multiple_successors": 2,
+  "orphan_rejected": true,
+  "session_usable_after_rollback": true,
+  "status": "FAIL"
+}

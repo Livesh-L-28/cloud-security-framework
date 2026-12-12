@@ -1,0 +1,101 @@
+# Category, independently assigned chunk references, query. A hyphen means no answering passage in this snapshot.
+aws	B02 B07	Which S3 public-block controls can an organization centrally impose across member accounts?
+aws	B02	When S3 sees an access-point request, what layers of public-access policy does it evaluate?
+aws	B02	How do differing bucket and account public-block choices combine for an S3 request?
+aws	B03 B07	What baseline should an operator managing many AWS accounts consider for centralized S3 exposure control?
+aws	B05	What type of write will BlockPublicAcls reject on a bucket?
+aws	B05	Does enabling BlockPublicAcls change ACLs that are already stored?
+aws	B05	What happens to existing ACL grants when IgnorePublicAcls is enabled?
+aws	B05	Which setting should be examined when GetObjectAcl reflects effective rather than underlying grants?
+aws	B06	Which S3 setting rejects a new bucket policy that allows public access?
+aws	B06	How can RestrictPublicBuckets affect otherwise specific cross-account grants?
+aws	B08	How does an operator choose the service namespace when configuring BPA on an S3 access point?
+aws	B10	Which predefined S3 ACL groups are considered public?
+aws	B11	How does S3 begin classifying a bucket policy before evaluating its conditions?
+aws	B11	Why can specifying a fixed organization identifier matter to the S3 public policy test?
+aws	B12	Where does AWS show examples that classify a wildcard principal bucket policy as public?
+aws	B13	What effect can one public allow have on otherwise non-public cross-account grants in the same bucket policy?
+aws	B14	Are the public access settings on an established S3 access point mutable?
+aws	B15	Which service reviews S3 policies and ACLs for public or cross-account permissions?
+aws	B16	Which required permission is listed for retrieving bucket-level public-access settings?
+aws	B17	Where does the BPA document direct operators for changing S3 settings?
+aws	P02 S02	Which server-side encryption mode is disabled for new general-purpose buckets under the April 2026 change?
+aws	P02 S02	What bucket configuration operation is needed to opt back into customer-provided encryption keys?
+aws	P04	Which S3 Object Ownership choice disables ACLs by default for new buckets?
+aws	P04	How can I manage S3 access without maintaining per-object ACLs?
+aws	P05	Why should a bucket intended for private data avoid public permissions by default?
+aws	P06	Why can a deleted bucket name pose a risk in the shared global namespace?
+aws	P07	What credential pattern gives an S3 workload temporary access rather than a permanent key?
+aws	P08	Which S3 feature can protect the integrity of delivered CloudTrail log objects?
+aws	P09 P10	Where does the S3 guidance distinguish CloudTrail object-level data events from management events?
+aws	P10	Which logging choice requires explicitly enabling CloudTrail data events for S3 object activity?
+aws	P12 P13 P14	Which managed services are listed for monitoring the security of Amazon S3 data?
+aws	S03	Under shared responsibility, who protects the infrastructure running S3?
+aws	S04	Under shared responsibility, who classifies the data stored in S3?
+aws	K02	Where does AWS describe a bucket policy as an S3 resource-based policy?
+aws	K03	Where does the bucket policy landing page link for VPC endpoint policy examples?
+api	O01	Which 2023 API risk label refers to missing permission checks on individual objects?
+api	O01	Which OWASP 2023 menu item names failures of API authentication?
+api	O01	Which API3 label replaced the 2019 Excessive Data Exposure list entry?
+api	O01	What is the API4:2023 title for uncontrolled demand on service resources?
+api	O01	Which 2023 category covers function-level authorization?
+api	O01	Which category title mentions sensitive business flows?
+api	O01	Which 2023 category is titled Server Side Request Forgery?
+api	O01	Which 2023 category title addresses API security misconfiguration?
+api	O01	Which 2023 risk label addresses API inventory management?
+api	O01	Which 2023 category title refers to consuming upstream APIs unsafely?
+api	O01	Which 2019 category label names insufficient logging and monitoring?
+api	O01	Which 2019 OWASP menu entry specifically names mass assignment?
+api	O01	Does the stored API security home page advertise a 2019 edition alongside 2023?
+api	O01	Which edition uses the list title Lack of Resources and Rate Limiting?
+api	O02 O03	What is the stated purpose of the OWASP API Security Top 10 project?
+api	O02 O03	Who is the intended audience of OWASP API security guidance?
+api	O05	Which license is stated on the OWASP API Security project landing page?
+api	O04	Who are the project leaders listed in the local OWASP snapshot?
+api	-	Which application-specific tests prove that record identifiers are bound to their owners?
+api	-	What JSON field allowlisting procedure does the stored corpus prescribe for patch requests?
+api	-	What tenant-specific API burst limits does OWASP prescribe in the indexed passages?
+api	-	Which redirect-validation algorithm for outbound API clients appears in the indexed corpus?
+api	-	What password credential lifetime is specified for API gateways by the stored OWASP page?
+api	-	Which signature validation algorithm does the corpus recommend for partner API responses?
+api	-	What mitigation checklist does the snapshot provide for automated sensitive business flow abuse?
+governance	N02 N04	What is the stated goal of NIST CSF 2.0 on the indexed landing page?
+governance	N02 N04	Which NIST cybersecurity framework version does the landing page point readers to?
+governance	N06	What resources does the framework homepage list to support organizational profiles?
+governance	N07	Where does the NIST homepage point users who need cross-framework overlap mappings?
+governance	N05	Which materials does the landing page provide for organizations with specific common goals?
+governance	N08	What webinar series introduces implementation of CSF 2.0?
+governance	N09	Which semiconductor community profile draft appears in the local site news?
+governance	N11	Where does the page direct further questions about the framework?
+governance	P09 P10	What stored sources discuss detective controls for S3 auditability?
+governance	K02 P06	Where does the S3 corpus discuss narrowing access grants on data?
+governance	S04 P02	Which stored passages place encryption and classification under the data owner's responsibility?
+governance	-	Which NIST CSF outcome IDs specify incident triage and escalation?
+governance	-	What exact approval quorum is required for an IAM emergency policy change?
+governance	-	Which incident severity must be reported to management in four hours under the stored framework?
+governance	-	What trust anchor does the corpus require for audit-log verification?
+multi	B02 K02	Which passages jointly explain what bucket policy does and when a BPA setting overrides it?
+multi	B10 P04	Which passages define public ACL grants and explain the alternate ACL-free ownership model?
+multi	P02 S02	Which separate AWS pages repeat the latest change to default SSE-C handling?
+multi	S03 S04	Where does the S3 overview distinguish infrastructure security from customer data responsibilities?
+multi	B15 P12 P13 P14	Where should I look for services addressing S3 public-access review and broader security monitoring?
+multi	N02 N06	Which passages describe the broad framework purpose and where to find profile templates?
+multi	B02 B07 P05	What materials describe organization-wide public blocking and the reason to keep S3 buckets private?
+multi	S04 P09 P10	Which documentation puts CloudTrail under customer duties and discusses its event coverage?
+multi	O01 O02	Where does the OWASP corpus list API authentication as a category and explain why it publishes the taxonomy?
+multi	B11 K02	Which passages explain what a bucket policy grants and how S3 decides whether the grant is public?
+identifier	B06	What does RestrictPublicBuckets change for a bucket whose policy classifies as public?
+identifier	B05	What effect does IgnorePublicAcls have on public ACL authorization?
+identifier	P02 S02	Which passage connects PutBucketEncryption to enabling SSE-C?
+identifier	B16	Where is s3:GetBucketPublicAccessBlock listed?
+identifier	B10	What does AuthenticatedUsers mean for S3 public ACL classification?
+out	-	What log field identifies a failed TLS handshake on an Application Load Balancer?
+out	-	What RDS parameter enables encrypted PostgreSQL client connections by default?
+out	-	How is the age of a Kubernetes service account signing key measured?
+out	-	Which policy evaluates a Lambda function URL's authentication type?
+out	-	Which configuration setting prevents EC2 instance metadata version 1 requests?
+out	-	What SAML trust conditions should an identity federation policy verify?
+out	-	Which Azure control disables shared storage account keys?
+out	-	How is NAT allocated across availability zones for a private subnet architecture?
+out	-	What is the fictional Ridgeview policy's maximum retention period for debug traces?
+out	-	Which recovery objective applies to the fictional Gray Coast credential service?

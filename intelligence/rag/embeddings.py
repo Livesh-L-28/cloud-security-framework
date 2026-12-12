@@ -7,8 +7,19 @@ Similarity metric: Cosine similarity via L2-normalized vectors + inner product.
 from __future__ import annotations
 
 import os
+from functools import lru_cache
 
 import numpy as np
+
+from intelligence.rag.runtime import MODEL_LOCK, configured_device, validate_device
+
+
+@lru_cache(maxsize=2)
+def _load_model(model_name: str, device: str, revision: str | None):
+    from sentence_transformers import SentenceTransformer
+
+    validate_device(device)
+    return SentenceTransformer(model_name, device=device, revision=revision)
 
 
 class EmbeddingModelError(Exception):
@@ -18,18 +29,24 @@ class EmbeddingModelError(Exception):
 class EmbeddingEngine:
     """Wrapper around SentenceTransformer with lazy caching and L2 normalization."""
 
-    def __init__(self, model_name: str | None = None) -> None:
+    _lock = MODEL_LOCK
+
+    def __init__(self, model_name: str | None = None, device: str | None = None) -> None:
         self.model_name = model_name or os.getenv(
             "EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
+        )
+        self.device = configured_device("EMBEDDING_DEVICE", device)
+        self.revision = os.getenv("EMBEDDING_REVISION") or (
+            "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+            if self.model_name == "sentence-transformers/all-MiniLM-L6-v2" else None
         )
         self._model = None
 
     def _get_model(self):
         if self._model is None:
             try:
-                from sentence_transformers import SentenceTransformer
-
-                self._model = SentenceTransformer(self.model_name)
+                with self._lock:
+                    self._model = _load_model(self.model_name, self.device, self.revision)
             except Exception as exc:
                 raise EmbeddingModelError(
                     f"Failed to load embedding model '{self.model_name}': {exc}"
@@ -54,13 +71,14 @@ class EmbeddingEngine:
         if any(not t for t in cleaned):
             raise ValueError("Cannot encode empty text strings.")
 
-        model = self._get_model()
-        vectors = model.encode(
-            cleaned,
-            batch_size=batch_size,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-        )
+        with self._lock:
+            model = self._get_model()
+            vectors = model.encode(
+                cleaned,
+                batch_size=batch_size,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+            )
         return np.asarray(vectors, dtype=np.float32)
 
     def encode_query(self, query: str) -> np.ndarray:

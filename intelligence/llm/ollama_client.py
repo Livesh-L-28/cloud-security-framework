@@ -46,6 +46,8 @@ class OllamaClient:
         prompt: str,
         system_prompt: str | None = None,
         json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
+        options: dict[str, Any] | None = None,
     ) -> str:
         """Send a generation request to Ollama and return the raw text response."""
         payload: dict[str, Any] = {
@@ -53,9 +55,13 @@ class OllamaClient:
             "prompt": prompt,
             "stream": False,
         }
+        if options is not None:
+            payload["options"] = options
         if system_prompt:
             payload["system"] = system_prompt
-        if json_mode:
+        if json_schema is not None:
+            payload["format"] = json_schema
+        elif json_mode:
             payload["format"] = "json"
 
         url = f"{self.base_url}/api/generate"

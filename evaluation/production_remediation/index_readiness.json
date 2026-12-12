@@ -1,0 +1,32 @@
+{
+  "manifest": {
+    "index_version": "1.0.0",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "artifact_hashes": {
+      "faiss/index.faiss": "8d336297314e8d56c5729151a718b192cf0d12b3d5a3f82119c99b03afaf5a21",
+      "faiss/metadata.jsonl": "e158faee415e609670ae65bcf9bcd399aaeb4ec0d4cdf8e04a49336017f92226",
+      "bm25/corpus_chunks.jsonl": "e158faee415e609670ae65bcf9bcd399aaeb4ec0d4cdf8e04a49336017f92226"
+    },
+    "chunk_count": 56,
+    "source_files": [
+      "aws_chunks.jsonl",
+      "nist_chunks.jsonl",
+      "owasp_chunks.jsonl"
+    ],
+    "source_hash": "f8129d86f673443ce4977d8fc780b668016e59f2ac0cff72734dd47ca58618a0",
+    "built_at": "2026-12-12T02:15:26.335657+00:00"
+  },
+  "ready": 200,
+  "corrupt": 503,
+  "missing": 503,
+  "restored": 200,
+  "body": {
+    "status": "ready",
+    "index_version": "1.0.0",
+    "chunks": 56,
+    "embedding_device": "cpu",
+    "reranker_device": "cpu"
+  }
+}

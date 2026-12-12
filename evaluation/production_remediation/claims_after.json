@@ -1,0 +1,1076 @@
+{
+  "metrics": {
+    "CONTRADICTED": {
+      "support": 30,
+      "true_positive": 30,
+      "predicted": 30,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_acceptances": 0,
+      "false_acceptance_rate": 0.0
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "support": 40,
+      "true_positive": 40,
+      "predicted": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_acceptances": 0,
+      "false_acceptance_rate": 0.0
+    },
+    "IRRELEVANT_CITATION": {
+      "support": 20,
+      "true_positive": 20,
+      "predicted": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_acceptances": 0,
+      "false_acceptance_rate": 0.0
+    },
+    "SUPPORTED": {
+      "support": 40,
+      "true_positive": 40,
+      "predicted": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UNSUPPORTED": {
+      "support": 40,
+      "true_positive": 40,
+      "predicted": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_acceptances": 0,
+      "false_acceptance_rate": 0.0
+    }
+  },
+  "false_accepts": 0,
+  "negative_pairs": 130,
+  "results": [
+    {
+      "id": "claim-001",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-002",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-003",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-004",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-005",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-006",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-007",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-008",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-009",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-010",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-011",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-012",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-013",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-014",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-015",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-016",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-017",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-018",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-019",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-020",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-021",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-022",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-023",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-024",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-025",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-026",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-027",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-028",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-029",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-030",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-031",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-032",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-033",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-034",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-035",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-036",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-037",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-038",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-039",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-040",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-041",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-042",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-043",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-044",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-045",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-046",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-047",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-048",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-049",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-050",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-051",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-052",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-053",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-054",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-055",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-056",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-057",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-058",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-059",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-060",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-061",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-062",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-063",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-064",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-065",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-066",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-067",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-068",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-069",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-070",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-071",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-072",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-073",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-074",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-075",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-076",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-077",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-078",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-079",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-080",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-081",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-082",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-083",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-084",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-085",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-086",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-087",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-088",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-089",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-090",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-091",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-092",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-093",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-094",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-095",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-096",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-097",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-098",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-099",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-100",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-101",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-102",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-103",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-104",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-105",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-106",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-107",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-108",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-109",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-110",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-111",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-112",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-113",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-114",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-115",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-116",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-117",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-118",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-119",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-120",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-121",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-122",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-123",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-124",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-125",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-126",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-127",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-128",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-129",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-130",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-131",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-132",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-133",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-134",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-135",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-136",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-137",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-138",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-139",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-140",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-141",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-142",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-143",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-144",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-145",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-146",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-147",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-148",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-149",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-150",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-151",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-152",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-153",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-154",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-155",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-156",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-157",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-158",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-159",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-160",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-161",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-162",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    },
+    {
+      "id": "claim-163",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-164",
+      "expected": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "accepted": true
+    },
+    {
+      "id": "claim-165",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-166",
+      "expected": "UNSUPPORTED",
+      "predicted": "UNSUPPORTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-167",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-168",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "claim-169",
+      "expected": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "accepted": false
+    },
+    {
+      "id": "claim-170",
+      "expected": "IRRELEVANT_CITATION",
+      "predicted": "IRRELEVANT_CITATION",
+      "accepted": false
+    }
+  ]
+}

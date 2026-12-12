@@ -16,6 +16,8 @@ from intelligence.rag.vector_store import FaissVectorStore
 
 INDEX_VERSION = "1.0.0"
 
+INDEX_ARTIFACTS = ("faiss/index.faiss", "faiss/metadata.jsonl", "bm25/corpus_chunks.jsonl")
+
 
 class IndexingError(Exception):
     """Raised when indexing fails due to missing, duplicate, or invalid data."""
@@ -85,6 +87,13 @@ def build_indexes(
     manifest = {
         "index_version": INDEX_VERSION,
         "embedding_model": emb_engine.model_name,
+        "embedding_revision": getattr(emb_engine, "revision", None),
+        "embedding_dimension": embeddings.shape[1],
+        "artifact_hashes": {
+            name: hashlib.sha256(({ "faiss": Path(faiss_dir), "bm25": Path(bm25_dir) }[name.split("/")[0]]
+                                  / name.split("/")[1]).read_bytes()).hexdigest()
+            for name in INDEX_ARTIFACTS
+        },
         "chunk_count": len(chunks),
         "source_files": [p.name for p in jsonl_files],
         "source_hash": source_hash,

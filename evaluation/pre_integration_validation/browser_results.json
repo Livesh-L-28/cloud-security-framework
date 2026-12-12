@@ -1,0 +1,91 @@
+{
+  "routes_tested": 12,
+  "routes_loaded": 12,
+  "console_errors": [
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:8000/health' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed_requests": [
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED",
+    "GET http://localhost:8000/health: net::ERR_FAILED"
+  ],
+  "route_results": {
+    "/": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/login": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/findings": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/cloud": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/api-security": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/incidents": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/investigations": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/knowledge-graph": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/governance": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/audit": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/users": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    },
+    "/settings": {
+      "status": "LOADED",
+      "title": "AEGIS \u2014 Cloud Security Intelligence"
+    }
+  }
+}

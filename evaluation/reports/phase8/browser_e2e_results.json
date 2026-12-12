@@ -1,0 +1,68 @@
+{
+  "pages": [
+    {
+      "name": "login",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "overview",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "findings",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "cloud",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "api_security",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "incidents",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "investigations",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "knowledge_graph",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "governance",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "audit",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "users",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    },
+    {
+      "name": "settings",
+      "url": "http://localhost:3000/login",
+      "status": "PASS"
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "page_errors": []
+}

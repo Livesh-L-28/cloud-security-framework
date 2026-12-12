@@ -1,0 +1,21 @@
+{
+  "image": "aegis-remediation-local:validation",
+  "isolated_postgresql": {
+    "health": 200,
+    "readiness": 200,
+    "body": {
+      "status": "ready",
+      "index_version": "1.0.0",
+      "chunks": 56,
+      "embedding_device": "cpu",
+      "reranker_device": "cpu"
+    }
+  },
+  "missing_index": {
+    "health": 200,
+    "readiness": 503,
+    "body": {
+      "status": "unavailable"
+    }
+  }
+}

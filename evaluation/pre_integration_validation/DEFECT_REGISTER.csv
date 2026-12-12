@@ -1,0 +1,4 @@
+defect_id,component,description,severity,status
+DEF-001,Semantic Verifier,Zero-shot LLM NLI rejects some valid paraphrases as NEUTRAL (50% recall on 20-pair probe),MEDIUM,OPEN
+DEF-002,Knowledge Base,64-chunk corpus covers core AWS/API/NIST findings but lacks broader AWS service coverage,MEDIUM,OPEN
+DEF-003,Upstream Integration,Member 1 (AWS scanner) and Member 2 (API ML) live integrations remain external/unconnected,LOW,DOCUMENTED

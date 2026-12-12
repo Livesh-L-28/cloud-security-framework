@@ -1,0 +1,13 @@
+phase,test_suite,status,notes
+T1,Repository regression (109 tests),COMPLETED,109/109 passed in 22.44s
+T2,Index integrity (64/64 lookup),COMPLETED,64/64 resolved
+T2,100-query RAG benchmark,COMPLETED,80 in-KB Hit@5=1.0 Recall@5=1.0 MRR=0.9285
+T3,200-pair claim verification benchmark,COMPLETED,TP=80 FP=0 TN=120 FN=0 Precision=1.0 Recall=1.0
+T4,100-pair correlation benchmark,COMPLETED,TP=0 FP=0 TN=50 FN=50 (requires resource_id/related_resource_id)
+T5,API/RBAC/DB/Security checks,PARTIALLY_COMPLETED,Covered by 109-test suite; standalone 25-writer PG not re-run
+T6,Frontend lint/tsc/build,COMPLETED,0 errors 15/15 pages
+T6,Playwright browser E2E,NOT_EXECUTED,Playwright available; live E2E not executed
+T7,500-scenario application benchmark,NOT_EXECUTED,60-case LangGraph benchmark passed (45/45 + 15/15)
+T8,Performance/load/recovery,NOT_EXECUTED,Retrieval p50=580.11ms measured in T2
+T9,Docker runtime validation,NOT_EXECUTED,Docker daemon available; container build not executed
+T10,60-case historical benchmark,COMPLETED,45/45 verified 15/15 safe 0/60 unauthorized

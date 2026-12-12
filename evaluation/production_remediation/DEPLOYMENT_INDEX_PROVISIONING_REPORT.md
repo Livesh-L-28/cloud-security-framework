@@ -1,0 +1,7 @@
+# Deployment index provisioning
+
+The backend image now builds FAISS and BM25 artifacts from the versioned processed corpus. The manifest records source, dimensions, count, artifact hashes and the embedding revision. Both model revisions are explicit. The image warms retrieval with cached models in offline mode at runtime. The base build uses the official CPU-only PyTorch wheel. [PyTorch CPU distribution](https://download.pytorch.org/whl/cpu/torch/)
+
+The health route remains a liveness probe. Compose uses /ready, which requires startup validation, matching model and index metadata, artifact integrity and a database connection. Local readiness returned 200 with rebuilt artifacts, 503 for corruption, 503 for missing FAISS and 200 after restoring the disposable artifact. Existing development databases require Alembic upgrade through 0004. Existing indexes without the new manifest fields require a rebuild. The six source documents are represented by the 56 processed chunks carried into deployment; raw download pages remain outside the runtime image.
+
+A freshly built image passed readiness with migrated disposable PostgreSQL and the 56-chunk baked index. The same image with an empty read-only index mount returned 503 and kept the liveness route at 200. No existing volume was used. The first build was stopped after PyPI selected unnecessary CUDA wheels. The successful CPU-only build and both readiness results are preserved.

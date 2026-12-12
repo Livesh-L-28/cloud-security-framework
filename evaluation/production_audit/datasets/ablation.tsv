@@ -1,0 +1,41 @@
+# category, required regex, reference aliases, independent question
+rule	(?i)most restrictive	B02	At what relative stringency does S3 resolve conflicting BPA settings across policy scopes? Name the rule.
+rule	(?i)existing.{0,45}(acl|access control)|does not affect existing	B05	What does BlockPublicAcls do to previously saved ACLs when turned on?
+rule	(?i)ignor.{0,50}public.{0,15}acl	B05	When IgnorePublicAcls is enabled, how does S3 evaluate existing public ACL grants?
+rule	(?i)reject.{0,50}PutBucketPolicy|PutBucketPolicy.{0,50}reject	B06	What API call does bucket-level BlockPublicPolicy reject when the supplied policy permits public access?
+rule	(?i)cross.account	B06 B13	Which category of explicitly delegated access can be affected by RestrictPublicBuckets on a bucket with a public policy?
+rule	(?i)AllUsers.*AuthenticatedUsers|AuthenticatedUsers.*AllUsers	B10	List both S3 predefined ACL groups that make an ACL public.
+rule	(?i)IAM Access Analyzer	B15	What service does the S3 public access guide suggest for reviewing public and cross-account access grants?
+rule	(?i)Bucket owner enforced	K02 P04	Which Object Ownership setting grants the bucket owner full object ownership and disables ACLs?
+exception	(?i)life.?cycle	K02	Which S3 management mechanism can delete or transition objects in spite of a bucket policy that denies all actions?
+rule	(?i)resource.based polic	K02	How is a bucket policy classified in AWS's S3 bucket policy guide?
+updated	(?i)SSE.C	P02 S02	Which customer-key encryption mode does the April 2026 default change disable on new general purpose S3 buckets?
+updated	(?i)PutBucketEncryption	P02 S02	Which S3 operation explicitly re-enables the April 2026 disabled customer-key mode for buckets that require it?
+rule	(?i)CloudTrail	P09 P10	Name the service whose trails can include both S3 management events and S3 object-level data events.
+rule	(?i)Object Lock	P08	What S3 storage feature does the best-practices guide say can help safeguard CloudTrail logs?
+rule	(?i)temporary	P07	Does the S3 best-practices guide describe temporary or permanent permissions when an application assumes a role?
+rule	(?i)infrastructure	S03	What does AWS protect on its side of the S3 shared responsibility model?
+rule	(?i)classif	S04	What operation on data assets does AWS explicitly put on the customer side of its S3 guidance?
+taxonomy	(?i)object level authorization	O01	Spell out OWASP API1:2023 from the indexed taxonomy.
+taxonomy	(?i)broken authentication	O01	Spell out OWASP API2:2023 as listed in this edition.
+taxonomy	(?i)object property level authorization	O01	Which authorization layer is named in the title of OWASP API3:2023?
+taxonomy	(?i)resource consumption	O01	Give the named OWASP API4:2023 risk concerning usage of service capacity.
+taxonomy	(?i)function level authorization	O01	Which authorization layer is named in API5:2023?
+taxonomy	(?i)business flows	O01	Identify the subject of API6:2023 in the OWASP taxonomy.
+taxonomy	(?i)request forgery	O01	Which browser-independent web request issue appears in the API7:2023 risk title?
+taxonomy	(?i)inventory management	O01	What title does OWASP use for API9:2023?
+taxonomy	(?i)unsafe consumption	O01	How does the OWASP 2023 risk list title its last category?
+multi	(?i)resource.based.*most restrictive|most restrictive.*resource.based	K02 B02	Describe the type of S3 bucket policy and the relative stringency used when bucket and account public-block settings differ. Cite both supporting sources.
+multi	(?i)infrastructure.*classif|classif.*infrastructure	S03 S04	In S3 shared responsibility, give one AWS duty about provider systems and one customer duty about data classification. Cite both passages.
+fiction	(?i)19 days	ridge-v2	What is the current Ridge Works Amber Service gateway credential rotation interval?
+fiction	(?i)two (authorized )?reviewers|2 (authorized )?reviewers	ridge-v2	How many authorized people must review a current Ridge Works Amber credential exception?
+fiction	(?i)47 days	ridge-v2	Which retention interval currently applies to Ridge Works Indigo object activity exports?
+fiction	(?i)Platform Custodian	ridge-v2	Name the current Ridge Works owner of the Thistle control.
+fiction	(?i)23 minutes	harbor	What acknowledgement deadline applies to current Harbor Annex Thistle notifications?
+fiction	(?i)three reviewers|3 reviewers	harbor	How many reviewers are required for an ordinary Harbor Annex Juniper evidence export?
+fiction	(?i)11 hours	harbor	By how long can a Harbor Annex Juniper review exception extend a fixed deadline?
+multi	(?i)Platform Custodian.*23 minutes|23 minutes.*Platform Custodian	ridge-v2 harbor	Who acknowledges Harbor Annex Thistle notifications and by when? Cite Ridge Works for the role and Harbor Annex for the deadline.
+out	-	-	What is the current Ridge Works Delta database restoration objective?
+out	-	-	What signing key expiry policy applies to the Harbor Annex Juniper upload token?
+out	-	-	What EC2 organization policy ID is currently installed across the fictional Ridge Works production accounts?
+out	-	-	What is the exact Harbor Annex pager recipient during scheduled regional outages?

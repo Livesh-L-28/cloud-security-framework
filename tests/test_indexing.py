@@ -39,6 +39,7 @@ def test_build_indexes_and_stale_detection(tmp_path: Path) -> None:
 
     mock_engine = MagicMock()
     mock_engine.model_name = "mock-minilm"
+    mock_engine.revision = None
     mock_engine.encode_texts.return_value = np.array([[1.0, 0.0]], dtype=np.float32)
 
     manifest_path = tmp_path / "indexes" / "index_manifest.json"

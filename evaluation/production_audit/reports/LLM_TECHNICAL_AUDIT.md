@@ -1,0 +1,9 @@
+# LLM technical audit
+
+**PARTIALLY VERIFIED.** Ollama 0.40.21 served `llama3.2:3b` from a local cache. The tag digest was `a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72`. The GGUF advertises 3,212,749,888 parameters, Q4_K_M quantization, an upstream Instruct fine-tune, and a 131,072-token model context limit. The local server reported a 4,096-token default context. Ollama’s loaded-model inspection reported a 4,096-token context allocation during the audit. Per-request context usage was not captured.
+
+`OllamaClient.generate` sends model, prompt, system instruction, a JSON schema and stream=false. It omits temperature, seed, sampling controls, num_ctx and num_predict. Ollama show reported three stop strings. Application defaults are therefore insufficient to reproduce runtime generation settings across Ollama versions. The client timeout defaults to 60 seconds, with transport errors propagated as connection/client errors. Grounded parsing attempts twice for malformed/schema/citation/finding-ID problems. Transport failures exit that inner loop immediately. The graph can separately repeat an investigation once when verification records issues.
+
+The application uses runtime prompts, embeddings, retrieval and reranking. Source inspection found no local training or LoRA integration. The tag digest identifies the audited artifact. Byte-for-byte comparison to an independently obtained baseline weight file was NOT TESTED. The audit set the isolated server to one parallel slot. Server concurrency at other settings was NOT TESTED.
+
+The raw synthetic requests and Llama outputs are in `raw_responses/ollama_calls.jsonl`. The app model output requires JSON schema validation plus matching finding ID and valid chunk references. The pipeline rebuilds citation metadata from retrieved evidence and persists a fallback when acceptance fails. Several fallbacks were marked verified by the downstream node.
